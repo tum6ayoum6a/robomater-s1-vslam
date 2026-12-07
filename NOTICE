@@ -1,0 +1,9 @@
+robomaster-async
+
+Wire framing, command layouts, telemetry UIDs and payload interpretation are based on:
+DJI RoboMaster-SDK, Copyright (c) 2020 DJI, Apache License 2.0.
+https://github.com/dji-sdk/RoboMaster-SDK
+
+This project is an independent asyncio implementation, not an official DJI SDK.
+The original DJI Python package and libmedia_codec are not bundled or required.
+See docs/PROTOCOL.md for the source revision and compatibility limitations.
