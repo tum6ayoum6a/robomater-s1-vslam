@@ -245,7 +245,7 @@ finally:
 ```
 
 Разрешения: `720p`, `540p`, `360p`. Реальные размеры подтверждайте по `image.shape`.
-`decode=True` требует extra `video`. Создаётся incremental H.264 parser PyAV;
+Зависимости для `decode=True` устанавливаются обычной командой `pip install .`. Создаётся incremental H.264 parser PyAV;
 декодирование и преобразование BGR выполняются через `asyncio.to_thread`.
 
 `VideoFrame`: `index` (с 1), `decoded_monotonic_ns`, `decoded_unix_ns`, `image`.
