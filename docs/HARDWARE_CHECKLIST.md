@@ -1,6 +1,6 @@
 # Первый запуск на реальном RoboMaster EP
 
-Инструкция для коллеги, который начинает аппаратную отладку.
+Порядок проверки подключения, камеры, телеметрии и управления.
 Новая библиотека проверена на локальном имитаторе; отметки ниже нужно заполнить
 по результатам **физического** теста. Получение видео через старый официальный
 SDK на нашем комплекте уже было подтверждено, но это не проверка нового клиента.
@@ -25,7 +25,7 @@ SDK на нашем комплекте уже было подтверждено,
 python --version
 python -c 'import robomaster_async; print(robomaster_async.__version__)'
 python -m unittest discover -s tests -v
-python examples/01_connect.py --help
+python tools/hardware_checks/01_connect.py --help
 ```
 
 Ожидается Python 3.12, версия пакета 0.1.0 и успешные тесты.
@@ -35,7 +35,7 @@ python examples/01_connect.py --help
 ## 2. Проверить подключение и начальную установку
 
 ```bash
-python examples/01_connect.py --conn sta --ip 192.168.1.120 \
+python tools/hardware_checks/01_connect.py --conn sta --ip 192.168.1.120 \
   --local-ip 192.168.1.100 --seconds 10 --debug \
   --log-file artifacts/01-connect-sta.log
 ```
@@ -56,7 +56,7 @@ python examples/01_connect.py --conn sta --ip 192.168.1.120 \
 Только чтобы отделить ошибку сети от ошибки действий башни:
 
 ```bash
-python examples/01_connect.py --conn sta --ip 192.168.1.120 \
+python tools/hardware_checks/01_connect.py --conn sta --ip 192.168.1.120 \
   --local-ip 192.168.1.100 --no-prepare --debug \
   --log-file artifacts/01-connect-diagnostic.log
 ```
@@ -70,7 +70,7 @@ python examples/01_connect.py --conn sta --ip 192.168.1.120 \
 Повторить обычный `01_connect.py` в AP-режиме:
 
 ```bash
-python examples/01_connect.py --conn ap --seconds 10 --debug \
+python tools/hardware_checks/01_connect.py --conn ap --seconds 10 --debug \
   --log-file artifacts/01-connect-ap.log
 ```
 
@@ -81,7 +81,7 @@ python examples/01_connect.py --conn ap --seconds 10 --debug \
 Сначала небольшой набор:
 
 ```bash
-python examples/02_telemetry.py --conn ap --seconds 15 --frequency 10 \
+python tools/hardware_checks/02_telemetry.py --conn ap --seconds 15 --frequency 10 \
   --topics battery attitude gimbal --output artifacts/telemetry-basic \
   --log-file artifacts/02-basic.log
 ```
@@ -89,7 +89,7 @@ python examples/02_telemetry.py --conn ap --seconds 15 --frequency 10 \
 Затем IMU:
 
 ```bash
-python examples/02_telemetry.py --conn ap --seconds 30 --frequency 50 \
+python tools/hardware_checks/02_telemetry.py --conn ap --seconds 30 --frequency 50 \
   --topics imu attitude gimbal position esc --output artifacts/telemetry-full \
   --log-file artifacts/02-full.log
 ```
@@ -119,7 +119,7 @@ python examples/02_telemetry.py --conn ap --seconds 30 --frequency 50 \
 ## 4. Проверить сжатое видео без декодера
 
 ```bash
-python examples/03_camera.py --conn ap --seconds 15 \
+python tools/hardware_checks/03_camera.py --conn ap --seconds 15 \
   --record-h264 artifacts/camera-raw.h264 --log-file artifacts/03-raw.log
 ```
 
@@ -139,7 +139,7 @@ ffplay -f h264 artifacts/camera-raw.h264
 ## 5. Проверить декодирование и изображение
 
 ```bash
-python examples/03_camera.py --conn ap --seconds 20 --resolution 720p \
+python tools/hardware_checks/03_camera.py --conn ap --seconds 20 --resolution 720p \
   --log-file artifacts/03-preview.log
 ```
 
@@ -147,7 +147,7 @@ python examples/03_camera.py --conn ap --seconds 20 --resolution 720p \
 Q или Esc. На машине без дисплея:
 
 ```bash
-python examples/03_camera.py --conn ap --seconds 20 --headless
+python tools/hardware_checks/03_camera.py --conn ap --seconds 20 --headless
 ```
 
 Зафиксировать размер кадра, dtype, примерную частоту, пропуски и субъективную
@@ -161,7 +161,7 @@ python examples/03_camera.py --conn ap --seconds 20 --headless
 ## 6. Проверить видео и IMU одновременно
 
 ```bash
-python examples/05_camera_and_imu.py --conn ap --seconds 30 \
+python tools/hardware_checks/05_camera_and_imu.py --conn ap --seconds 30 \
   --log-file artifacts/05-concurrent.log
 ```
 
@@ -174,7 +174,7 @@ python examples/05_camera_and_imu.py --conn ap --seconds 30 \
 Не выполнять этот шаг, пока предыдущие не прошли. Пример требует явный флаг.
 
 ```bash
-python examples/04_motion.py --conn ap --target chassis --allow-motion \
+python tools/hardware_checks/04_motion.py --conn ap --target chassis --allow-motion \
   --log-file artifacts/04-chassis.log
 ```
 
@@ -192,7 +192,7 @@ python examples/04_motion.py --conn ap --target chassis --allow-motion \
 Позиционирование башни:
 
 ```bash
-python examples/04_motion.py --conn ap --target gimbal --allow-motion \
+python tools/hardware_checks/04_motion.py --conn ap --target gimbal --allow-motion \
   --log-file artifacts/04-gimbal.log
 ```
 

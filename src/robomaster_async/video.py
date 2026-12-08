@@ -22,7 +22,7 @@ class VideoFrame:
     index: int
     decoded_monotonic_ns: int
     decoded_unix_ns: int
-    image: Any  # numpy.ndarray, BGR uint8; imported only with video extra
+    image: Any  # numpy.ndarray, BGR uint8; imported lazily by the decoder
 
 
 @dataclass(frozen=True, slots=True)
@@ -76,7 +76,7 @@ class Camera:
                     import av
                 except ImportError as exc:
                     raise RoboMasterError(
-                        "Install robomaster-async[video] to decode video"
+                        "Install the package dependencies to decode video"
                     ) from exc
                 codec = av.CodecContext.create("h264", "r")
             self.frames = SampleStream(frame_capacity)
