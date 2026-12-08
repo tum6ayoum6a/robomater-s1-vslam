@@ -7,3 +7,10 @@ dist/
 .ruff_cache/
 artifacts/
 image.jpg
+
+# ROS 2 workspace outputs and externally managed source checkouts
+ros2_ws/install/
+ros2_ws/log/
+ros2_ws/src/external/
+*.db3
+*.mcap
