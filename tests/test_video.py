@@ -11,7 +11,7 @@ HAS_VIDEO = (
 )
 
 
-@unittest.skipUnless(HAS_VIDEO, "Install .[video] for the real H264 round-trip test")
+@unittest.skipUnless(HAS_VIDEO, "Install package dependencies for the real H264 round-trip test")
 class VideoDecoderTests(unittest.TestCase):
     def test_incremental_h264_parser_handles_arbitrary_tcp_boundaries(self):
         import av
