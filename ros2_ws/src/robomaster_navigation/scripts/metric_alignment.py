@@ -1,0 +1,269 @@
+#!/usr/bin/env python3
+"""Experimental monocular-to-metric alignment anchored in wheel/IMU odometry.
+
+Never consumes ground truth or ToF; visual_map remains scale-free and separate.
+"""
+
+import json
+import math
+import time
+from collections import deque
+from pathlib import Path
+
+import numpy as np
+import rclpy
+from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped
+from nav_msgs.msg import Odometry
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile
+from scipy.spatial.transform import Rotation
+from sensor_msgs.msg import JointState, PointCloud2
+from sensor_msgs_py.point_cloud2 import create_cloud_xyz32, read_points
+from similarity import fit_similarity
+from std_msgs.msg import String
+from std_srvs.srv import Trigger
+from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformListener
+
+
+def stamp_seconds(stamp):
+    return stamp.sec + stamp.nanosec * 1e-9
+
+
+def matrix(pose):
+    q, p = pose.orientation, pose.position
+    transform = np.eye(4)
+    transform[:3, :3] = Rotation.from_quat([q.x, q.y, q.z, q.w]).as_matrix()
+    transform[:3, 3] = [p.x, p.y, p.z]
+    return transform
+
+
+class Alignment(Node):
+    def __init__(self):
+        super().__init__("metric_alignment")
+        self.save_path = self.declare_parameter(
+            "save_path", "artifacts/maps/landmarks_metric.ply"
+        ).value
+        self.metric_points = None
+        self.odom = deque(maxlen=1500)
+        self.pairs = deque(maxlen=300)
+        self.solution = None
+        self.last_pair = None
+        self.joints = None
+        self.last_visual_wall = 0.0
+        self.last_odom_stamp = None
+        self.reason = "Waiting for camera translation in two directions"
+        qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.status = self.create_publisher(String, "/localization/status", qos)
+        self.pose_pub = self.create_publisher(
+            PoseWithCovarianceStamped, "/localization/visual_pose_metric", 10
+        )
+        self.cloud_pub = self.create_publisher(PointCloud2, "/localization/landmarks_metric", qos)
+        self.buffer = Buffer()
+        self.listener = TransformListener(self.buffer, self)
+        self.broadcaster = TransformBroadcaster(self)
+        self.create_subscription(Odometry, "/odom", self.local, 50)
+        self.create_subscription(Odometry, "/visual_slam/camera_pose", self.visual, 10)
+        self.create_subscription(PointCloud2, "/visual_slam/landmarks_filtered", self.cloud, qos)
+        self.create_subscription(JointState, "/joint_states", self.on_joints, 10)
+        self.create_service(Trigger, "/localization/reset_alignment", self.reset)
+        self.create_service(Trigger, "/localization/save_metric_map", self.save_map)
+        self.create_timer(0.5, self.report)
+
+    def local(self, msg):
+        t = stamp_seconds(msg.header.stamp)
+        if self.last_odom_stamp is not None and t < self.last_odom_stamp:
+            self.reset(None, Trigger.Response())
+        self.last_odom_stamp = t
+        self.odom.append((t, msg))
+
+    def on_joints(self, msg):
+        self.joints = (stamp_seconds(msg.header.stamp), dict(zip(msg.name, msg.position)))
+
+    def centered(self, t):
+        if self.joints is None or abs(t - self.joints[0]) > 0.3:
+            return False
+        return all(
+            abs(self.joints[1].get(name, math.inf)) < 0.03
+            for name in ("gimbal_yaw_link_joint", "gimbal_pitch_link_joint")
+        )
+
+    def visual(self, msg):
+        t = stamp_seconds(msg.header.stamp)
+        if not self.odom or not self.centered(t):
+            self.reason = "Waiting for odometry and measured centered turret"
+            return
+        _, odom = min(self.odom, key=lambda item: abs(item[0] - t))
+        if abs(stamp_seconds(odom.header.stamp) - t) > 0.08:
+            self.reason = "No synchronized odometry within 80 ms"
+            return
+        try:
+            transform = self.buffer.lookup_transform("base_link", "camera_link", rclpy.time.Time())
+            base_camera = np.eye(4)
+            q, p = transform.transform.rotation, transform.transform.translation
+            base_camera[:3, :3] = Rotation.from_quat([q.x, q.y, q.z, q.w]).as_matrix()
+            base_camera[:3, 3] = [p.x, p.y, p.z]
+            local_base = matrix(odom.pose.pose)
+            local_camera = local_base @ base_camera
+            visual_camera = matrix(msg.pose.pose)
+        except (ValueError, TransformException) as error:
+            self.reason = "Transform unavailable: " + str(error)
+            return
+        if not np.isfinite(visual_camera).all():
+            return
+        self.last_visual_wall = time.monotonic()
+        if self.solution is None:
+            if (
+                self.last_pair is None
+                or np.linalg.norm(local_camera[:3, 3] - self.last_pair) >= 0.025
+            ):
+                self.pairs.append((visual_camera[:3, 3].copy(), local_camera[:3, 3].copy()))
+                self.last_pair = local_camera[:3, 3].copy()
+            try:
+                self.solution = fit_similarity(
+                    [p[0] for p in self.pairs], [p[1] for p in self.pairs]
+                )
+                self.get_logger().info(
+                    f"Metric calibration accepted: scale={self.solution[0]:.5f} "
+                    f"RMSE={self.solution[3]:.4f} m inliers={self.solution[4]}"
+                )
+            except ValueError as error:
+                self.reason = str(error)
+                return
+        scale, rotation, translation, _, _ = self.solution
+        metric_camera = np.eye(4)
+        metric_camera[:3, :3] = rotation @ visual_camera[:3, :3]
+        metric_camera[:3, 3] = scale * rotation @ visual_camera[:3, 3] + translation
+        metric_base = metric_camera @ np.linalg.inv(base_camera)
+        # Reject large tracking jumps rather than injecting them into TF.
+        if np.linalg.norm(metric_base[:3, 3] - local_base[:3, 3]) > 0.75:
+            self.reason = "Visual disagreement >0.75 m; reset/recalibration required"
+            return
+        correction = metric_base @ np.linalg.inv(local_base)
+        # Navigation chain is planar; metric cloud itself retains XYZ structure.
+        yaw = Rotation.from_matrix(correction[:3, :3]).as_euler("xyz")[2]
+        if abs(yaw) > 0.5:
+            self.reason = "Visual heading disagreement >0.5 rad; reset/recalibration required"
+            return
+        q = Rotation.from_euler("z", yaw).as_quat()
+        tf = TransformStamped()
+        tf.header.stamp = msg.header.stamp
+        tf.header.frame_id, tf.child_frame_id = "map", "odom"
+        tf.transform.translation.x, tf.transform.translation.y = map(float, correction[:2, 3])
+        (
+            tf.transform.rotation.x,
+            tf.transform.rotation.y,
+            tf.transform.rotation.z,
+            tf.transform.rotation.w,
+        ) = map(float, q)
+        self.broadcaster.sendTransform(tf)
+        pose = PoseWithCovarianceStamped()
+        pose.header = tf.header
+        pose.pose.pose.position.x, pose.pose.pose.position.y, pose.pose.pose.position.z = map(
+            float, metric_base[:3, 3]
+        )
+        q = Rotation.from_matrix(metric_base[:3, :3]).as_quat()
+        (
+            pose.pose.pose.orientation.x,
+            pose.pose.pose.orientation.y,
+            pose.pose.pose.orientation.z,
+            pose.pose.pose.orientation.w,
+        ) = map(float, q)
+        # Assumed output uncertainty, not calibrated sensor accuracy.
+        for index in (0, 7, 14):
+            pose.pose.covariance[index] = 0.04
+        for index in (21, 28, 35):
+            pose.pose.covariance[index] = 0.03
+        self.pose_pub.publish(pose)
+        self.reason = "Aligned; scale frozen until explicit reset"
+
+    def cloud(self, msg):
+        if self.solution is None or not self.reason.startswith("Aligned;"):
+            return
+        scale, rotation, translation, _, _ = self.solution
+        points = list(read_points(msg, field_names=("x", "y", "z"), skip_nans=True))
+        xyz = np.array([list(p) for p in points], dtype=float).reshape(-1, 3)
+        transformed = scale * xyz @ rotation.T + translation
+        self.metric_points = transformed.copy()
+        header = msg.header
+        header.frame_id = "map"
+        self.cloud_pub.publish(create_cloud_xyz32(header, transformed.astype(np.float32)))
+
+    def reset(self, _request, response):
+        self.solution = None
+        self.metric_points = None
+        self.last_visual_wall = 0.0
+        self.pairs.clear()
+        self.odom.clear()
+        self.last_pair = None
+        self.reason = "Alignment reset; move camera in two directions"
+        from std_msgs.msg import Header
+
+        self.cloud_pub.publish(
+            create_cloud_xyz32(
+                Header(stamp=self.get_clock().now().to_msg(), frame_id="map"),
+                np.empty((0, 3), dtype=np.float32),
+            )
+        )
+        response.success, response.message = True, self.reason
+        return response
+
+    def save_map(self, _request, response):
+        if (
+            self.metric_points is None
+            or not len(self.metric_points)
+            or not self.reason.startswith("Aligned;")
+            or time.monotonic() - self.last_visual_wall > 2
+        ):
+            response.success, response.message = False, "No current aligned metric cloud"
+            return response
+        path = Path(self.save_path).expanduser().resolve()
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            temporary = path.with_suffix(path.suffix + ".tmp")
+            with temporary.open("w") as stream:
+                stream.write(
+                    "ply\nformat ascii 1.0\ncomment map units metres; wheel-anchored experimental scale\n"
+                )
+                stream.write(f"element vertex {len(self.metric_points)}\n")
+                stream.write("property float x\nproperty float y\nproperty float z\nend_header\n")
+                np.savetxt(stream, self.metric_points, fmt="%.9g")
+            temporary.replace(path)
+            response.success, response.message = True, str(path)
+        except OSError as error:
+            response.success, response.message = False, str(error)
+        return response
+
+    def report(self):
+        report = {
+            "aligned": self.solution is not None,
+            "usable": self.solution is not None
+            and self.reason.startswith("Aligned;")
+            and time.monotonic() - self.last_visual_wall < 2.0,
+            "reason": self.reason,
+            "pairs": len(self.pairs),
+            "visual_age_wall_s": time.monotonic() - self.last_visual_wall
+            if self.last_visual_wall
+            else None,
+        }
+        if self.solution is not None:
+            report.update(
+                scale_to_m=self.solution[0], fit_rmse_m=self.solution[3], inliers=self.solution[4]
+            )
+        self.status.publish(String(data=json.dumps(report)))
+
+
+def main():
+    rclpy.init()
+    node = Alignment()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()

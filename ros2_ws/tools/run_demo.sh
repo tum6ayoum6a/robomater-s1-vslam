@@ -15,6 +15,7 @@ for demo_arg in "$@"; do
     navigation:=true)
       echo "Lidar navigation removed; camera+ToF Nav2 is not implemented yet." >&2
       exit 2 ;;
+    metric:=true) demo_vslam=true; demo_args+=("$demo_arg" "vslam:=true") ;;
     vslam:=true) demo_vslam=true; demo_args+=("$demo_arg") ;;
     *) demo_args+=("$demo_arg") ;;
   esac
@@ -38,6 +39,6 @@ export ROBOMASTER_RESOURCE_PROFILE=interactive
 if [[ "${demo_gui,,}" == "true" || "$demo_gui" == "1" ]]; then
   export ROBOMASTER_MIN_AVAILABLE_MIB=6400
 else
-  export ROBOMASTER_MIN_AVAILABLE_MIB=4500
+  export ROBOMASTER_MIN_AVAILABLE_MIB=3500
 fi
 exec /usr/bin/python3 tools/render_exec.py --mode "$demo_rendering" -- tools/limited_run.sh taskset -c "$demo_cpu" ros2 launch robomaster_navigation demo.launch.py "$@"
