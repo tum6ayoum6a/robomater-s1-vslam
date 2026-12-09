@@ -7,6 +7,7 @@ read -r demo_cpu < <(python3 -c 'import os; print(",".join(map(str, sorted(os.sc
 demo_rendering=auto
 demo_args=()
 demo_vslam=false
+demo_bootstrap=false
 for demo_arg in "$@"; do
   case "$demo_arg" in
     rendering:=*) demo_rendering=${demo_arg#rendering:=} ;;
@@ -15,6 +16,7 @@ for demo_arg in "$@"; do
     navigation:=true)
       echo "Lidar navigation removed; camera+ToF Nav2 is not implemented yet." >&2
       exit 2 ;;
+    bootstrap:=true) demo_bootstrap=true; demo_vslam=true; demo_args+=("$demo_arg" "metric:=true" "vslam:=true") ;;
     metric:=true) demo_vslam=true; demo_args+=("$demo_arg" "vslam:=true") ;;
     vslam:=true) demo_vslam=true; demo_args+=("$demo_arg") ;;
     *) demo_args+=("$demo_arg") ;;
@@ -27,7 +29,7 @@ if [[ "$demo_vslam" == true ]]; then
     exit 1
   fi
   sha256sum --check assets.sha256
-  set -- "$@" "vocab:=$PWD/assets/orb_vocab.fbow"
+  set -- "vocab:=$PWD/assets/orb_vocab.fbow" "$@"
 fi
 demo_gui=false
 for demo_arg in "$@"; do
@@ -41,4 +43,8 @@ if [[ "${demo_gui,,}" == "true" || "$demo_gui" == "1" ]]; then
 else
   export ROBOMASTER_MIN_AVAILABLE_MIB=3500
 fi
-exec /usr/bin/python3 tools/render_exec.py --mode "$demo_rendering" -- tools/limited_run.sh taskset -c "$demo_cpu" ros2 launch robomaster_navigation demo.launch.py "$@"
+if [[ "$demo_bootstrap" == true ]]; then
+  echo "Automatic Gazebo startup motion enabled; do not run teleop until bootstrap finishes." >&2
+fi
+cd "$ros_workspace_root/.."
+exec /usr/bin/python3 "$ros_workspace_root/tools/render_exec.py" --mode "$demo_rendering" -- "$ros_workspace_root/tools/limited_run.sh" taskset -c "$demo_cpu" ros2 launch robomaster_navigation demo.launch.py "$@"

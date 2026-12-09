@@ -1,4 +1,4 @@
-"""Interactive simulator with RViz and optional diagnostic lidar navigation."""
+"""RGB/ToF simulator, masked SLAM and optional wheel/IMU metric alignment."""
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -17,6 +17,7 @@ def generate_launch_description():
             DeclareLaunchArgument("navigation", default_value="false"),
             DeclareLaunchArgument("vslam", default_value="false"),
             DeclareLaunchArgument("metric", default_value="false"),
+            DeclareLaunchArgument("bootstrap", default_value="false"),
             DeclareLaunchArgument("vocab", default_value=""),
             DeclareLaunchArgument("gui", default_value="false"),
             DeclareLaunchArgument("rviz", default_value="true"),
@@ -41,6 +42,23 @@ def generate_launch_description():
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(nav + "/launch/localization.launch.py"),
                 condition=IfCondition(LaunchConfiguration("metric")),
+            ),
+            Node(
+                package="robomaster_navigation",
+                executable="bootstrap_slam.py",
+                parameters=[{"use_sim_time": True}],
+                condition=IfCondition(
+                    PythonExpression(
+                        [
+                            "'",
+                            LaunchConfiguration("bootstrap"),
+                            "' == 'true' and '",
+                            LaunchConfiguration("metric"),
+                            "' == 'true'",
+                        ]
+                    )
+                ),
+                output="screen",
             ),
             Node(
                 package="rviz2",

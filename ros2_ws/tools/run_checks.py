@@ -19,7 +19,14 @@ def main():
     parser.add_argument(
         "--metric", action="store_true", help="Check wheel/IMU EKF and visual metric alignment"
     )
+    parser.add_argument(
+        "--bootstrap",
+        action="store_true",
+        help="Test optional startup motion instead of checker driving",
+    )
     args = parser.parse_args()
+    if args.bootstrap and not args.metric:
+        parser.error("--bootstrap requires --metric")
     if args.metric and args.phase != "stella":
         parser.error("--metric requires stella")
     if args.interactive and args.phase != "stella":
@@ -84,6 +91,7 @@ def main():
                     "gui:=false",
                     "rviz:=" + str(args.interactive).lower(),
                     "metric:=" + str(args.metric).lower(),
+                    "bootstrap:=" + str(args.bootstrap).lower(),
                     "vslam:=true",
                     "vocab:=" + str(workspace / "assets/orb_vocab.fbow"),
                 ]
@@ -123,6 +131,8 @@ def main():
         }[args.phase]
         if args.metric:
             checker.append("--metric")
+        if args.bootstrap:
+            checker.append("--bootstrap")
         check = launch("check", checker)
         deadline = time.monotonic() + 900
         while check.poll() is None:
