@@ -12,7 +12,7 @@ from geometry_msgs.msg import PoseArray, PoseWithCovarianceStamped, Twist
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
-from sensor_msgs.msg import PointCloud2
+from sensor_msgs.msg import Image, PointCloud2
 from sensor_msgs_py.point_cloud2 import read_points
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
@@ -22,7 +22,10 @@ from visualization_msgs.msg import Marker
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--metric", action="store_true")
+    parser.add_argument("--bootstrap", action="store_true")
     args = parser.parse_args()
+    if args.bootstrap and not args.metric:
+        parser.error("--bootstrap requires --metric")
     rclpy.init()
     node = Node("check_stella")
     state = {"frames": 0}
@@ -31,6 +34,7 @@ def main():
     local_poses = []
     metric_poses = []
     state["metric_points"] = 0
+    state["debug_frames"] = 0
     state["status_marker"] = False
     status_stages = set()
     prealignment_points = []
@@ -51,6 +55,19 @@ def main():
         )
 
     if args.metric:
+
+        def debug_frame(_msg):
+            state["debug_frames"] += 1
+
+        node.create_subscription(
+            Image, "/visual_slam/debug_image", debug_frame, qos_profile_sensor_data
+        )
+        node.create_subscription(
+            String,
+            "/simulation/bootstrap_status",
+            lambda m: state.update(bootstrap=m.data),
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
+        )
 
         def alignment_status(msg):
             status = json.loads(msg.data)
@@ -188,17 +205,21 @@ def main():
 
     try:
         spin_until(lambda: "odom" in state, 90)
-        for segment in [(-0.12, 0.0, 0.0, 7), (0.0, 0.12, 0.0, 5), (0.12, 0.0, 0.0, 5)]:
-            drive(*segment)
-        if args.metric:
-            # Initialization can consume part of the first leg. Obtain more data
-            # instead of accepting an underconstrained metric fit.
-            for _ in range(2):
-                if state.get("alignment", {}).get("aligned"):
-                    break
-                drive(-0.12, 0.0, 0.0, 4)
-                drive(0.0, -0.12, 0.0, 4)
-            drive(0.0, 0.0, 0.2, 3)
+        if args.bootstrap:
+            spin_until(lambda: state.get("bootstrap", "").startswith(("done", "failed")), 360)
+            assert state["bootstrap"] == "done", state["bootstrap"]
+        else:
+            for segment in [(-0.12, 0.0, 0.0, 7), (0.0, 0.12, 0.0, 5), (0.12, 0.0, 0.0, 5)]:
+                drive(*segment)
+            if args.metric:
+                # Initialization can consume part of the first leg. Obtain more data
+                # instead of accepting an underconstrained metric fit.
+                for _ in range(2):
+                    if state.get("alignment", {}).get("aligned"):
+                        break
+                    drive(-0.12, 0.0, 0.0, 4)
+                    drive(0.0, -0.12, 0.0, 4)
+                drive(0.0, 0.0, 0.2, 3)
         print(f"Processed image callbacks: {state['frames']}; poses: {len(poses)}", flush=True)
         pub.publish(Twist())
         spin_until(
@@ -264,6 +285,10 @@ def main():
             print("METRIC_DIAGNOSTICS: " + json.dumps(report["metric"]), flush=True)
             assert report["metric"]["alignment"]["aligned"]
             assert state["status_marker"], "No localization status marker"
+            assert state["debug_frames"] > 0, "No ORB debug images"
+            assert state["alignment"].get("stella", {}).get("processed_frames", 0) > 0
+            report["metric"]["bootstrap"] = state.get("bootstrap")
+            report["metric"]["debug_images"] = state["debug_frames"]
             report["metric"]["status_stages_seen"] = sorted(s for s in status_stages if s)
             report["metric"]["filtered_points_before_alignment"] = max(
                 prealignment_points, default=0
@@ -279,8 +304,9 @@ def main():
             assert max(local_errors) < 0.15, "Local EKF does not track physical motion"
             assert report["metric"]["visual_xy_median_error_m"] < 0.25
             assert report["metric"]["visual_xy_max_error_m"] < 0.5
-            assert abs(local_poses[-1][3] - ground_truth[-1][3]) < 0.1, "Gyro yaw mismatch"
-            assert abs(ground_truth[-1][3]) > 0.4, "Rotation not exercised"
+            if not args.bootstrap:
+                assert abs(local_poses[-1][3] - ground_truth[-1][3]) < 0.1, "Gyro yaw mismatch"
+                assert abs(ground_truth[-1][3]) > 0.4, "Rotation not exercised"
         output = Path("artifacts/stella")
         output.mkdir(parents=True, exist_ok=True)
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")

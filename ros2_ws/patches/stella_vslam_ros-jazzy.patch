@@ -1,17 +1,33 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index fd05f8f..e730265 100644
+index fd05f8f..99cbaef 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -136,7 +136,7 @@ find_package(Threads REQUIRED)
+@@ -122,6 +122,7 @@ find_package(message_filters REQUIRED)
+ find_package(geometry_msgs REQUIRED)
+ find_package(nav_msgs REQUIRED)
+ find_package(sensor_msgs REQUIRED)
++find_package(std_msgs REQUIRED)
+ find_package(tf2 REQUIRED)
+ find_package(tf2_eigen REQUIRED)
+ find_package(tf2_geometry_msgs REQUIRED)
+@@ -136,7 +137,7 @@ find_package(Threads REQUIRED)
  find_package(stella_vslam REQUIRED)
- 
+
  # OpenCV
 -find_package(OpenCV 3.3.1 QUIET)
 +find_package(OpenCV 4.0 QUIET)
  if(NOT OpenCV_FOUND)
      find_package(OpenCV 4.0)
      if(NOT OpenCV_FOUND)
-@@ -251,10 +251,6 @@ if(spdlog_FOUND)
+@@ -239,6 +240,7 @@ ament_target_dependencies(stella_vslam_ros_system
+   geometry_msgs
+   nav_msgs
+   sensor_msgs
++  std_msgs
+   tf2
+   tf2_eigen
+   tf2_geometry_msgs
+@@ -251,10 +253,6 @@ if(spdlog_FOUND)
    target_link_libraries(stella_vslam_ros_system PRIVATE
      spdlog::spdlog)
  endif()
@@ -22,20 +38,34 @@ index fd05f8f..e730265 100644
  install(TARGETS
    stella_vslam_ros_system
    EXPORT export_${PROJECT_NAME}
+diff --git a/package.xml b/package.xml
+index 2da33ad..8b75d7f 100644
+--- a/package.xml
++++ b/package.xml
+@@ -27,6 +27,7 @@
+     <depend>geometry_msgs</depend>
+     <depend>nav_msgs</depend>
+     <depend>sensor_msgs</depend>
++    <depend>std_msgs</depend>
+     <depend>message_filters</depend>
+     <depend>yaml-cpp</depend>
+     <depend>tf2</depend>
 diff --git a/src/stella_vslam_ros.cc b/src/stella_vslam_ros.cc
-index b0eaafb..57042f0 100644
+index b0eaafb..29408f2 100644
 --- a/src/stella_vslam_ros.cc
 +++ b/src/stella_vslam_ros.cc
-@@ -1,6 +1,8 @@
+@@ -1,6 +1,10 @@
  #include <stella_vslam_ros.h>
  #include <stella_vslam/publish/map_publisher.h>
++#include <stella_vslam/publish/frame_publisher.h>
++#include <opencv2/imgproc.hpp>
  #include <stella_vslam/data/keyframe.h>
 +#include <stella_vslam/data/landmark.h>
 +#include <sensor_msgs/point_cloud2_iterator.hpp>
- 
+
  #include <chrono>
- 
-@@ -35,6 +37,11 @@ system::system(const std::shared_ptr<stella_vslam::system>& slam,
+
+@@ -35,6 +39,13 @@ system::system(const std::shared_ptr<stella_vslam::system>& slam,
        map_to_odom_broadcaster_(std::make_shared<tf2_ros::TransformBroadcaster>(node_)),
        tf_(std::make_unique<tf2_ros::Buffer>(node_->get_clock())),
        transform_listener_(std::make_shared<tf2_ros::TransformListener>(*tf_)) {
@@ -44,10 +74,12 @@ index b0eaafb..57042f0 100644
 +        if (mask_.empty()) throw std::runtime_error("Cannot load SLAM mask: " + mask_img_path);
 +        RCLCPP_INFO(node_->get_logger(), "ORB exclusion mask loaded: %s (%dx%d)", mask_img_path.c_str(), mask_.cols, mask_.rows);
 +    }
++    tracking_status_pub_ = node_->create_publisher<std_msgs::msg::String>("~/tracking_status", rclcpp::QoS(1).transient_local());
++    debug_image_pub_ = node_->create_publisher<sensor_msgs::msg::Image>("~/debug_image", rclcpp::SensorDataQoS().keep_last(1));
      custom_qos_.depth = 1;
      init_pose_sub_ = node_->create_subscription<geometry_msgs::msg::PoseWithCovarianceStamped>(
          "/initialpose", 1,
-@@ -116,6 +123,43 @@ void system::publish_keyframes(const rclcpp::Time& stamp) {
+@@ -116,6 +127,68 @@ void system::publish_keyframes(const rclcpp::Time& stamp) {
      }
      keyframes_pub_->publish(keyframes_msg);
      keyframes_2d_pub_->publish(keyframes_2d_msg);
@@ -88,11 +120,52 @@ index b0eaafb..57042f0 100644
 +    cloud.is_dense = true;
 +    landmarks_pub_->publish(cloud);
 +
++}
++
++void system::publish_diagnostics(const sensor_msgs::msg::Image::ConstSharedPtr& msg, bool pose_valid) {
++    const auto frame = slam_->get_frame_publisher();
++    const auto keypoints = frame->get_keypoints();
++    const auto state = frame->get_tracking_state();
++    std_msgs::msg::String status;
++    status.data = "{\"state\":\"" + state + "\",\"keypoints\":" + std::to_string(keypoints.size())
++        + ",\"processed_frames\":" + std::to_string(++processed_frames_)
++        + ",\"pose_valid\":" + (pose_valid ? "true" : "false") + "}";
++    tracking_status_pub_->publish(status);
++    const double seconds = rclcpp::Time(msg->header.stamp).seconds();
++    if (debug_image_pub_->get_subscription_count() == 0 ||
++        (seconds >= last_debug_stamp_ && seconds - last_debug_stamp_ < 0.5)) return;
++    last_debug_stamp_ = seconds;
++    cv::Mat original = frame->get_image();
++    if (original.empty()) return;
++    cv::Mat debug;
++    if (original.channels() == 1) cv::cvtColor(original, debug, cv::COLOR_GRAY2BGR);
++    else if (encoding_ == "rgb8") cv::cvtColor(original, debug, cv::COLOR_RGB2BGR);
++    else original.copyTo(debug);
++    for (const auto& point : keypoints) cv::circle(debug, point.pt, 2, cv::Scalar(0, 255, 0), 1);
++    cv::putText(debug, state + " | ORB " + std::to_string(keypoints.size()), cv::Point(10, 24),
++                cv::FONT_HERSHEY_SIMPLEX, 0.6, cv::Scalar(0, 255, 255), 2);
++    debug_image_pub_->publish(*cv_bridge::CvImage(msg->header, "bgr8", debug).toImageMsg());
  }
- 
+
  void system::setParams() {
+@@ -231,6 +304,7 @@ void mono::callback(sensor_msgs::msg::Image::UniquePtr msg_unique_ptr) {
+
+     // input the current frame and estimate the camera pose
+     auto cam_pose_wc = slam_->feed_monocular_frame(cv_bridge::toCvShare(msg, encoding_)->image, timestamp, mask_);
++    publish_diagnostics(msg, static_cast<bool>(cam_pose_wc));
+
+     const rclcpp::Time tp_2 = node_->now();
+     const double track_time = (tp_2 - tp_1).seconds();
+@@ -255,6 +329,7 @@ void mono::callback(const sensor_msgs::msg::Image::ConstSharedPtr& msg) {
+
+     // input the current frame and estimate the camera pose
+     auto cam_pose_wc = slam_->feed_monocular_frame(cv_bridge::toCvShare(msg, encoding_)->image, timestamp, mask_);
++    publish_diagnostics(msg, static_cast<bool>(cam_pose_wc));
+
+     const rclcpp::Time tp_2 = node_->now();
+     const double track_time = (tp_2 - tp_1).seconds();
 diff --git a/src/stella_vslam_ros.h b/src/stella_vslam_ros.h
-index 35b7c16..39cba55 100644
+index 35b7c16..0aff7c0 100644
 --- a/src/stella_vslam_ros.h
 +++ b/src/stella_vslam_ros.h
 @@ -12,7 +12,7 @@
@@ -103,21 +176,34 @@ index 35b7c16..39cba55 100644
 +#include <cv_bridge/cv_bridge.hpp>
  #include <nav_msgs/msg/odometry.hpp>
  #include <geometry_msgs/msg/pose_array.hpp>
- 
-@@ -22,6 +22,7 @@
- 
+
+@@ -22,6 +22,8 @@
+
  #include <opencv2/core/core.hpp>
  #include <sensor_msgs/msg/image.hpp>
++#include <std_msgs/msg/string.hpp>
 +#include <sensor_msgs/msg/point_cloud2.hpp>
  #include <geometry_msgs/msg/pose_with_covariance_stamped.hpp>
- 
+
  namespace stella_vslam_ros {
-@@ -40,6 +41,8 @@ public:
+@@ -33,6 +35,7 @@ public:
+     void publish_pose(const Eigen::Matrix4d& cam_pose_wc, const rclcpp::Time& stamp);
+     void publish_keyframes(const rclcpp::Time& stamp);
+     void setParams();
++    void publish_diagnostics(const sensor_msgs::msg::Image::ConstSharedPtr& msg, bool pose_valid);
+     std::shared_ptr<stella_vslam::system> slam_;
+     std::shared_ptr<stella_vslam::config> cfg_;
+     rclcpp::Node* node_;
+@@ -40,6 +43,12 @@ public:
      cv::Mat mask_;
      std::vector<double> track_times_;
      std::shared_ptr<rclcpp::Publisher<nav_msgs::msg::Odometry>> pose_pub_;
 +    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr landmarks_pub_;
 +    double last_landmark_stamp_ = -1.0;
++    double last_debug_stamp_ = -1.0;
++    uint64_t processed_frames_ = 0;
++    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr tracking_status_pub_;
++    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr debug_image_pub_;
      std::shared_ptr<rclcpp::Publisher<geometry_msgs::msg::PoseArray>> keyframes_pub_;
      std::shared_ptr<rclcpp::Publisher<geometry_msgs::msg::PoseArray>> keyframes_2d_pub_;
      std::shared_ptr<rclcpp::Subscription<geometry_msgs::msg::PoseWithCovarianceStamped>>
