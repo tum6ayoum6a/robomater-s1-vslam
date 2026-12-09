@@ -14,3 +14,5 @@ ros2_ws/log/
 ros2_ws/src/external/
 *.db3
 *.mcap
+ros2_ws/vendor/
+ros2_ws/assets/
