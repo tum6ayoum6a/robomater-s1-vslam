@@ -1,0 +1,10 @@
+{
+  "cpu": "Intel Core i5-12450H",
+  "sample_count": 139,
+  "sample_span_seconds": 87.6855770230004,
+  "mean_cpu_percent_one_core": 13.494284196260285,
+  "p95_cpu_percent_one_core": 23.49331023977395,
+  "max_interval_cpu_percent_one_core": 31.274685989257954,
+  "scope": "run_slam process including all threads; startup, initialization and tracking; entire stack capped at one core",
+  "not_a_realtime_throughput_benchmark": true
+}

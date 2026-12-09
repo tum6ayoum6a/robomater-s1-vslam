@@ -1,0 +1,67 @@
+"""Interactive simulator with RViz and optional diagnostic lidar navigation."""
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.conditions import IfCondition
+from launch.launch_description_sources import PythonLaunchDescriptionSource
+from launch.substitutions import LaunchConfiguration, PythonExpression
+from launch_ros.actions import Node
+
+
+def generate_launch_description():
+    nav = get_package_share_directory("robomaster_navigation")
+    sim = get_package_share_directory("robomaster_sim")
+    return LaunchDescription(
+        [
+            DeclareLaunchArgument("navigation", default_value="false"),
+            DeclareLaunchArgument("vslam", default_value="false"),
+            DeclareLaunchArgument("vocab", default_value=""),
+            DeclareLaunchArgument("gui", default_value="false"),
+            DeclareLaunchArgument("rviz", default_value="true"),
+            DeclareLaunchArgument("software_rendering", default_value="false"),
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(sim + "/launch/sim.launch.py"),
+                launch_arguments={
+                    "gui": LaunchConfiguration("gui"),
+                    "software_rendering": LaunchConfiguration("software_rendering"),
+                }.items(),
+            ),
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(nav + "/launch/diagnostic_navigation.launch.py"),
+                condition=IfCondition(LaunchConfiguration("navigation")),
+            ),
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(nav + "/launch/stella.launch.py"),
+                launch_arguments={"vocab": LaunchConfiguration("vocab")}.items(),
+                condition=IfCondition(LaunchConfiguration("vslam")),
+            ),
+            Node(
+                package="rviz2",
+                executable="rviz2",
+                parameters=[{"use_sim_time": True}],
+                arguments=[
+                    "-d",
+                    PythonExpression(
+                        [
+                            "'" + nav + "/config/vslam.rviz' if '",
+                            LaunchConfiguration("vslam"),
+                            "' == 'true' else '" + nav + "/config/demo.rviz'",
+                        ]
+                    ),
+                    "-f",
+                    PythonExpression(
+                        [
+                            "'visual_map' if '",
+                            LaunchConfiguration("vslam"),
+                            "' == 'true' else ('map' if '",
+                            LaunchConfiguration("navigation"),
+                            "' == 'true' else 'odom')",
+                        ]
+                    ),
+                ],
+                condition=IfCondition(LaunchConfiguration("rviz")),
+                output="screen",
+            ),
+        ]
+    )

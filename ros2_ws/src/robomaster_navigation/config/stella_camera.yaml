@@ -1,0 +1,30 @@
+Camera:
+  name: Gazebo RoboMaster 640x480
+  setup: monocular
+  model: perspective
+  fx: 467.742703
+  fy: 467.742703
+  cx: 320.0
+  cy: 240.0
+  k1: 0.0
+  k2: 0.0
+  p1: 0.0
+  p2: 0.0
+  k3: 0.0
+  fps: 15.0
+  cols: 640
+  rows: 480
+  color_order: RGB
+Preprocessing:
+  min_size: 480
+Feature:
+  name: simulation ORB
+  scale_factor: 1.2
+  num_levels: 8
+  ini_fast_threshold: 12
+  min_fast_threshold: 5
+Mapping:
+  baseline_dist_thr_ratio: 0.02
+  redundant_obs_ratio_thr: 0.9
+  num_covisibilities_for_landmark_generation: 10
+  num_covisibilities_for_landmark_fusion: 10

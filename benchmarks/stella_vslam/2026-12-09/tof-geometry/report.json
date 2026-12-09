@@ -1,0 +1,69 @@
+{
+  "tof": {
+    "initial_range_m": 0.9100000262260437,
+    "field_of_view_rad": 0.3490658402442932,
+    "after_forward_m": 0.6100000143051147,
+    "approach_m": 0.30000001192092896
+  },
+  "forward": {
+    "before": [
+      6.039942796307399e-10,
+      -1.924824846451398e-18,
+      -2.126818313794902e-18
+    ],
+    "after": [
+      0.299666106548763,
+      -1.9060863649901053e-16,
+      -8.505102536943287e-18
+    ],
+    "delta": 0.2996661059447687
+  },
+  "lateral": {
+    "before": [
+      0.299666106548763,
+      -1.9060863649901053e-16,
+      -8.505102536943287e-18
+    ],
+    "after": [
+      0.29966610651658987,
+      0.29939979010225193,
+      -1.1881059617881636e-08
+    ],
+    "delta": 0.2993997901022521
+  },
+  "rotation": {
+    "before": [
+      0.29966610651658987,
+      0.29939979010225193,
+      -1.1881059617881636e-08
+    ],
+    "after": [
+      0.29966610691823237,
+      0.299399787420342,
+      0.6011995976303421
+    ],
+    "delta": 0.6011996095114017
+  },
+  "watchdog_drift_m": 0.0,
+  "gimbal": {
+    "gimbal_yaw_link_joint": 0.2999998325553576,
+    "gimbal_pitch_link_joint": 0.10334975279522145,
+    "camera_link_joint": 0.0,
+    "camera_optical_frame_joint": 0.0,
+    "tof_link_joint": 0.0,
+    "front_left_wheel_joint": -1.9935466664520824,
+    "front_right_wheel_joint": 9.998453332329373,
+    "rear_left_wheel_joint": 5.990453332728827,
+    "rear_right_wheel_joint": 2.014453333132324
+  },
+  "topics": {
+    "joint_states": 6827,
+    "tof/range": 274,
+    "imu/data": 1366,
+    "odom": 402,
+    "ground_truth/odom": 401,
+    "camera/camera_info": 207,
+    "camera/image_raw": 164
+  },
+  "passed": true
+}

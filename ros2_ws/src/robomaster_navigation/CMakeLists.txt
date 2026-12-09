@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(robomaster_navigation)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch config maps DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/check_navigation.py scripts/check_stella.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

@@ -1,0 +1,248 @@
+<robot name="robomaster">
+  <link name="base_link">
+    <inertial>
+      <mass value="2.5" />
+      <inertia ixx="0.0075" iyy="0.0075" izz="0.0075" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.29 0.2 0.085" />
+      </geometry>
+      <material name="base_link_color">
+        <color rgba="0.12 0.14 0.18 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.29 0.2 0.085" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="gimbal_yaw_link">
+    <inertial>
+      <mass value="0.35" />
+      <inertia ixx="0.00105" iyy="0.00105" izz="0.00105" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.12 0.13 0.07" />
+      </geometry>
+      <material name="gimbal_yaw_link_color">
+        <color rgba="0.72 0.75 0.78 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.025" rpy="0 0 0" />
+      <geometry>
+        <box size="0.12 0.13 0.07" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="gimbal_yaw_link_joint" type="revolute">
+    <parent link="base_link" />
+    <child link="gimbal_yaw_link" />
+    <origin xyz="0 0 0.08" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-4.36" upper="4.36" effort="8" velocity="15" />
+  </joint>
+  <link name="gimbal_pitch_link">
+    <inertial>
+      <mass value="0.25" />
+      <inertia ixx="0.00075" iyy="0.00075" izz="0.00075" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0.025 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.13 0.085 0.07" />
+      </geometry>
+      <material name="gimbal_pitch_link_color">
+        <color rgba="0.18 0.22 0.28 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0.025 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.13 0.085 0.07" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz=".12 0 0" rpy="0 1.5707963 0" />
+      <geometry>
+        <cylinder radius=".017" length=".14" />
+      </geometry>
+      <material name="barrel_color">
+        <color rgba=".08 .09 .1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="gimbal_pitch_link_joint" type="revolute">
+    <parent link="gimbal_yaw_link" />
+    <child link="gimbal_pitch_link" />
+    <origin xyz="0.015 0 0.065" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.35" upper="0.61" effort="8" velocity="15" />
+  </joint>
+  <link name="camera_link">
+    <inertial>
+      <mass value="0.025" />
+      <inertia ixx="7.500000000000001e-05" iyy="7.500000000000001e-05" izz="7.500000000000001e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="-0.013 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.04 0.025" />
+      </geometry>
+      <material name="camera_link_color">
+        <color rgba="0.03 0.03 0.03 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="-0.013 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.025 0.04 0.025" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="camera_link_joint" type="fixed">
+    <parent link="gimbal_pitch_link" />
+    <child link="camera_link" />
+    <origin xyz="0.07 0 0.065" rpy="0 0 0" />
+  </joint>
+  <link name="camera_optical_frame">
+    <inertial>
+      <mass value="0.001" />
+      <inertia ixx="3e-06" iyy="3e-06" izz="3e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="camera_optical_frame_joint" type="fixed">
+    <parent link="camera_link" />
+    <child link="camera_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963" />
+  </joint>
+  <link name="tof_link">
+    <inertial>
+      <mass value="0.025" />
+      <inertia ixx="7.500000000000001e-05" iyy="7.500000000000001e-05" izz="7.500000000000001e-05" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <joint name="tof_link_joint" type="fixed">
+    <parent link="camera_link" />
+    <child link="tof_link" />
+    <origin xyz="0 0 0.035" rpy="0 0 0" />
+  </joint>
+  <link name="front_left_wheel">
+    <inertial>
+      <mass value="0.12" />
+      <inertia ixx="0.00035999999999999997" iyy="0.00035999999999999997" izz="0.00035999999999999997" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.075" length="0.04" />
+      </geometry>
+      <material name="front_left_wheel_color">
+        <color rgba="0.08 0.08 0.08 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.075" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_left_wheel" />
+    <origin xyz="0.115 0.135 -0.035" rpy="-1.5707963 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.35" upper="0.61" effort="8" velocity="15" />
+  </joint>
+  <link name="front_right_wheel">
+    <inertial>
+      <mass value="0.12" />
+      <inertia ixx="0.00035999999999999997" iyy="0.00035999999999999997" izz="0.00035999999999999997" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.075" length="0.04" />
+      </geometry>
+      <material name="front_right_wheel_color">
+        <color rgba="0.08 0.08 0.08 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.075" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="front_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="front_right_wheel" />
+    <origin xyz="0.115 -0.135 -0.035" rpy="-1.5707963 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.35" upper="0.61" effort="8" velocity="15" />
+  </joint>
+  <link name="rear_left_wheel">
+    <inertial>
+      <mass value="0.12" />
+      <inertia ixx="0.00035999999999999997" iyy="0.00035999999999999997" izz="0.00035999999999999997" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.075" length="0.04" />
+      </geometry>
+      <material name="rear_left_wheel_color">
+        <color rgba="0.08 0.08 0.08 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.075" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_left_wheel" />
+    <origin xyz="-0.115 0.135 -0.035" rpy="-1.5707963 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.35" upper="0.61" effort="8" velocity="15" />
+  </joint>
+  <link name="rear_right_wheel">
+    <inertial>
+      <mass value="0.12" />
+      <inertia ixx="0.00035999999999999997" iyy="0.00035999999999999997" izz="0.00035999999999999997" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.075" length="0.04" />
+      </geometry>
+      <material name="rear_right_wheel_color">
+        <color rgba="0.08 0.08 0.08 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.075" length="0.04" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="rear_right_wheel" />
+    <origin xyz="-0.115 -0.135 -0.035" rpy="-1.5707963 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.35" upper="0.61" effort="8" velocity="15" />
+  </joint>
+</robot>

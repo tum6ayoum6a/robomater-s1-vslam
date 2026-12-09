@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.16)
+project(robomaster_sim)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch worlds config DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/tof_range.py scripts/sim_control.py scripts/check_sim.py scripts/drive_square.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

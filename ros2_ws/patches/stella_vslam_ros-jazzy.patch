@@ -1,0 +1,112 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index fd05f8f..e730265 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -136,7 +136,7 @@ find_package(Threads REQUIRED)
+ find_package(stella_vslam REQUIRED)
+ 
+ # OpenCV
+-find_package(OpenCV 3.3.1 QUIET)
++find_package(OpenCV 4.0 QUIET)
+ if(NOT OpenCV_FOUND)
+     find_package(OpenCV 4.0)
+     if(NOT OpenCV_FOUND)
+@@ -251,10 +251,6 @@ if(spdlog_FOUND)
+   target_link_libraries(stella_vslam_ros_system PRIVATE
+     spdlog::spdlog)
+ endif()
+-if(NOT WIN32)
+-  ament_environment_hooks(
+-    "${ament_cmake_package_templates_ENVIRONMENT_HOOK_LIBRARY_PATH}")
+-endif()
+ install(TARGETS
+   stella_vslam_ros_system
+   EXPORT export_${PROJECT_NAME}
+diff --git a/src/stella_vslam_ros.cc b/src/stella_vslam_ros.cc
+index b0eaafb..85eb1e0 100644
+--- a/src/stella_vslam_ros.cc
++++ b/src/stella_vslam_ros.cc
+@@ -1,6 +1,8 @@
+ #include <stella_vslam_ros.h>
+ #include <stella_vslam/publish/map_publisher.h>
+ #include <stella_vslam/data/keyframe.h>
++#include <stella_vslam/data/landmark.h>
++#include <sensor_msgs/point_cloud2_iterator.hpp>
+ 
+ #include <chrono>
+ 
+@@ -35,6 +37,11 @@ system::system(const std::shared_ptr<stella_vslam::system>& slam,
+       map_to_odom_broadcaster_(std::make_shared<tf2_ros::TransformBroadcaster>(node_)),
+       tf_(std::make_unique<tf2_ros::Buffer>(node_->get_clock())),
+       transform_listener_(std::make_shared<tf2_ros::TransformListener>(*tf_)) {
++    landmarks_pub_ = node_->create_publisher<sensor_msgs::msg::PointCloud2>("~/landmarks", rclcpp::QoS(1).transient_local());
++    if (!mask_img_path.empty()) {
++        if (mask_.empty()) throw std::runtime_error("Cannot load SLAM mask: " + mask_img_path);
++        RCLCPP_INFO(node_->get_logger(), "ORB exclusion mask loaded: %s (%dx%d)", mask_img_path.c_str(), mask_.cols, mask_.rows);
++    }
+     custom_qos_.depth = 1;
+     init_pose_sub_ = node_->create_subscription<geometry_msgs::msg::PoseWithCovarianceStamped>(
+         "/initialpose", 1,
+@@ -116,6 +123,32 @@ void system::publish_keyframes(const rclcpp::Time& stamp) {
+     }
+     keyframes_pub_->publish(keyframes_msg);
+     keyframes_2d_pub_->publish(keyframes_2d_msg);
++    // Publish real triangulated landmarks in the same ROS frame as camera poses.
++    const double seconds = stamp.seconds();
++    if (seconds >= last_landmark_stamp_ && seconds - last_landmark_stamp_ < 0.5) return;
++    last_landmark_stamp_ = seconds;
++    std::vector<std::shared_ptr<stella_vslam::data::landmark>> landmarks;
++    std::set<std::shared_ptr<stella_vslam::data::landmark>> local;
++    slam_->get_map_publisher()->get_landmarks(landmarks, local);
++    std::vector<Eigen::Vector3d> points;
++    for (const auto& landmark : landmarks) {
++        if (!landmark || landmark->will_be_erased()) continue;
++        const Eigen::Vector3d point = rot_ros_to_cv_map_frame_ * landmark->get_pos_in_world();
++        if (point.allFinite()) points.push_back(point);
++    }
++    sensor_msgs::msg::PointCloud2 cloud;
++    cloud.header = keyframes_msg.header;
++    sensor_msgs::PointCloud2Modifier modifier(cloud);
++    modifier.setPointCloud2FieldsByString(1, "xyz");
++    modifier.resize(points.size());
++    sensor_msgs::PointCloud2Iterator<float> x(cloud, "x"), y(cloud, "y"), z(cloud, "z");
++    for (const auto& point : points) {
++        *x = point.x(); *y = point.y(); *z = point.z();
++        ++x; ++y; ++z;
++    }
++    cloud.is_dense = true;
++    landmarks_pub_->publish(cloud);
++
+ }
+ 
+ void system::setParams() {
+diff --git a/src/stella_vslam_ros.h b/src/stella_vslam_ros.h
+index 35b7c16..39cba55 100644
+--- a/src/stella_vslam_ros.h
++++ b/src/stella_vslam_ros.h
+@@ -12,7 +12,7 @@
+ #include <message_filters/synchronizer.h>
+ #include <message_filters/sync_policies/approximate_time.h>
+ #include <message_filters/sync_policies/exact_time.h>
+-#include <cv_bridge/cv_bridge.h>
++#include <cv_bridge/cv_bridge.hpp>
+ #include <nav_msgs/msg/odometry.hpp>
+ #include <geometry_msgs/msg/pose_array.hpp>
+ 
+@@ -22,6 +22,7 @@
+ 
+ #include <opencv2/core/core.hpp>
+ #include <sensor_msgs/msg/image.hpp>
++#include <sensor_msgs/msg/point_cloud2.hpp>
+ #include <geometry_msgs/msg/pose_with_covariance_stamped.hpp>
+ 
+ namespace stella_vslam_ros {
+@@ -40,6 +41,8 @@ public:
+     cv::Mat mask_;
+     std::vector<double> track_times_;
+     std::shared_ptr<rclcpp::Publisher<nav_msgs::msg::Odometry>> pose_pub_;
++    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr landmarks_pub_;
++    double last_landmark_stamp_ = -1.0;
+     std::shared_ptr<rclcpp::Publisher<geometry_msgs::msg::PoseArray>> keyframes_pub_;
+     std::shared_ptr<rclcpp::Publisher<geometry_msgs::msg::PoseArray>> keyframes_2d_pub_;
+     std::shared_ptr<rclcpp::Subscription<geometry_msgs::msg::PoseWithCovarianceStamped>>
