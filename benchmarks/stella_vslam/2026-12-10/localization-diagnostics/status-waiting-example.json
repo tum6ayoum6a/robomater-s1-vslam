@@ -1,0 +1,1 @@
+{"aligned": false, "usable": false, "reason": "Need >=20 synchronized 3D correspondences", "pairs": 15, "visual_age_wall_s": 0.7734543909973581, "stage": "calibrating_scale", "hint": "Drive backward and sideways; keep turret centered", "rgb_messages": 165, "odometry_messages": 1204, "visual_pose_messages": 104, "raw_points": 622, "filtered_points": 560, "metric_points": 0}
