@@ -15,6 +15,13 @@ def generate_launch_description():
             DeclareLaunchArgument("log_level", default_value="info"),
             DeclareLaunchArgument("mask", default_value=share + "/config/camera_mask.png"),
             Node(
+                package="robomaster_navigation",
+                executable="landmark_filter.py",
+                name="landmark_filter",
+                parameters=[share + "/config/landmark_filter.yaml"],
+                output="screen",
+            ),
+            Node(
                 package="stella_vslam_ros",
                 executable="run_slam",
                 name="visual_slam",

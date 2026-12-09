@@ -1,0 +1,8 @@
+landmark_filter:
+  ros__parameters:
+    use_sim_time: true
+    min_observations: 3
+    # Optional radius filter; 0 disables it. Units are arbitrary visual_map units.
+    radius: 0.0
+    min_neighbors: 2
+    save_path: artifacts/maps/landmarks_filtered.ply
