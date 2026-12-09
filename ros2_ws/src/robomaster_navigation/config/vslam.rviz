@@ -11,7 +11,21 @@ Visualization Manager:
     Frame Rate: 15
   Displays:
     - Class: rviz_default_plugins/PointCloud2
-      Name: Triangulated map points
+      Name: Raw map points (comparison)
+      Enabled: false
+      Style: Points
+      Size (Pixels): 2
+      Color Transformer: FlatColor
+      Color: 255; 100; 80
+      Position Transformer: XYZ
+      Topic:
+        Value: /visual_slam/landmarks
+        Reliability Policy: Reliable
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Depth: 1
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Filtered map points
       Enabled: true
       Style: Points
       Size (Pixels): 4
@@ -19,7 +33,7 @@ Visualization Manager:
       Color: 80; 255; 120
       Position Transformer: XYZ
       Topic:
-        Value: /visual_slam/landmarks
+        Value: /visual_slam/landmarks_filtered
         Reliability Policy: Reliable
         Durability Policy: Transient Local
         History Policy: Keep Last

@@ -104,6 +104,8 @@ ros2 run robomaster_sim check_sim.py --output artifacts/simulation
 
 ## stella_vslam
 
+Фильтрация карты и экспорт PLY: [LANDMARK_FILTER.md](LANDMARK_FILTER.md).
+
 Для совместного запуска с RViz, маской дула и автоматическим выбором OpenGL GPU используйте `./ros2_ws/tools/run_demo.sh vslam:=true gui:=false`. Подробности: [INTERACTIVE.md](INTERACTIVE.md).
 
 Внешние исходники скачиваются отдельно, без копирования в наши пакеты:

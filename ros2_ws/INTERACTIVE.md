@@ -106,3 +106,7 @@ ROBOMASTER_RESOURCE_PROFILE=interactive ./ros2_ws/tools/limited_run.sh \
 Источники параметров рендеринга: [Mesa LIBGL_ALWAYS_SOFTWARE](https://docs.mesa3d.org/envvars.html), [NVIDIA PRIME Render Offload](https://download.nvidia.com/XFree86/Linux-x86_64/495.44/README/primerenderoffload.html).
 
 Проверка с маской и аппаратным Intel OpenGL прошла: 944 конечных ориентира, 51 поза камеры; Gazebo без GUI + RViz + ToF. Результаты: `benchmarks/stella_vslam/2026-12-09/masked-gpu`. Для теста использовалась более строгая batch-квота (1 CPU, 2200 MiB), а не интерактивный потолок 5 GiB; это не замер предельного FPS. При штатном завершении Gazebo всё ещё может выдавать SIGSEGV, процессы проверкой очищены.
+
+## Фильтрованная карта
+
+Теперь RViz по умолчанию показывает `Filtered map points`: конечные ориентиры с минимум тремя наблюдениями в ключевых кадрах. Исходное облако можно включить слоем `Raw map points (comparison)`. Настройки, необязательное удаление изолированных точек и сохранение PLY: [LANDMARK_FILTER.md](LANDMARK_FILTER.md).

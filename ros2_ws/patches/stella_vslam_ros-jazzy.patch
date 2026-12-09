@@ -23,7 +23,7 @@ index fd05f8f..e730265 100644
    stella_vslam_ros_system
    EXPORT export_${PROJECT_NAME}
 diff --git a/src/stella_vslam_ros.cc b/src/stella_vslam_ros.cc
-index b0eaafb..85eb1e0 100644
+index b0eaafb..57042f0 100644
 --- a/src/stella_vslam_ros.cc
 +++ b/src/stella_vslam_ros.cc
 @@ -1,6 +1,8 @@
@@ -47,7 +47,7 @@ index b0eaafb..85eb1e0 100644
      custom_qos_.depth = 1;
      init_pose_sub_ = node_->create_subscription<geometry_msgs::msg::PoseWithCovarianceStamped>(
          "/initialpose", 1,
-@@ -116,6 +123,32 @@ void system::publish_keyframes(const rclcpp::Time& stamp) {
+@@ -116,6 +123,43 @@ void system::publish_keyframes(const rclcpp::Time& stamp) {
      }
      keyframes_pub_->publish(keyframes_msg);
      keyframes_2d_pub_->publish(keyframes_2d_msg);
@@ -59,20 +59,31 @@ index b0eaafb..85eb1e0 100644
 +    std::set<std::shared_ptr<stella_vslam::data::landmark>> local;
 +    slam_->get_map_publisher()->get_landmarks(landmarks, local);
 +    std::vector<Eigen::Vector3d> points;
++    std::vector<uint32_t> observations;
 +    for (const auto& landmark : landmarks) {
 +        if (!landmark || landmark->will_be_erased()) continue;
 +        const Eigen::Vector3d point = rot_ros_to_cv_map_frame_ * landmark->get_pos_in_world();
-+        if (point.allFinite()) points.push_back(point);
++        if (point.allFinite()) {
++            points.push_back(point);
++            observations.push_back(landmark->num_observations());
++        }
 +    }
 +    sensor_msgs::msg::PointCloud2 cloud;
 +    cloud.header = keyframes_msg.header;
 +    sensor_msgs::PointCloud2Modifier modifier(cloud);
-+    modifier.setPointCloud2FieldsByString(1, "xyz");
++    modifier.setPointCloud2Fields(4,
++        "x", 1, sensor_msgs::msg::PointField::FLOAT32,
++        "y", 1, sensor_msgs::msg::PointField::FLOAT32,
++        "z", 1, sensor_msgs::msg::PointField::FLOAT32,
++        "observations", 1, sensor_msgs::msg::PointField::UINT32);
 +    modifier.resize(points.size());
 +    sensor_msgs::PointCloud2Iterator<float> x(cloud, "x"), y(cloud, "y"), z(cloud, "z");
++    sensor_msgs::PointCloud2Iterator<uint32_t> obs(cloud, "observations");
++    size_t index = 0;
 +    for (const auto& point : points) {
 +        *x = point.x(); *y = point.y(); *z = point.z();
-+        ++x; ++y; ++z;
++        *obs = observations[index++];
++        ++x; ++y; ++z; ++obs;
 +    }
 +    cloud.is_dense = true;
 +    landmarks_pub_->publish(cloud);
