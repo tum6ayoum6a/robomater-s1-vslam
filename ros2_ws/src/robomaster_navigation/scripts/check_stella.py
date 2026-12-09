@@ -16,6 +16,7 @@ from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py.point_cloud2 import read_points
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
+from visualization_msgs.msg import Marker
 
 
 def main():
@@ -30,6 +31,9 @@ def main():
     local_poses = []
     metric_poses = []
     state["metric_points"] = 0
+    state["status_marker"] = False
+    status_stages = set()
+    prealignment_points = []
 
     def timed_pose(msg, pose):
         return (
@@ -47,6 +51,25 @@ def main():
         )
 
     if args.metric:
+
+        def alignment_status(msg):
+            status = json.loads(msg.data)
+            state["alignment"] = status
+            status_stages.add(status.get("stage"))
+            if not status["aligned"]:
+                prealignment_points.append(status.get("filtered_points", 0))
+
+        def marker(msg):
+            assert msg.header.frame_id == "odom"
+            assert msg.type == Marker.TEXT_VIEW_FACING and "RGB" in msg.text
+            state["status_marker"] = True
+
+        node.create_subscription(
+            Marker,
+            "/localization/status_marker",
+            marker,
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
+        )
         node.create_subscription(
             Odometry,
             "/ground_truth/odom",
@@ -65,7 +88,7 @@ def main():
         node.create_subscription(
             String,
             "/localization/status",
-            lambda m: state.update(alignment=json.loads(m.data)),
+            alignment_status,
             QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
         )
 
@@ -150,23 +173,32 @@ def main():
         s = state["odom"].header.stamp
         return s.sec + s.nanosec * 1e-9
 
+    def drive(x, y, yaw, seconds):
+        command = Twist()
+        command.linear.x = x
+        command.linear.y = y
+        command.angular.z = yaw
+        start = sim_time()
+        deadline = time.monotonic() + seconds * 40 + 30
+        while sim_time() - start < seconds:
+            pub.publish(command)
+            rclpy.spin_once(node, timeout_sec=0.05)
+            if time.monotonic() > deadline:
+                raise RuntimeError("Physics too slow for SLAM test")
+
     try:
         spin_until(lambda: "odom" in state, 90)
-        segments = [(-0.12, 0.0, 0.0, 7), (0.0, 0.12, 0.0, 5), (0.12, 0.0, 0.0, 5)]
+        for segment in [(-0.12, 0.0, 0.0, 7), (0.0, 0.12, 0.0, 5), (0.12, 0.0, 0.0, 5)]:
+            drive(*segment)
         if args.metric:
-            segments.append((0.0, 0.0, 0.2, 3))
-        for x, y, yaw, seconds in segments:
-            command = Twist()
-            command.linear.x = x
-            command.linear.y = y
-            command.angular.z = yaw
-            start = sim_time()
-            deadline = time.monotonic() + seconds * 40 + 30
-            while sim_time() - start < seconds:
-                pub.publish(command)
-                rclpy.spin_once(node, timeout_sec=0.05)
-                if time.monotonic() > deadline:
-                    raise RuntimeError("Physics too slow for SLAM test")
+            # Initialization can consume part of the first leg. Obtain more data
+            # instead of accepting an underconstrained metric fit.
+            for _ in range(2):
+                if state.get("alignment", {}).get("aligned"):
+                    break
+                drive(-0.12, 0.0, 0.0, 4)
+                drive(0.0, -0.12, 0.0, 4)
+            drive(0.0, 0.0, 0.2, 3)
         print(f"Processed image callbacks: {state['frames']}; poses: {len(poses)}", flush=True)
         pub.publish(Twist())
         spin_until(
@@ -231,6 +263,11 @@ def main():
             }
             print("METRIC_DIAGNOSTICS: " + json.dumps(report["metric"]), flush=True)
             assert report["metric"]["alignment"]["aligned"]
+            assert state["status_marker"], "No localization status marker"
+            report["metric"]["status_stages_seen"] = sorted(s for s in status_stages if s)
+            report["metric"]["filtered_points_before_alignment"] = max(
+                prealignment_points, default=0
+            )
             save_metric = node.create_client(Trigger, "/localization/save_metric_map")
             assert save_metric.wait_for_service(timeout_sec=10)
             metric_future = save_metric.call_async(Trigger.Request())
