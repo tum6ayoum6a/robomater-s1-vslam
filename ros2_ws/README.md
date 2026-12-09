@@ -1,5 +1,7 @@
 # Интерактивный запуск
 
+Камера + колёса + IMU: экспериментальная [метрическая локализация](METRIC_LOCALIZATION.md).
+
 Инструкции с RViz, клавиатурой и целями Nav2: [INTERACTIVE.md](INTERACTIVE.md).
 
 # RoboMaster: Gazebo Harmonic / ROS 2 Jazzy
