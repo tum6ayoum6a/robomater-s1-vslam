@@ -1,0 +1,697 @@
+[
+  {
+    "monotonic_s": 5540.421827581,
+    "pid": 183821,
+    "cpu_percent_one_core": 1.944950089867194
+  },
+  {
+    "monotonic_s": 5540.933791961,
+    "pid": 183821,
+    "cpu_percent_one_core": 3.9065217779417893
+  },
+  {
+    "monotonic_s": 5541.610727233,
+    "pid": 183821,
+    "cpu_percent_one_core": 7.386230570059653
+  },
+  {
+    "monotonic_s": 5542.409966785,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.260703974776417
+  },
+  {
+    "monotonic_s": 5543.11841497,
+    "pid": 183821,
+    "cpu_percent_one_core": 9.88075084135297
+  },
+  {
+    "monotonic_s": 5543.708844976,
+    "pid": 183821,
+    "cpu_percent_one_core": 23.711532032125145
+  },
+  {
+    "monotonic_s": 5544.604818634,
+    "pid": 183821,
+    "cpu_percent_one_core": 7.812729690765054
+  },
+  {
+    "monotonic_s": 5545.308655804,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.628614783159783
+  },
+  {
+    "monotonic_s": 5546.204393626,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.931184776973813
+  },
+  {
+    "monotonic_s": 5546.718124869,
+    "pid": 183821,
+    "cpu_percent_one_core": 17.518887789328254
+  },
+  {
+    "monotonic_s": 5547.306779019,
+    "pid": 183821,
+    "cpu_percent_one_core": 18.6866940460883
+  },
+  {
+    "monotonic_s": 5548.00710229,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.567471978233097
+  },
+  {
+    "monotonic_s": 5548.522950646,
+    "pid": 183821,
+    "cpu_percent_one_core": 13.569879439533688
+  },
+  {
+    "monotonic_s": 5549.311997915,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.20821435097763
+  },
+  {
+    "monotonic_s": 5550.110526509,
+    "pid": 183821,
+    "cpu_percent_one_core": 7.513819849508596
+  },
+  {
+    "monotonic_s": 5550.80866024,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.59434193418326
+  },
+  {
+    "monotonic_s": 5551.415795418,
+    "pid": 183821,
+    "cpu_percent_one_core": 13.176637246340267
+  },
+  {
+    "monotonic_s": 5551.999345612,
+    "pid": 183821,
+    "cpu_percent_one_core": 17.136486463063466
+  },
+  {
+    "monotonic_s": 5552.513503709,
+    "pid": 183821,
+    "cpu_percent_one_core": 7.779708271321346
+  },
+  {
+    "monotonic_s": 5553.112866672,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.342190473330758
+  },
+  {
+    "monotonic_s": 5553.809837026,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.782593817452213
+  },
+  {
+    "monotonic_s": 5554.60340648,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.341162332602547
+  },
+  {
+    "monotonic_s": 5555.199392653,
+    "pid": 183821,
+    "cpu_percent_one_core": 10.067347653034984
+  },
+  {
+    "monotonic_s": 5555.918283067,
+    "pid": 183821,
+    "cpu_percent_one_core": 16.692391171612808
+  },
+  {
+    "monotonic_s": 5556.503872863,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.538400146575974
+  },
+  {
+    "monotonic_s": 5557.21048812,
+    "pid": 183821,
+    "cpu_percent_one_core": 7.075986472786189
+  },
+  {
+    "monotonic_s": 5557.913936147,
+    "pid": 183821,
+    "cpu_percent_one_core": 9.95098391256883
+  },
+  {
+    "monotonic_s": 5558.609437348,
+    "pid": 183821,
+    "cpu_percent_one_core": 10.064684273632174
+  },
+  {
+    "monotonic_s": 5559.204981641,
+    "pid": 183821,
+    "cpu_percent_one_core": 20.14963478124124
+  },
+  {
+    "monotonic_s": 5559.905786558,
+    "pid": 183821,
+    "cpu_percent_one_core": 14.269306275431335
+  },
+  {
+    "monotonic_s": 5560.62031411,
+    "pid": 183821,
+    "cpu_percent_one_core": 9.796683109560385
+  },
+  {
+    "monotonic_s": 5561.319014201,
+    "pid": 183821,
+    "cpu_percent_one_core": 12.881063157050079
+  },
+  {
+    "monotonic_s": 5562.113471954,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.104642071513645
+  },
+  {
+    "monotonic_s": 5562.706800356,
+    "pid": 183821,
+    "cpu_percent_one_core": 3.370814532487599
+  },
+  {
+    "monotonic_s": 5563.217888152,
+    "pid": 183821,
+    "cpu_percent_one_core": 19.566109929162696
+  },
+  {
+    "monotonic_s": 5563.729467529,
+    "pid": 183821,
+    "cpu_percent_one_core": 1.9547308686758278
+  },
+  {
+    "monotonic_s": 5564.240043426,
+    "pid": 183821,
+    "cpu_percent_one_core": 21.544299416885607
+  },
+  {
+    "monotonic_s": 5565.109418737,
+    "pid": 183821,
+    "cpu_percent_one_core": 14.953265678829826
+  },
+  {
+    "monotonic_s": 5565.806157387,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.611550399851701
+  },
+  {
+    "monotonic_s": 5566.321610945,
+    "pid": 183821,
+    "cpu_percent_one_core": 31.040623838290013
+  },
+  {
+    "monotonic_s": 5567.112216641,
+    "pid": 183821,
+    "cpu_percent_one_core": 12.648530171999607
+  },
+  {
+    "monotonic_s": 5567.70089634,
+    "pid": 183821,
+    "cpu_percent_one_core": 20.384599673420585
+  },
+  {
+    "monotonic_s": 5568.214467524,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.577197960564993
+  },
+  {
+    "monotonic_s": 5568.821731365,
+    "pid": 183821,
+    "cpu_percent_one_core": 18.11403751930352
+  },
+  {
+    "monotonic_s": 5569.606431558,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.469348523539857
+  },
+  {
+    "monotonic_s": 5570.309457819,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.534531827389634
+  },
+  {
+    "monotonic_s": 5570.910111335,
+    "pid": 183821,
+    "cpu_percent_one_core": 23.307946473439717
+  },
+  {
+    "monotonic_s": 5571.517422795,
+    "pid": 183821,
+    "cpu_percent_one_core": 9.879609385267697
+  },
+  {
+    "monotonic_s": 5572.032759826,
+    "pid": 183821,
+    "cpu_percent_one_core": 3.8809553354223687
+  },
+  {
+    "monotonic_s": 5572.623410572,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.23743102155985
+  },
+  {
+    "monotonic_s": 5573.204856055,
+    "pid": 183821,
+    "cpu_percent_one_core": 17.198516958793903
+  },
+  {
+    "monotonic_s": 5573.82543861,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.056945783793743
+  },
+  {
+    "monotonic_s": 5574.518224665,
+    "pid": 183821,
+    "cpu_percent_one_core": 17.32136481874355
+  },
+  {
+    "monotonic_s": 5575.114573351,
+    "pid": 183821,
+    "cpu_percent_one_core": 18.445584367396282
+  },
+  {
+    "monotonic_s": 5575.713513502,
+    "pid": 183821,
+    "cpu_percent_one_core": 13.35692720991922
+  },
+  {
+    "monotonic_s": 5576.404660033,
+    "pid": 183821,
+    "cpu_percent_one_core": 10.128098291787337
+  },
+  {
+    "monotonic_s": 5576.918699943,
+    "pid": 183821,
+    "cpu_percent_one_core": 21.399116656134037
+  },
+  {
+    "monotonic_s": 5577.69995403,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.519939735048354
+  },
+  {
+    "monotonic_s": 5578.211549894,
+    "pid": 183821,
+    "cpu_percent_one_core": 31.274685989257954
+  },
+  {
+    "monotonic_s": 5579.112150269,
+    "pid": 183821,
+    "cpu_percent_one_core": 4.441481606089387
+  },
+  {
+    "monotonic_s": 5579.622711393,
+    "pid": 183821,
+    "cpu_percent_one_core": 21.544922797544356
+  },
+  {
+    "monotonic_s": 5580.208893577,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.353588433185495
+  },
+  {
+    "monotonic_s": 5580.821946371,
+    "pid": 183821,
+    "cpu_percent_one_core": 6.524723546072642
+  },
+  {
+    "monotonic_s": 5581.509830898,
+    "pid": 183821,
+    "cpu_percent_one_core": 14.537323645904928
+  },
+  {
+    "monotonic_s": 5582.210583619,
+    "pid": 183821,
+    "cpu_percent_one_core": 18.551479873577264
+  },
+  {
+    "monotonic_s": 5582.804745775,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.147380069770533
+  },
+  {
+    "monotonic_s": 5583.419141396,
+    "pid": 183821,
+    "cpu_percent_one_core": 17.90377343851964
+  },
+  {
+    "monotonic_s": 5584.114101687,
+    "pid": 183821,
+    "cpu_percent_one_core": 10.072517941893155
+  },
+  {
+    "monotonic_s": 5584.715049738,
+    "pid": 183821,
+    "cpu_percent_one_core": 13.31229876972824
+  },
+  {
+    "monotonic_s": 5585.226245026,
+    "pid": 183821,
+    "cpu_percent_one_core": 17.60579608473388
+  },
+  {
+    "monotonic_s": 5585.807817142,
+    "pid": 183821,
+    "cpu_percent_one_core": 6.877908843888896
+  },
+  {
+    "monotonic_s": 5586.501442176,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.533609094053396
+  },
+  {
+    "monotonic_s": 5587.015276833,
+    "pid": 183821,
+    "cpu_percent_one_core": 3.8923026556367764
+  },
+  {
+    "monotonic_s": 5587.525473806,
+    "pid": 183821,
+    "cpu_percent_one_core": 19.60027308902351
+  },
+  {
+    "monotonic_s": 5588.208707243,
+    "pid": 183821,
+    "cpu_percent_one_core": 16.099914618198053
+  },
+  {
+    "monotonic_s": 5588.820408666,
+    "pid": 183821,
+    "cpu_percent_one_core": 22.886982886768582
+  },
+  {
+    "monotonic_s": 5589.714120556,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.95143064505641
+  },
+  {
+    "monotonic_s": 5590.314816713,
+    "pid": 183821,
+    "cpu_percent_one_core": 19.976821659602233
+  },
+  {
+    "monotonic_s": 5591.011161134,
+    "pid": 183821,
+    "cpu_percent_one_core": 7.180354791702849
+  },
+  {
+    "monotonic_s": 5591.80644894,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.316657859072551
+  },
+  {
+    "monotonic_s": 5592.319488144,
+    "pid": 183821,
+    "cpu_percent_one_core": 25.339194156395664
+  },
+  {
+    "monotonic_s": 5592.911999217,
+    "pid": 183821,
+    "cpu_percent_one_core": 16.877321717172794
+  },
+  {
+    "monotonic_s": 5593.517304496,
+    "pid": 183821,
+    "cpu_percent_one_core": 4.956176831886929
+  },
+  {
+    "monotonic_s": 5594.02799472,
+    "pid": 183821,
+    "cpu_percent_one_core": 17.623207919500885
+  },
+  {
+    "monotonic_s": 5594.712765687,
+    "pid": 183821,
+    "cpu_percent_one_core": 5.841369147882631
+  },
+  {
+    "monotonic_s": 5595.22617584,
+    "pid": 183821,
+    "cpu_percent_one_core": 23.37312561871913
+  },
+  {
+    "monotonic_s": 5595.909288407,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.783325457403349
+  },
+  {
+    "monotonic_s": 5596.423424237,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.670067810664271
+  },
+  {
+    "monotonic_s": 5597.006428484,
+    "pid": 183821,
+    "cpu_percent_one_core": 6.8610134841810515
+  },
+  {
+    "monotonic_s": 5597.521745454,
+    "pid": 183821,
+    "cpu_percent_one_core": 13.583872465918766
+  },
+  {
+    "monotonic_s": 5598.115515044,
+    "pid": 183821,
+    "cpu_percent_one_core": 10.104929759029952
+  },
+  {
+    "monotonic_s": 5598.625389639,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.76759944276277
+  },
+  {
+    "monotonic_s": 5599.135173564,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.76969242409457
+  },
+  {
+    "monotonic_s": 5599.718907051,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.565552793098492
+  },
+  {
+    "monotonic_s": 5600.229920467,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.65516628238098
+  },
+  {
+    "monotonic_s": 5600.800781151,
+    "pid": 183821,
+    "cpu_percent_one_core": 10.510445312085263
+  },
+  {
+    "monotonic_s": 5601.403305786,
+    "pid": 183821,
+    "cpu_percent_one_core": 14.937148586463778
+  },
+  {
+    "monotonic_s": 5601.92281548,
+    "pid": 183821,
+    "cpu_percent_one_core": 17.324027066162447
+  },
+  {
+    "monotonic_s": 5602.507805119,
+    "pid": 183821,
+    "cpu_percent_one_core": 13.675455882731994
+  },
+  {
+    "monotonic_s": 5603.111593625,
+    "pid": 183821,
+    "cpu_percent_one_core": 16.562090700029792
+  },
+  {
+    "monotonic_s": 5603.813048888,
+    "pid": 183821,
+    "cpu_percent_one_core": 14.25607665588532
+  },
+  {
+    "monotonic_s": 5604.508925063,
+    "pid": 183821,
+    "cpu_percent_one_core": 12.933335445774752
+  },
+  {
+    "monotonic_s": 5605.113770399,
+    "pid": 183821,
+    "cpu_percent_one_core": 14.879836983650133
+  },
+  {
+    "monotonic_s": 5605.714659908,
+    "pid": 183821,
+    "cpu_percent_one_core": 9.98519679597349
+  },
+  {
+    "monotonic_s": 5606.229225759,
+    "pid": 183821,
+    "cpu_percent_one_core": 23.32063034629769
+  },
+  {
+    "monotonic_s": 5606.928118009,
+    "pid": 183821,
+    "cpu_percent_one_core": 7.154178630535455
+  },
+  {
+    "monotonic_s": 5607.616364332,
+    "pid": 183821,
+    "cpu_percent_one_core": 7.264840846819724
+  },
+  {
+    "monotonic_s": 5608.219612615,
+    "pid": 183821,
+    "cpu_percent_one_core": 24.865383661583714
+  },
+  {
+    "monotonic_s": 5609.014783772,
+    "pid": 183821,
+    "cpu_percent_one_core": 10.060727089483018
+  },
+  {
+    "monotonic_s": 5609.525567475,
+    "pid": 183821,
+    "cpu_percent_one_core": 23.49331023977395
+  },
+  {
+    "monotonic_s": 5610.300914076,
+    "pid": 183821,
+    "cpu_percent_one_core": 14.187203485272512
+  },
+  {
+    "monotonic_s": 5611.018097494,
+    "pid": 183821,
+    "cpu_percent_one_core": 9.760404136940288
+  },
+  {
+    "monotonic_s": 5611.907502742,
+    "pid": 183821,
+    "cpu_percent_one_core": 4.497387449641043
+  },
+  {
+    "monotonic_s": 5612.424720751,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.467365522473864
+  },
+  {
+    "monotonic_s": 5613.020613617,
+    "pid": 183821,
+    "cpu_percent_one_core": 10.068924033733785
+  },
+  {
+    "monotonic_s": 5613.616315152,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.393465026065725
+  },
+  {
+    "monotonic_s": 5614.306756995,
+    "pid": 183821,
+    "cpu_percent_one_core": 14.483479095874777
+  },
+  {
+    "monotonic_s": 5614.913773193,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.531817475476185
+  },
+  {
+    "monotonic_s": 5615.502474726,
+    "pid": 183821,
+    "cpu_percent_one_core": 13.589229094126898
+  },
+  {
+    "monotonic_s": 5616.014494889,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.624384698310685
+  },
+  {
+    "monotonic_s": 5616.804490985,
+    "pid": 183821,
+    "cpu_percent_one_core": 7.594974241498664
+  },
+  {
+    "monotonic_s": 5617.315962135,
+    "pid": 183821,
+    "cpu_percent_one_core": 13.68601142019362
+  },
+  {
+    "monotonic_s": 5617.829907592,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.674390576412565
+  },
+  {
+    "monotonic_s": 5618.410892804,
+    "pid": 183821,
+    "cpu_percent_one_core": 27.53942728584057
+  },
+  {
+    "monotonic_s": 5619.200736683,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.862510916532127
+  },
+  {
+    "monotonic_s": 5619.713498236,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.701345322978678
+  },
+  {
+    "monotonic_s": 5620.302269026,
+    "pid": 183821,
+    "cpu_percent_one_core": 8.492269122248445
+  },
+  {
+    "monotonic_s": 5620.999455921,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.474684991039164
+  },
+  {
+    "monotonic_s": 5621.613082707,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.407585456998142
+  },
+  {
+    "monotonic_s": 5622.129021431,
+    "pid": 183821,
+    "cpu_percent_one_core": 11.629287977227163
+  },
+  {
+    "monotonic_s": 5622.710304377,
+    "pid": 183821,
+    "cpu_percent_one_core": 22.364323759117845
+  },
+  {
+    "monotonic_s": 5623.319411507,
+    "pid": 183821,
+    "cpu_percent_one_core": 18.059220551242504
+  },
+  {
+    "monotonic_s": 5624.018775853,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.72856846780024
+  },
+  {
+    "monotonic_s": 5624.610525684,
+    "pid": 183821,
+    "cpu_percent_one_core": 18.588936445339947
+  },
+  {
+    "monotonic_s": 5625.216213109,
+    "pid": 183821,
+    "cpu_percent_one_core": 14.859149502737191
+  },
+  {
+    "monotonic_s": 5625.902777208,
+    "pid": 183821,
+    "cpu_percent_one_core": 17.478338901610353
+  },
+  {
+    "monotonic_s": 5626.619200804,
+    "pid": 183821,
+    "cpu_percent_one_core": 15.354044815689285
+  },
+  {
+    "monotonic_s": 5627.205978685,
+    "pid": 183821,
+    "cpu_percent_one_core": 27.26755816479339
+  },
+  {
+    "monotonic_s": 5628.107404604,
+    "pid": 183821,
+    "cpu_percent_one_core": 9.984181517640053
+  }
+]

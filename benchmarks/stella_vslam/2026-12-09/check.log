@@ -1,0 +1,7 @@
+Processed image callbacks: 213; poses: 96
+{
+  "passed": true,
+  "pose_samples": 96,
+  "trajectory_extent_scale_free": 0.3074127783510228,
+  "metric_alignment": false
+}
