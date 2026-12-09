@@ -60,7 +60,7 @@ def generate_launch_description():
                     "-f",
                     PythonExpression(
                         [
-                            "'map' if '",
+                            "'odom' if '",
                             LaunchConfiguration("metric"),
                             "' == 'true' else 'visual_map' if '",
                             LaunchConfiguration("vslam"),

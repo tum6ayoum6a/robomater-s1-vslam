@@ -7,9 +7,18 @@ Visualization Manager:
   Class: ''
   Global Options:
     Background Color: 35; 35; 35
-    Fixed Frame: map
+    Fixed Frame: odom
     Frame Rate: 15
   Displays:
+  - Class: rviz_default_plugins/Marker
+    Name: Localization status (read me)
+    Enabled: true
+    Topic:
+      Value: /localization/status_marker
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Depth: 1
   - Class: rviz_default_plugins/PointCloud2
     Name: Metric landmarks
     Enabled: true
@@ -25,7 +34,7 @@ Visualization Manager:
       History Policy: Keep Last
       Depth: 1
   - Class: rviz_default_plugins/Grid
-    Name: Grid (arbitrary scale)
+    Name: Metric grid (1 m)
     Enabled: true
     Plane: XY
     Cell Size: 1
@@ -47,6 +56,19 @@ Visualization Manager:
       Value: /odom
       Reliability Policy: Reliable
       Depth: 10
+  - Class: rviz_default_plugins/PointCloud2
+    Name: Visual points (set Fixed Frame visual_map)
+    Enabled: false
+    Style: Points
+    Size (Pixels): 4
+    Color Transformer: FlatColor
+    Color: 100; 160; 255
+    Position Transformer: XYZ
+    Topic:
+      Value: /visual_slam/landmarks_filtered
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      Depth: 1
   Tools:
   - Class: rviz_default_plugins/Interact
   - Class: rviz_default_plugins/MoveCamera

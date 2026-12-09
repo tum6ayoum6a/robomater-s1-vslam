@@ -6,6 +6,7 @@ Never consumes ground truth or ToF; visual_map remains scale-free and separate.
 
 import json
 import math
+import textwrap
 import time
 from collections import deque
 from pathlib import Path
@@ -13,16 +14,19 @@ from pathlib import Path
 import numpy as np
 import rclpy
 from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped
+from localization_status import status_stage
 from nav_msgs.msg import Odometry
+from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
-from rclpy.qos import DurabilityPolicy, QoSProfile
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from scipy.spatial.transform import Rotation
-from sensor_msgs.msg import JointState, PointCloud2
+from sensor_msgs.msg import Image, JointState, PointCloud2
 from sensor_msgs_py.point_cloud2 import create_cloud_xyz32, read_points
 from similarity import fit_similarity
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformListener
+from visualization_msgs.msg import Marker
 
 
 def stamp_seconds(stamp):
@@ -43,6 +47,13 @@ class Alignment(Node):
         self.save_path = self.declare_parameter(
             "save_path", "artifacts/maps/landmarks_metric.ply"
         ).value
+        self.rgb_count = self.odom_count = self.visual_count = 0
+        self.raw_count = self.filtered_count = 0
+        self.last_status_log = 0.0
+        self.status_path = Path(
+            self.declare_parameter("status_path", "artifacts/localization/latest.json").value
+        ).resolve()
+        self.status_path.parent.mkdir(parents=True, exist_ok=True)
         self.metric_points = None
         self.odom = deque(maxlen=1500)
         self.pairs = deque(maxlen=300)
@@ -54,6 +65,7 @@ class Alignment(Node):
         self.reason = "Waiting for camera translation in two directions"
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.status = self.create_publisher(String, "/localization/status", qos)
+        self.marker = self.create_publisher(Marker, "/localization/status_marker", qos)
         self.pose_pub = self.create_publisher(
             PoseWithCovarianceStamped, "/localization/visual_pose_metric", 10
         )
@@ -61,15 +73,26 @@ class Alignment(Node):
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
         self.broadcaster = TransformBroadcaster(self)
+        self.create_subscription(
+            Image, "/camera/image_raw", self.on_rgb, qos_profile_sensor_data, raw=True
+        )
+        self.create_subscription(PointCloud2, "/visual_slam/landmarks", self.on_raw, qos)
         self.create_subscription(Odometry, "/odom", self.local, 50)
         self.create_subscription(Odometry, "/visual_slam/camera_pose", self.visual, 10)
         self.create_subscription(PointCloud2, "/visual_slam/landmarks_filtered", self.cloud, qos)
         self.create_subscription(JointState, "/joint_states", self.on_joints, 10)
         self.create_service(Trigger, "/localization/reset_alignment", self.reset)
         self.create_service(Trigger, "/localization/save_metric_map", self.save_map)
-        self.create_timer(0.5, self.report)
+        self.create_timer(0.5, self.report, clock=Clock(clock_type=ClockType.STEADY_TIME))
+
+    def on_rgb(self, _serialized):
+        self.rgb_count += 1
+
+    def on_raw(self, msg):
+        self.raw_count = msg.width * msg.height
 
     def local(self, msg):
+        self.odom_count += 1
         t = stamp_seconds(msg.header.stamp)
         if self.last_odom_stamp is not None and t < self.last_odom_stamp:
             self.reset(None, Trigger.Response())
@@ -88,6 +111,7 @@ class Alignment(Node):
         )
 
     def visual(self, msg):
+        self.visual_count += 1
         t = stamp_seconds(msg.header.stamp)
         if not self.odom or not self.centered(t):
             self.reason = "Waiting for odometry and measured centered turret"
@@ -177,6 +201,7 @@ class Alignment(Node):
         self.reason = "Aligned; scale frozen until explicit reset"
 
     def cloud(self, msg):
+        self.filtered_count = msg.width * msg.height
         if self.solution is None or not self.reason.startswith("Aligned;"):
             return
         scale, rotation, translation, _, _ = self.solution
@@ -235,6 +260,7 @@ class Alignment(Node):
 
     def report(self):
         report = {
+            "updated_unix_s": time.time(),
             "aligned": self.solution is not None,
             "usable": self.solution is not None
             and self.reason.startswith("Aligned;")
@@ -249,7 +275,56 @@ class Alignment(Node):
             report.update(
                 scale_to_m=self.solution[0], fit_rmse_m=self.solution[3], inliers=self.solution[4]
             )
-        self.status.publish(String(data=json.dumps(report)))
+        metric_count = len(self.metric_points) if self.metric_points is not None else 0
+        stage, hint = status_stage(
+            self.rgb_count,
+            self.odom_count,
+            self.visual_count,
+            report["aligned"],
+            report["usable"],
+            metric_count,
+        )
+        report.update(
+            stage=stage,
+            hint=hint,
+            rgb_messages=self.rgb_count,
+            odometry_messages=self.odom_count,
+            visual_pose_messages=self.visual_count,
+            raw_points=self.raw_count,
+            filtered_points=self.filtered_count,
+            metric_points=metric_count,
+        )
+        encoded = json.dumps(report)
+        self.status.publish(String(data=encoded))
+        temporary = self.status_path.with_suffix(".tmp")
+        try:
+            temporary.write_text(encoded + "\n")
+            temporary.replace(self.status_path)
+        except OSError as error:
+            self.get_logger().warning("Cannot save localization diagnostics: " + str(error))
+        marker = Marker()
+        marker.header.frame_id = "odom"
+        marker.header.stamp = self.get_clock().now().to_msg()
+        marker.ns, marker.id, marker.type, marker.action = (
+            "localization_status",
+            0,
+            Marker.TEXT_VIEW_FACING,
+            Marker.ADD,
+        )
+        marker.pose.position.z = 0.8
+        marker.pose.orientation.w = 1.0
+        marker.scale.z = 0.12
+        marker.color.r = 0.2 if stage == "ready" else 1.0
+        marker.color.g, marker.color.b, marker.color.a = 0.9, 0.2, 1.0
+        marker.text = (
+            f"{stage} | RGB {self.rgb_count} | poses {self.visual_count}\n"
+            f"points raw/filtered/metric: {self.raw_count}/{self.filtered_count}/{metric_count} | pairs {len(self.pairs)}/20\n"
+            + "\n".join(textwrap.wrap(hint + "; " + self.reason, width=64))
+        )
+        self.marker.publish(marker)
+        if time.monotonic() - self.last_status_log > 5:
+            self.get_logger().info("Localization status: " + encoded)
+            self.last_status_log = time.monotonic()
 
 
 def main():
