@@ -49,6 +49,7 @@ class Alignment(Node):
         ).value
         self.rgb_count = self.odom_count = self.visual_count = 0
         self.raw_count = self.filtered_count = 0
+        self.tracking = {}
         self.last_status_log = 0.0
         self.status_path = Path(
             self.declare_parameter("status_path", "artifacts/localization/latest.json").value
@@ -73,6 +74,12 @@ class Alignment(Node):
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
         self.broadcaster = TransformBroadcaster(self)
+        self.create_subscription(
+            String,
+            "/visual_slam/tracking_status",
+            lambda m: self.tracking.update(json.loads(m.data)),
+            qos,
+        )
         self.create_subscription(
             Image, "/camera/image_raw", self.on_rgb, qos_profile_sensor_data, raw=True
         )
@@ -264,6 +271,8 @@ class Alignment(Node):
             "aligned": self.solution is not None,
             "usable": self.solution is not None
             and self.reason.startswith("Aligned;")
+            and self.tracking.get("state") == "Tracking"
+            and self.tracking.get("pose_valid", False)
             and time.monotonic() - self.last_visual_wall < 2.0,
             "reason": self.reason,
             "pairs": len(self.pairs),
@@ -294,6 +303,7 @@ class Alignment(Node):
             filtered_points=self.filtered_count,
             metric_points=metric_count,
         )
+        report["stella"] = self.tracking.copy()
         encoded = json.dumps(report)
         self.status.publish(String(data=encoded))
         temporary = self.status_path.with_suffix(".tmp")
@@ -318,6 +328,7 @@ class Alignment(Node):
         marker.color.g, marker.color.b, marker.color.a = 0.9, 0.2, 1.0
         marker.text = (
             f"{stage} | RGB {self.rgb_count} | poses {self.visual_count}\n"
+            f"stella {self.tracking.get('state', 'waiting')} | ORB {self.tracking.get('keypoints', 0)} | processed {self.tracking.get('processed_frames', 0)}\n"
             f"points raw/filtered/metric: {self.raw_count}/{self.filtered_count}/{metric_count} | pairs {len(self.pairs)}/20\n"
             + "\n".join(textwrap.wrap(hint + "; " + self.reason, width=64))
         )
