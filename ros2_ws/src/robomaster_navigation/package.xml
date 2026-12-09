@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robomaster_navigation</name><version>0.1.0</version>
+  <description>RoboMaster navigation for ROS 2 Jazzy</description>
+  <maintainer email="maintainers@example.com">RoboMaster project contributors</maintainer>
+  <license>Apache-2.0</license><buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>robomaster_sim</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>sensor_msgs_py</exec_depend>
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+  <exec_depend>nav2_simple_commander</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>stella_vslam_ros</exec_depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

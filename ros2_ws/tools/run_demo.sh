@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+set -e
+cd -- "$(dirname -- "$0")/.."
+source tools/env.sh
+# Bound task/thread count on large development CPUs without increasing memory/CPU quota.
+read -r demo_cpu < <(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:2])))')
+demo_rendering=auto
+demo_args=()
+demo_vslam=false
+for demo_arg in "$@"; do
+  case "$demo_arg" in
+    rendering:=*) demo_rendering=${demo_arg#rendering:=} ;;
+    software_rendering:=true) demo_rendering=software ;;
+    software_rendering:=false) demo_rendering=gpu ;;
+    navigation:=true)
+      echo "Lidar navigation removed; camera+ToF Nav2 is not implemented yet." >&2
+      exit 2 ;;
+    vslam:=true) demo_vslam=true; demo_args+=("$demo_arg") ;;
+    *) demo_args+=("$demo_arg") ;;
+  esac
+done
+set -- "${demo_args[@]}"
+if [[ "$demo_vslam" == true ]]; then
+  if [[ ! -f assets/orb_vocab.fbow ]]; then
+    echo "Missing assets/orb_vocab.fbow; see ros2_ws/README.md" >&2
+    exit 1
+  fi
+  sha256sum --check assets.sha256
+  set -- "$@" "vocab:=$PWD/assets/orb_vocab.fbow"
+fi
+demo_gui=false
+for demo_arg in "$@"; do
+  case "$demo_arg" in
+    gui:=*) demo_gui=${demo_arg#gui:=} ;;
+  esac
+done
+export ROBOMASTER_RESOURCE_PROFILE=interactive
+if [[ "${demo_gui,,}" == "true" || "$demo_gui" == "1" ]]; then
+  export ROBOMASTER_MIN_AVAILABLE_MIB=6400
+else
+  export ROBOMASTER_MIN_AVAILABLE_MIB=4500
+fi
+exec /usr/bin/python3 tools/render_exec.py --mode "$demo_rendering" -- tools/limited_run.sh taskset -c "$demo_cpu" ros2 launch robomaster_navigation demo.launch.py "$@"

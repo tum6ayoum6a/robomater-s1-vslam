@@ -1,0 +1,9 @@
+repositories:
+  stella_vslam:
+    type: git
+    url: https://github.com/stella-cv/stella_vslam.git
+    version: e445b5452535e781fdf6777ec33a06f5f8f5e416
+  stella_vslam_ros:
+    type: git
+    url: https://github.com/stella-cv/stella_vslam_ros.git
+    version: 186f623dd1c24ee83678f8e1da593801f450bbb3
