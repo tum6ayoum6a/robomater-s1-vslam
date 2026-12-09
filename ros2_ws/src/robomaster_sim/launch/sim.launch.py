@@ -14,7 +14,7 @@ from launch.actions import (
 from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
 from launch.events import Shutdown
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PythonExpression
 from launch_ros.actions import Node
 
 
@@ -29,6 +29,7 @@ def generate_launch_description():
     return LaunchDescription(
         [
             DeclareLaunchArgument("gui", default_value="false"),
+            DeclareLaunchArgument("metric", default_value="false"),
             DeclareLaunchArgument("software_rendering", default_value="false"),
             SetEnvironmentVariable(
                 "GZ_SIM_RESOURCE_PATH",
@@ -62,7 +63,18 @@ def generate_launch_description():
             Node(
                 package="ros_gz_bridge",
                 executable="parameter_bridge",
-                parameters=[{"config_file": sim + "/config/bridge.yaml", "use_sim_time": True}],
+                parameters=[
+                    {
+                        "config_file": PythonExpression(
+                            [
+                                "'" + sim + "/config/bridge_localization.yaml' if '",
+                                LaunchConfiguration("metric"),
+                                "' == 'true' else '" + sim + "/config/bridge.yaml'",
+                            ]
+                        ),
+                        "use_sim_time": True,
+                    }
+                ],
                 output="screen",
             ),
             Node(
@@ -77,8 +89,10 @@ def generate_launch_description():
                 output="screen",
             ),
             Node(
-                package="robomaster_sim", executable="tof_range.py",
-                parameters=[{"use_sim_time": True}], output="screen",
+                package="robomaster_sim",
+                executable="tof_range.py",
+                parameters=[{"use_sim_time": True}],
+                output="screen",
             ),
             Node(
                 package="robomaster_sim",

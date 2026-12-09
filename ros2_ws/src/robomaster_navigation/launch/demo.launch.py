@@ -16,6 +16,7 @@ def generate_launch_description():
         [
             DeclareLaunchArgument("navigation", default_value="false"),
             DeclareLaunchArgument("vslam", default_value="false"),
+            DeclareLaunchArgument("metric", default_value="false"),
             DeclareLaunchArgument("vocab", default_value=""),
             DeclareLaunchArgument("gui", default_value="false"),
             DeclareLaunchArgument("rviz", default_value="true"),
@@ -24,6 +25,7 @@ def generate_launch_description():
                 PythonLaunchDescriptionSource(sim + "/launch/sim.launch.py"),
                 launch_arguments={
                     "gui": LaunchConfiguration("gui"),
+                    "metric": LaunchConfiguration("metric"),
                     "software_rendering": LaunchConfiguration("software_rendering"),
                 }.items(),
             ),
@@ -36,6 +38,10 @@ def generate_launch_description():
                 launch_arguments={"vocab": LaunchConfiguration("vocab")}.items(),
                 condition=IfCondition(LaunchConfiguration("vslam")),
             ),
+            IncludeLaunchDescription(
+                PythonLaunchDescriptionSource(nav + "/launch/localization.launch.py"),
+                condition=IfCondition(LaunchConfiguration("metric")),
+            ),
             Node(
                 package="rviz2",
                 executable="rviz2",
@@ -44,7 +50,9 @@ def generate_launch_description():
                     "-d",
                     PythonExpression(
                         [
-                            "'" + nav + "/config/vslam.rviz' if '",
+                            "'" + nav + "/config/metric.rviz' if '",
+                            LaunchConfiguration("metric"),
+                            "' == 'true' else '" + nav + "/config/vslam.rviz' if '",
                             LaunchConfiguration("vslam"),
                             "' == 'true' else '" + nav + "/config/demo.rviz'",
                         ]
@@ -52,7 +60,9 @@ def generate_launch_description():
                     "-f",
                     PythonExpression(
                         [
-                            "'visual_map' if '",
+                            "'map' if '",
+                            LaunchConfiguration("metric"),
+                            "' == 'true' else 'visual_map' if '",
                             LaunchConfiguration("vslam"),
                             "' == 'true' else ('map' if '",
                             LaunchConfiguration("navigation"),

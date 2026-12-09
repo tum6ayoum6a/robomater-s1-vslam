@@ -16,7 +16,12 @@ def main():
     parser.add_argument(
         "--interactive", action="store_true", help="Test stella with RViz, without Gazebo GUI"
     )
+    parser.add_argument(
+        "--metric", action="store_true", help="Check wheel/IMU EKF and visual metric alignment"
+    )
     args = parser.parse_args()
+    if args.metric and args.phase != "stella":
+        parser.error("--metric requires stella")
     if args.interactive and args.phase != "stella":
         parser.error("--interactive requires stella")
     workspace = Path(__file__).resolve().parents[1]
@@ -77,11 +82,12 @@ def main():
                     "robomaster_navigation",
                     "demo.launch.py",
                     "gui:=false",
-                    "rviz:=true",
+                    "rviz:=" + str(args.interactive).lower(),
+                    "metric:=" + str(args.metric).lower(),
                     "vslam:=true",
                     "vocab:=" + str(workspace / "assets/orb_vocab.fbow"),
                 ]
-                if args.interactive
+                if args.interactive or args.metric
                 else [
                     "ros2",
                     "launch",
@@ -92,7 +98,7 @@ def main():
                 ]
             ),
         )
-        if args.phase == "stella" and not args.interactive:
+        if args.phase == "stella" and not (args.interactive or args.metric):
             launch(
                 "stella",
                 [
@@ -115,6 +121,8 @@ def main():
             "stella": ["ros2", "run", "robomaster_navigation", "check_stella.py"],
             "navigation": ["ros2", "run", "robomaster_navigation", "check_navigation.py"],
         }[args.phase]
+        if args.metric:
+            checker.append("--metric")
         check = launch("check", checker)
         deadline = time.monotonic() + 900
         while check.poll() is None:

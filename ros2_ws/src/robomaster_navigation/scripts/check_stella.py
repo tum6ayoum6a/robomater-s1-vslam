@@ -1,26 +1,85 @@
 #!/usr/bin/env python3
 """Check monocular tracking on moving simulated RGB; no ground truth input to SLAM."""
 
+import argparse
 import json
 import math
 import time
 from pathlib import Path
 
 import rclpy
-from geometry_msgs.msg import PoseArray, Twist
+from geometry_msgs.msg import PoseArray, PoseWithCovarianceStamped, Twist
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from sensor_msgs.msg import PointCloud2
 from sensor_msgs_py.point_cloud2 import read_points
+from std_msgs.msg import String
 from std_srvs.srv import Trigger
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--metric", action="store_true")
+    args = parser.parse_args()
     rclpy.init()
     node = Node("check_stella")
     state = {"frames": 0}
     poses = []
+    ground_truth = []
+    local_poses = []
+    metric_poses = []
+    state["metric_points"] = 0
+
+    def timed_pose(msg, pose):
+        return (
+            msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9,
+            pose.position.x,
+            pose.position.y,
+            math.atan2(
+                2
+                * (
+                    pose.orientation.w * pose.orientation.z
+                    + pose.orientation.x * pose.orientation.y
+                ),
+                1 - 2 * (pose.orientation.y**2 + pose.orientation.z**2),
+            ),
+        )
+
+    if args.metric:
+        node.create_subscription(
+            Odometry,
+            "/ground_truth/odom",
+            lambda m: ground_truth.append(timed_pose(m, m.pose.pose)),
+            qos_profile_sensor_data,
+        )
+        node.create_subscription(
+            Odometry, "/odom", lambda m: local_poses.append(timed_pose(m, m.pose.pose)), 10
+        )
+        node.create_subscription(
+            PoseWithCovarianceStamped,
+            "/localization/visual_pose_metric",
+            lambda m: metric_poses.append(timed_pose(m, m.pose.pose)),
+            10,
+        )
+        node.create_subscription(
+            String,
+            "/localization/status",
+            lambda m: state.update(alignment=json.loads(m.data)),
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
+        )
+
+        def metric_cloud(msg):
+            assert msg.header.frame_id == "map"
+            state["metric_points"] = max(state["metric_points"], msg.width * msg.height)
+
+        node.create_subscription(
+            PointCloud2,
+            "/localization/landmarks_metric",
+            metric_cloud,
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
+        )
+
     state["landmarks"] = 0
     state["filtered"] = 0
     raw_snapshots = {}
@@ -93,10 +152,14 @@ def main():
 
     try:
         spin_until(lambda: "odom" in state, 90)
-        for x, y, seconds in [(-0.12, 0.0, 7), (0.0, 0.12, 5), (0.12, 0.0, 5)]:
+        segments = [(-0.12, 0.0, 0.0, 7), (0.0, 0.12, 0.0, 5), (0.12, 0.0, 0.0, 5)]
+        if args.metric:
+            segments.append((0.0, 0.0, 0.2, 3))
+        for x, y, yaw, seconds in segments:
             command = Twist()
             command.linear.x = x
             command.linear.y = y
+            command.angular.z = yaw
             start = sim_time()
             deadline = time.monotonic() + seconds * 40 + 30
             while sim_time() - start < seconds:
@@ -145,6 +208,42 @@ def main():
             "poses": poses,
             "metric_alignment": False,
         }
+        if args.metric:
+            spin_until(lambda: len(metric_poses) > 5 and state["metric_points"] > 10, 30)
+
+            def errors(samples):
+                distances = []
+                for sample in samples:
+                    gt = min(ground_truth, key=lambda p: abs(p[0] - sample[0]))
+                    if abs(gt[0] - sample[0]) < 0.08:
+                        distances.append(math.hypot(sample[1] - gt[1], sample[2] - gt[2]))
+                assert len(distances) > 5
+                return sorted(distances)
+
+            local_errors, metric_errors = errors(local_poses), errors(metric_poses)
+            report["metric"] = {
+                "alignment": state.get("alignment"),
+                "pose_samples": len(metric_poses),
+                "metric_landmarks": state["metric_points"],
+                "local_xy_max_error_m": max(local_errors),
+                "visual_xy_median_error_m": metric_errors[len(metric_errors) // 2],
+                "visual_xy_max_error_m": max(metric_errors),
+            }
+            print("METRIC_DIAGNOSTICS: " + json.dumps(report["metric"]), flush=True)
+            assert report["metric"]["alignment"]["aligned"]
+            save_metric = node.create_client(Trigger, "/localization/save_metric_map")
+            assert save_metric.wait_for_service(timeout_sec=10)
+            metric_future = save_metric.call_async(Trigger.Request())
+            spin_until(metric_future.done, 15)
+            metric_result = metric_future.result()
+            assert metric_result.success, metric_result.message
+            assert Path(metric_result.message).read_text().startswith("ply\nformat ascii 1.0")
+            report["metric"]["saved_metric_map"] = metric_result.message
+            assert max(local_errors) < 0.15, "Local EKF does not track physical motion"
+            assert report["metric"]["visual_xy_median_error_m"] < 0.25
+            assert report["metric"]["visual_xy_max_error_m"] < 0.5
+            assert abs(local_poses[-1][3] - ground_truth[-1][3]) < 0.1, "Gyro yaw mismatch"
+            assert abs(ground_truth[-1][3]) > 0.4, "Rotation not exercised"
         output = Path("artifacts/stella")
         output.mkdir(parents=True, exist_ok=True)
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
