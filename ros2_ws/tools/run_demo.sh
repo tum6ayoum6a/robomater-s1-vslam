@@ -3,7 +3,7 @@ set -e
 cd -- "$(dirname -- "$0")/.."
 source tools/env.sh
 # Bound task/thread count on large development CPUs without increasing memory/CPU quota.
-read -r demo_cpu < <(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:2])))')
+read -r demo_cpu < <(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:4])))')
 demo_rendering=auto
 demo_args=()
 demo_vslam=false
@@ -14,8 +14,7 @@ for demo_arg in "$@"; do
     software_rendering:=true) demo_rendering=software ;;
     software_rendering:=false) demo_rendering=gpu ;;
     navigation:=true)
-      echo "Lidar navigation removed; camera+ToF Nav2 is not implemented yet." >&2
-      exit 2 ;;
+      demo_vslam=true; demo_args+=("$demo_arg" "metric:=true" "vslam:=true") ;;
     bootstrap:=true) demo_bootstrap=true; demo_vslam=true; demo_args+=("$demo_arg" "metric:=true" "vslam:=true") ;;
     metric:=true) demo_vslam=true; demo_args+=("$demo_arg" "vslam:=true") ;;
     vslam:=true) demo_vslam=true; demo_args+=("$demo_arg") ;;

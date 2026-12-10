@@ -25,6 +25,8 @@ def main():
         help="Test optional startup motion instead of checker driving",
     )
     args = parser.parse_args()
+    if args.phase == "navigation":
+        parser.error("Use ./ros2_ws/tools/check.sh navigation for the sensor-only navigation test")
     if args.bootstrap and not args.metric:
         parser.error("--bootstrap requires --metric")
     if args.metric and args.phase != "stella":

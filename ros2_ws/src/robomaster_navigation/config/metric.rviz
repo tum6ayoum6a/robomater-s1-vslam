@@ -78,7 +78,25 @@ Visualization Manager:
       Durability Policy: Volatile
       History Policy: Keep Last
       Depth: 1
+  - Class: rviz_default_plugins/Map
+    Name: Obstacle map (grey = unknown)
+    Enabled: true
+    Topic:
+      Value: /obstacles/map
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      Depth: 1
+    Alpha: 0.7
+  - Class: rviz_default_plugins/Path
+    Name: Navigation plan
+    Enabled: true
+    Topic:
+      Value: /plan
+      Reliability Policy: Reliable
+      Depth: 1
   Tools:
+  - Class: rviz_default_plugins/SetGoal
+    Topic: /goal_pose
   - Class: rviz_default_plugins/Interact
   - Class: rviz_default_plugins/MoveCamera
   Views:

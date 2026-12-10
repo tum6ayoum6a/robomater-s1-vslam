@@ -28,9 +28,9 @@ resource_high=1800M
 resource_tasks=192
 resource_max=2200M
 if [[ "${ROBOMASTER_RESOURCE_PROFILE:-batch}" == "interactive" ]]; then
-  resource_cpu=200%
-  resource_high=4608M
-  resource_max=5120M
+  resource_cpu=400%
+  resource_high=5632M
+  resource_max=6144M
   resource_tasks=384
 fi
 # Hold the lock in this shell so conflicts produce an actionable message.

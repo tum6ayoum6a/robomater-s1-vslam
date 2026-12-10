@@ -1,0 +1,21 @@
+{
+  "fixture": "synthetic sensors; no Gazebo/real robot",
+  "passed": true,
+  "free_cells": 936,
+  "occupied_cells": 1041,
+  "unknown_cells": 158023,
+  "x": 0.38325033195239444,
+  "y": -0.02808830674396001,
+  "guard": "allowed",
+  "action_status": 4,
+  "unknown_goal_status": 6,
+  "close_tof": "ToF obstacle within 0.45 m",
+  "lost_visual": "visual localization unavailable",
+  "map_file": "/home/nikifor/Projects/robomater-s1-vslam/artifacts/maps/obstacles.yaml",
+  "resources": {
+    "memory.peak": "291889152",
+    "memory.max": "2306867200",
+    "cpu.max": "100000 100000"
+  },
+  "wall_s": 35.05809102299827
+}

@@ -1,0 +1,66 @@
+"""Sensor-only mapping and minimal Nav2 stack; no map server, AMCL or scan."""
+
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch.actions import DeclareLaunchArgument
+from launch.substitutions import LaunchConfiguration
+from launch_ros.actions import Node
+from nav2_common.launch import RewrittenYaml
+
+
+def generate_launch_description():
+    share = get_package_share_directory("robomaster_navigation")
+    configured_params = RewrittenYaml(
+        source_file=share + "/config/sensor_nav2.yaml",
+        param_rewrites={"use_sim_time": LaunchConfiguration("use_sim_time")},
+        convert_types=True,
+    )
+    servers = [
+        ("nav2_controller", "controller_server"),
+        ("nav2_planner", "planner_server"),
+        ("nav2_behaviors", "behavior_server"),
+        ("nav2_bt_navigator", "bt_navigator"),
+    ]
+    nodes = [
+        Node(
+            package=package,
+            executable=name,
+            name=name,
+            parameters=[
+                configured_params,
+                {
+                    "use_sim_time": LaunchConfiguration("use_sim_time"),
+                    "default_nav_to_pose_bt_xml": share + "/config/known_space.xml",
+                    "default_nav_through_poses_bt_xml": share + "/config/known_space.xml",
+                },
+            ],
+            remappings=[("cmd_vel", "/navigation/cmd_vel")],
+            output="screen",
+        )
+        for package, name in servers
+    ]
+    nodes += [
+        Node(
+            package="nav2_lifecycle_manager",
+            executable="lifecycle_manager",
+            name="lifecycle_manager_sensor_navigation",
+            parameters=[
+                {
+                    "use_sim_time": LaunchConfiguration("use_sim_time"),
+                    "autostart": True,
+                    "node_names": [name for _, name in servers],
+                }
+            ],
+            output="screen",
+        )
+    ]
+    for name in ("obstacle_mapping.py", "navigation_guard.py"):
+        nodes.append(
+            Node(
+                package="robomaster_navigation",
+                executable=name,
+                parameters=[{"use_sim_time": LaunchConfiguration("use_sim_time")}],
+                output="screen",
+            )
+        )
+    return LaunchDescription([DeclareLaunchArgument("use_sim_time", default_value="true")] + nodes)
