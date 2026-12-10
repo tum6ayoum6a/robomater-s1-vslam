@@ -64,6 +64,9 @@ class Alignment(Node):
         self.solution = None
         self.last_pair = None
         self.joints = None
+        self.last_correction = None
+        self.last_accepted_wall = 0.0
+        self.last_accepted_ros = None
         self.last_visual_wall = 0.0
         self.last_odom_stamp = None
         self.reason = "Waiting for camera translation in two directions"
@@ -94,6 +97,9 @@ class Alignment(Node):
         self.create_service(Trigger, "/localization/reset_alignment", self.reset)
         self.create_service(Trigger, "/localization/save_metric_map", self.save_map)
         self.create_timer(0.5, self.report, clock=Clock(clock_type=ClockType.STEADY_TIME))
+        self.create_timer(
+            0.05, self.refresh_transform, clock=Clock(clock_type=ClockType.STEADY_TIME)
+        )
 
     def on_rgb(self, _serialized):
         self.rgb_count += 1
@@ -182,11 +188,6 @@ class Alignment(Node):
             return
         q = Rotation.from_euler("z", yaw).as_quat()
         tf = TransformStamped()
-        # Hold the accepted map/odom correction over a short TF horizon, as localization
-        # updates lag the controller. Measurement pose timestamps remain unchanged.
-        tf.header.stamp = (
-            rclpy.time.Time.from_msg(msg.header.stamp) + Duration(seconds=self.tf_tolerance)
-        ).to_msg()
         tf.header.frame_id, tf.child_frame_id = "map", "odom"
         tf.transform.translation.x, tf.transform.translation.y = map(float, correction[:2, 3])
         (
@@ -195,7 +196,9 @@ class Alignment(Node):
             tf.transform.rotation.z,
             tf.transform.rotation.w,
         ) = map(float, q)
-        self.broadcaster.sendTransform(tf)
+        self.last_correction = tf
+        self.last_accepted_wall = time.monotonic()
+        self.last_accepted_ros = stamp_seconds(msg.header.stamp)
         pose = PoseWithCovarianceStamped()
         pose.header = Header(stamp=msg.header.stamp, frame_id="map")
         pose.pose.pose.position.x, pose.pose.pose.position.y, pose.pose.pose.position.z = map(
@@ -215,6 +218,7 @@ class Alignment(Node):
             pose.pose.covariance[index] = 0.03
         self.pose_pub.publish(pose)
         self.reason = "Aligned; scale frozen until explicit reset"
+        self.refresh_transform()
 
     def cloud(self, msg):
         self.filtered_count = msg.width * msg.height
@@ -232,6 +236,9 @@ class Alignment(Node):
     def reset(self, _request, response):
         self.solution = None
         self.metric_points = None
+        self.last_correction = None
+        self.last_accepted_wall = 0.0
+        self.last_accepted_ros = None
         self.last_visual_wall = 0.0
         self.pairs.clear()
         self.odom.clear()
@@ -274,15 +281,39 @@ class Alignment(Node):
             response.success, response.message = False, str(error)
         return response
 
+    def navigation_usable(self):
+        now_ros = self.get_clock().now().nanoseconds * 1e-9
+        return (
+            self.solution is not None
+            and self.reason.startswith("Aligned;")
+            and self.tracking.get("state") == "Tracking"
+            and self.tracking.get("pose_valid", False)
+            and self.last_correction is not None
+            and self.last_accepted_ros is not None
+            and 0 <= time.monotonic() - self.last_accepted_wall < 2.0
+            and -0.05 <= now_ros - self.last_accepted_ros <= 0.5
+        )
+
+    def refresh_transform(self):
+        # Hold a correction, not a camera pose. Publish at the current clock plus
+        # a short horizon so an irregular SLAM callback cannot starve Nav2 TF.
+        # Stale/rejected visual data, loss and reset stop the hold immediately.
+        if not self.navigation_usable():
+            return
+        self.last_correction.header.stamp = (
+            self.get_clock().now() + Duration(seconds=self.tf_tolerance)
+        ).to_msg()
+        self.broadcaster.sendTransform(self.last_correction)
+
     def report(self):
         report = {
             "updated_unix_s": time.time(),
             "aligned": self.solution is not None,
-            "usable": self.solution is not None
-            and self.reason.startswith("Aligned;")
-            and self.tracking.get("state") == "Tracking"
-            and self.tracking.get("pose_valid", False)
-            and time.monotonic() - self.last_visual_wall < 2.0,
+            "usable": self.navigation_usable(),
+            "accepted_visual_age_ros_s": self.get_clock().now().nanoseconds * 1e-9
+            - self.last_accepted_ros
+            if self.last_accepted_ros is not None
+            else None,
             "reason": self.reason,
             "pairs": len(self.pairs),
             "visual_age_wall_s": time.monotonic() - self.last_visual_wall
