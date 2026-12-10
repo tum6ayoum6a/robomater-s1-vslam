@@ -1,0 +1,66 @@
+{
+  "wall_s": 3.0182631999996374,
+  "kind": "short live sample, not controlled benchmark",
+  "processes": [
+    {
+      "pid": 1092340,
+      "process": "Gazebo (room.sdf)",
+      "cpu_percent_one_core": 79.5
+    },
+    {
+      "pid": 1092362,
+      "process": "metric_alignment.py",
+      "cpu_percent_one_core": 45.1
+    },
+    {
+      "pid": 1092352,
+      "process": "obstacle_mapping.py",
+      "cpu_percent_one_core": 31.1
+    },
+    {
+      "pid": 1092353,
+      "process": "navigation_guard.py",
+      "cpu_percent_one_core": 26.2
+    },
+    {
+      "pid": 1092344,
+      "process": "sim_control.py",
+      "cpu_percent_one_core": 23.5
+    },
+    {
+      "pid": 1092356,
+      "process": "localization_inputs.py",
+      "cpu_percent_one_core": 23.5
+    },
+    {
+      "pid": 1092354,
+      "process": "landmark_filter.py",
+      "cpu_percent_one_core": 18.2
+    },
+    {
+      "pid": 1092343,
+      "process": "tof_range.py",
+      "cpu_percent_one_core": 17.6
+    },
+    {
+      "pid": 1092355,
+      "process": "run_slam",
+      "cpu_percent_one_core": 10.3
+    },
+    {
+      "pid": 1092366,
+      "process": "rviz2",
+      "cpu_percent_one_core": 8.9
+    },
+    {
+      "pid": 1092357,
+      "process": "ekf_node",
+      "cpu_percent_one_core": 5.3
+    },
+    {
+      "pid": 1092306,
+      "process": "ros2",
+      "cpu_percent_one_core": 0.0
+    }
+  ]
+}

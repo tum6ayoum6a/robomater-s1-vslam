@@ -126,3 +126,5 @@ ROBOMASTER_RESOURCE_PROFILE=interactive ./ros2_ws/tools/limited_run.sh \
 Экспериментальный режим камеры + IMU + колёс: `./ros2_ws/tools/run_demo.sh metric:=true gui:=false`. stella включается автоматически; после движения в двух направлениях RViz показывает облако в метрах. Порядок калибровки, статус и сохранение карты: [METRIC_LOCALIZATION.md](METRIC_LOCALIZATION.md). Это следующий этап локализации, не готовая автономная навигация.
 
 При пустом метрическом облаке смотрите текст `Localization status (read me)` в RViz. Визуальная карта может уже существовать, пока идёт согласование масштаба. Просмотр её в `visual_map` без перезапуска описан в [диагностике](METRIC_LOCALIZATION.md).
+
+Выбор RTX/Intel и границы ускорения: [GPU_ACCELERATION.md](GPU_ACCELERATION.md). `rendering:=auto` теперь предпочитает доступную NVIDIA; `rendering:=integrated` оставляет встроенную GPU. Уже запущенный стенд нужно перезапустить, чтобы поменять GPU.
