@@ -3,7 +3,7 @@ set -e
 cd -- "$(dirname -- "$0")/.."
 source tools/env.sh
 # Bound task/thread count on large development CPUs without increasing memory/CPU quota.
-read -r demo_cpu < <(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:2])))')
+read -r demo_cpu < <(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:4])))')
 demo_rendering=auto
 demo_args=()
 demo_vslam=false
