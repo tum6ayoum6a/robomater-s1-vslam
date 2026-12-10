@@ -42,6 +42,15 @@ def matrix(pose):
     return transform
 
 
+def visual_innovation(metric_base, local_base, previous_correction=None):
+    """Gate a sudden visual jump, allowing gradual accumulated wheel/gyro drift."""
+    predicted = local_base if previous_correction is None else previous_correction @ local_base
+    translation = float(np.linalg.norm(metric_base[:3, 3] - predicted[:3, 3]))
+    rotation = metric_base[:3, :3] @ predicted[:3, :3].T
+    yaw = math.atan2(rotation[1, 0], rotation[0, 0])
+    return translation, abs(yaw)
+
+
 class Alignment(Node):
     def __init__(self):
         super().__init__("metric_alignment")
@@ -65,6 +74,7 @@ class Alignment(Node):
         self.last_pair = None
         self.joints = None
         self.last_correction = None
+        self.last_correction_matrix = None
         self.last_accepted_wall = 0.0
         self.last_accepted_ros = None
         self.last_visual_wall = 0.0
@@ -176,16 +186,19 @@ class Alignment(Node):
         metric_camera[:3, :3] = rotation @ visual_camera[:3, :3]
         metric_camera[:3, 3] = scale * rotation @ visual_camera[:3, 3] + translation
         metric_base = metric_camera @ np.linalg.inv(base_camera)
-        # Reject large tracking jumps rather than injecting them into TF.
-        if np.linalg.norm(metric_base[:3, 3] - local_base[:3, 3]) > 0.75:
-            self.reason = "Visual disagreement >0.75 m; reset/recalibration required"
+        # Compare with the last accepted map/odom correction. Absolute disagreement
+        # from wheel odometry can legitimately grow as SLAM corrects gradual drift.
+        jump, yaw_jump = visual_innovation(metric_base, local_base, self.last_correction_matrix)
+        if jump > 0.75:
+            self.reason = (
+                "Visual jump >0.75 m from last accepted correction; reset/recalibration required"
+            )
+            return
+        if yaw_jump > 0.5:
+            self.reason = "Visual heading jump >0.5 rad; reset/recalibration required"
             return
         correction = metric_base @ np.linalg.inv(local_base)
-        # Navigation chain is planar; metric cloud itself retains XYZ structure.
         yaw = Rotation.from_matrix(correction[:3, :3]).as_euler("xyz")[2]
-        if abs(yaw) > 0.5:
-            self.reason = "Visual heading disagreement >0.5 rad; reset/recalibration required"
-            return
         q = Rotation.from_euler("z", yaw).as_quat()
         tf = TransformStamped()
         tf.header.frame_id, tf.child_frame_id = "map", "odom"
@@ -196,6 +209,9 @@ class Alignment(Node):
             tf.transform.rotation.z,
             tf.transform.rotation.w,
         ) = map(float, q)
+        self.last_correction_matrix = np.eye(4)
+        self.last_correction_matrix[:3, :3] = Rotation.from_euler("z", yaw).as_matrix()
+        self.last_correction_matrix[:2, 3] = correction[:2, 3]
         self.last_correction = tf
         self.last_accepted_wall = time.monotonic()
         self.last_accepted_ros = stamp_seconds(msg.header.stamp)
@@ -237,6 +253,7 @@ class Alignment(Node):
         self.solution = None
         self.metric_points = None
         self.last_correction = None
+        self.last_correction_matrix = None
         self.last_accepted_wall = 0.0
         self.last_accepted_ros = None
         self.last_visual_wall = 0.0
