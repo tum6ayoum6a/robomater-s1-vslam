@@ -88,6 +88,13 @@ class Check(Node):
         self.create_timer(1.0, self.progress)
 
     def progress(self):
+        if os.environ.get("ROBOMASTER_TEST_RVIZ") == "true":
+            log = self.output / "launch.log"
+            if log.exists() and any(
+                "[ERROR] [rviz2-" in line and "process has died" in line
+                for line in log.read_text(errors="replace").splitlines()
+            ):
+                raise RuntimeError("RViz exited unexpectedly; inspect launch.log")
         if self.odom:
             p = self.odom.pose.pose.position
             self.state["test_odom_xy"] = [p.x, p.y]
@@ -100,6 +107,8 @@ class Check(Node):
 
     def spin(self):
         rclpy.spin_once(self, timeout_sec=0.03)
+        if getattr(self, "process", None) is not None and self.process.poll() is not None:
+            raise RuntimeError("demo launch exited; inspect launch.log")
 
     def dump(self, name):
         (self.output / (name + ".json")).write_text(json.dumps(self.state, indent=2) + "\n")
@@ -191,6 +200,7 @@ def main():
         stderr=subprocess.STDOUT,
         start_new_session=True,
     )
+    node.process = process
     report = {
         "passed": False,
         "fixture": "Gazebo RGB, monocular stella, relative-depth camera floor, scalar ToF, wheel/IMU; no virtual scan",
@@ -216,6 +226,9 @@ def main():
             (front, center - 0.2),
             (rear, center - 0.2),
             (rear, center),
+            # Start the automatic goal inside the wide surveyed front area,
+            # rather than against the rear raster boundary of a narrow trace.
+            (front - 0.2, center),
         ]
         report["survey_passes"] = []
         for attempt in range(3):
@@ -263,7 +276,13 @@ def main():
         trace = trace @ rot.T + np.array([transform.translation.x, transform.translation.y])
         from scipy.spatial import cKDTree
 
-        distance = cKDTree(trace).query(xy)[0]
+        history = cKDTree(trace)
+        distance = history.query(xy)[0]
+        fy, fx = np.nonzero(grid == 0)
+        free_xy = np.column_stack([o.x + (fx + 0.5) * res, o.y + (fy + 0.5) * res])
+        report["camera_only_free_cells_before_goal"] = int((history.query(free_xy)[0] > 0.30).sum())
+        report["body_corner_radius_m"] = math.hypot(0.20, 0.17)
+        assert report["camera_only_free_cells_before_goal"] > 20
         p = node.tf.lookup_transform("map", "base_link", Time()).transform.translation
         delta = xy - np.array([p.x, p.y])
         q = node.tf.lookup_transform("map", "base_link", Time()).transform.rotation
@@ -298,9 +317,28 @@ def main():
         node.wait(result.done, 100)
         report["action_status"] = result.result().status
         assert report["action_status"] == 4, "Nav2 failed: " + str(result.result())
-        tf = node.tf.lookup_transform("map", "base_link", Time()).transform.translation
-        report["goal_error_m"] = math.hypot(tf.x - target[0], tf.y - target[1])
+        tf = node.tf.lookup_transform("map", "base_link", Time()).transform
+        report["goal_error_m"] = math.hypot(
+            tf.translation.x - target[0], tf.translation.y - target[1]
+        )
         assert report["goal_error_m"] < 0.2, "goal error"
+        report["navigation_displacement_m"] = math.hypot(
+            tf.translation.x - p.x, tf.translation.y - p.y
+        )
+        assert report["navigation_displacement_m"] > 0.3
+        q = tf.rotation
+        angle = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+        bx, by = np.meshgrid(np.linspace(-0.19, 0.19, 9), np.linspace(-0.16, 0.16, 8))
+        body_xy = np.column_stack(
+            [
+                tf.translation.x + bx.ravel() * math.cos(angle) - by.ravel() * math.sin(angle),
+                tf.translation.y + bx.ravel() * math.sin(angle) + by.ravel() * math.cos(angle),
+            ]
+        )
+        cells = np.floor((body_xy - [o.x, o.y]) / res).astype(int)
+        camera_only = (history.query(body_xy)[0] > 0.30) & (grid[cells[:, 1], cells[:, 0]] == 0)
+        report["final_body_samples_in_camera_only_space"] = int(camera_only.sum())
+        assert camera_only.any(), "robot did not enter previously camera-only space"
         node.dump("navigation-complete")
         save = node.create_client(Trigger, "/obstacles/save_map")
         assert save.wait_for_service(timeout_sec=3)
@@ -322,12 +360,16 @@ def main():
             cgroup = Path("/sys/fs/cgroup") / group.lstrip("/")
             report["resources"] = {
                 n: (cgroup / n).read_text().strip()
-                for n in ("memory.peak", "memory.max", "cpu.max")
+                for n in ("memory.peak", "memory.max", "cpu.max", "pids.peak", "pids.events")
+                if (cgroup / n).is_file()
             }
         except OSError:
             pass
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
-        os.killpg(process.pid, signal.SIGINT)
+        try:
+            os.killpg(process.pid, signal.SIGINT)
+        except ProcessLookupError:
+            pass
         try:
             process.wait(timeout=12)
         except subprocess.TimeoutExpired:

@@ -9,6 +9,7 @@ from floor_geometry import (
     fit_inverse_depth,
     floor_mask,
     floor_plane_depth,
+    obstruction_mask,
     projected_floor_cells,
     visible_floor_landmarks,
 )
@@ -51,6 +52,10 @@ class TestCameraMapping(unittest.TestCase):
         self.assertEqual(grid.data()[30, 35], 100)
         grid.tof[30, 35] = False
         grid.camera_observation(y, x, np.array([False]), np.array([0.06, 0.0]))
+        self.assertEqual(grid.data()[30, 35], 0)  # uncertainty does not erase a measured floor
+        grid.camera_observation(
+            y, x, np.array([False]), np.array([0.06, 0.0]), blocked=np.array([True])
+        )
         self.assertEqual(grid.data()[30, 35], -1)
 
     def test_three_observations_and_spatial_support(self):
@@ -94,15 +99,33 @@ class TestCameraMapping(unittest.TestCase):
         self.assertFalse(mask[:120].any())
         self.assertFalse(mask[200:, 140:180].any())
         grid = ObstacleGrid(size=6)
-        yy, xx, free = projected_floor_cells(grid, mask, k, transform, 0, [0, 0])
+        yy, xx, free, blocked = projected_floor_cells(grid, mask, k, transform, 0, [0, 0])
+        self.assertFalse(blocked.any())
         self.assertGreater(free.sum(), 30)
         self.assertTrue((grid.x[yy[free], xx[free]] > 0).all())
         self.assertFalse((grid.data() == 0).any())
         # Self-occlusion is absence of evidence, not a negative floor vote.
-        yy, xx, free = projected_floor_cells(
+        yy, xx, free, blocked = projected_floor_cells(
             grid, mask, k, transform, 0, [0, 0], visibility_mask=np.zeros_like(mask)
         )
         self.assertEqual(len(yy), 0)
+
+    def test_only_positive_foreground_obstruction_revokes_floor(self):
+        h, w = 240, 320
+        k = np.array([[240.0, 0, 160], [0, 240.0, 120], [0, 0, 1]])
+        transform = np.eye(4)
+        transform[:3, :3] = [[0, 0, 1], [-1, 0, 0], [0, -1, 0]]
+        transform[2, 3] = 0.35
+        v, u = np.mgrid[:h, :w]
+        relative = np.maximum((v - 120) / 240 / 0.35, 0.001)
+        fit = {"a": 1.0, "b": 0.0}
+        self.assertFalse(obstruction_mask(relative, fit, k, transform, 0.0).any())
+        relative[160:200, 80:120] = 2.5  # an elevated foreground object, depth 40 cm
+        obstructed = obstruction_mask(relative, fit, k, transform, 0.0)
+        self.assertTrue(obstructed[160:200, 80:120].all())
+        exclusion = np.ones((h, w), np.uint8)
+        exclusion[160:200, 80:120] = 0
+        self.assertFalse(obstruction_mask(relative, fit, k, transform, 0.0, exclusion).any())
 
 
 if __name__ == "__main__":

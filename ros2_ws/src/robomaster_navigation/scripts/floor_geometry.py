@@ -168,7 +168,15 @@ def floor_mask(
 
 
 def projected_floor_cells(
-    grid, mask, k, camera_transform, floor_z, base_xy, max_range=2.0, visibility_mask=None
+    grid,
+    mask,
+    k,
+    camera_transform,
+    floor_z,
+    base_xy,
+    max_range=2.0,
+    visibility_mask=None,
+    obstruction=None,
 ):
     """Project each cell and all four corners; do not fill gaps by ray clearing."""
     h, w = mask.shape
@@ -178,11 +186,12 @@ def projected_floor_cells(
     xs = slice(max(0, ix - span), min(grid.n, ix + span + 1))
     ys = slice(max(0, iy - span), min(grid.n, iy + span + 1))
     if xs.start >= xs.stop or ys.start >= ys.stop:
-        return np.array([], int), np.array([], int), np.array([], bool)
+        return np.array([], int), np.array([], int), np.array([], bool), np.array([], bool)
     gx, gy = grid.x[ys, xs].ravel(), grid.y[ys, xs].ravel()
     within = np.hypot(gx - base_xy[0], gy - base_xy[1]) <= max_range
     viewed = within.copy()
     free = within.copy()
+    blocked = np.zeros_like(within)
     for dx, dy in [(0, 0), (-0.5, -0.5), (-0.5, 0.5), (0.5, -0.5), (0.5, 0.5)]:
         points = np.column_stack(
             [gx + dx * grid.resolution, gy + dy * grid.resolution, np.full_like(gx, floor_z)]
@@ -199,7 +208,41 @@ def projected_floor_cells(
             valid &= visible
         evidence = np.zeros_like(valid)
         evidence[valid] = mask[v[valid], u[valid]]
+        if obstruction is not None:
+            obstruction_evidence = np.zeros_like(valid)
+            obstruction_evidence[valid] = obstruction[v[valid], u[valid]]
+            blocked |= valid & obstruction_evidence
         viewed &= valid
         free &= valid & evidence
     yy, xx = np.mgrid[ys, xs]
-    return yy.ravel()[viewed], xx.ravel()[viewed], free[viewed]
+    observed = viewed | (within & blocked)
+    return yy.ravel()[observed], xx.ravel()[observed], free[observed], blocked[observed]
+
+
+def obstruction_mask(relative, fit, k, camera_transform, floor_z, barrel_mask=None, stride=4):
+    """Positive foreground obstruction; an uncertain floor pixel is not negative evidence."""
+    h, w = relative.shape
+    q = relative[::stride, ::stride].astype(float)
+    vv, uu = np.mgrid[0:h:stride, 0:w:stride]
+    rays = np.stack([(uu - k[0, 2]) / k[0, 0], (vv - k[1, 2]) / k[1, 1], np.ones_like(q)], axis=-1)
+    inv = fit["a"] * q + fit["b"]
+    depth = np.divide(1.0, inv, out=np.full_like(inv, np.nan), where=inv > 1e-6)
+    direction = rays @ camera_transform[:3, :3].T
+    vertical = direction[..., 2]
+    ground_depth = np.divide(
+        floor_z - camera_transform[2, 3],
+        vertical,
+        out=np.full_like(vertical, np.nan),
+        where=vertical < -1e-6,
+    )
+    height = camera_transform[2, 3] + vertical * depth
+    mask = (
+        np.isfinite(depth)
+        & (depth > 0.15)
+        & (depth < 6.0)
+        & (height > floor_z + 0.08)
+        & (depth < ground_depth - 0.10)
+    )
+    if barrel_mask is not None:
+        mask &= barrel_mask[::stride, ::stride] > 0
+    return np.repeat(np.repeat(mask, stride, axis=0), stride, axis=1)[:h, :w]

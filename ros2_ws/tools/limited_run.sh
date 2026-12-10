@@ -31,7 +31,7 @@ if [[ "${ROBOMASTER_RESOURCE_PROFILE:-batch}" == "interactive" ]]; then
   resource_cpu=400%
   resource_high=5632M
   resource_max=6144M
-  resource_tasks=384
+  resource_tasks=512
 fi
 # Hold the lock in this shell so conflicts produce an actionable message.
 exec 9>"/tmp/robomaster-resource-${UID}.lock"

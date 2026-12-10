@@ -57,11 +57,12 @@ class ObstacleGrid:
             cells = cells[((cells >= 0) & (cells < self.n)).all(axis=1)]
             self.visual[cells[:, 1], cells[:, 0]] = True
 
-    def camera_observation(self, yy, xx, floor, camera_xy, baseline=0.05):
+    def camera_observation(self, yy, xx, floor, camera_xy, baseline=0.05, blocked=None):
         # A repeated inference at the same pose does not corroborate free space.
         if not len(yy):
             return
-        reject = ~floor
+        reject = np.zeros_like(floor) if blocked is None else np.asarray(blocked, dtype=bool)
+        floor = np.asarray(floor, dtype=bool) & ~reject
         self.camera_votes[yy[reject], xx[reject]] = 0
         self.camera_last_xy[yy[reject], xx[reject]] = np.nan
         y, x = yy[floor], xx[floor]

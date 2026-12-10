@@ -17,6 +17,22 @@ from obstacle_mapping import Mapping
 
 
 class TestPendingTransforms(unittest.TestCase):
+    def test_waiting_frame_reports_existing_confirmed_map(self):
+        grid = ObstacleGrid(size=2.0)
+        grid.camera_votes[5, 5] = 2
+        publisher = Mock()
+        state = NS(
+            grid=grid,
+            map_revision=3,
+            floor_status=publisher,
+            last_floor_reason="temporary rejection",
+            get_logger=lambda: Mock(),
+        )
+        Mapping.floor_report(state, state="waiting", reason="temporary rejection")
+        data = json.loads(publisher.publish.call_args.args[0].data)
+        self.assertEqual(data["confirmed_camera_cells"], 1)
+        self.assertEqual(data["map_revision"], 3)
+
     def test_navigation_map_blocks_unknown_without_changing_display_map(self):
         raw, navigation = [], []
         grid = ObstacleGrid(size=2.0)

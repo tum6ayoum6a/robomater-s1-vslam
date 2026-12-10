@@ -13,6 +13,7 @@ from floor_geometry import (
     fit_inverse_depth,
     floor_mask,
     floor_plane_depth,
+    obstruction_mask,
     projected_floor_cells,
     visible_floor_landmarks,
 )
@@ -156,6 +157,8 @@ class Mapping(Node):
 
     def floor_report(self, **data):
         data["updated_unix_s"] = time.time()
+        data["map_revision"] = self.map_revision
+        data.setdefault("confirmed_camera_cells", int((self.grid.camera_votes >= 2).sum()))
         self.floor_status.publish(String(data=json.dumps(data)))
         reason = data.get("reason", data.get("state"))
         if reason != self.last_floor_reason:
@@ -238,7 +241,8 @@ class Mapping(Node):
         mask = floor_mask(
             relative, fit, k, fused_opt, floor_z, self.barrel_mask, max_range=self.camera_range
         )
-        yy, xx, free = projected_floor_cells(
+        obstruction = obstruction_mask(relative, fit, k, fused_opt, floor_z, self.barrel_mask)
+        yy, xx, free, blocked = projected_floor_cells(
             self.grid,
             mask,
             k,
@@ -247,8 +251,9 @@ class Mapping(Node):
             base[:2, 3],
             self.camera_range,
             visibility_mask=self.barrel_mask,
+            obstruction=obstruction,
         )
-        self.grid.camera_observation(yy, xx, free, fused_opt[:2, 3])
+        self.grid.camera_observation(yy, xx, free, fused_opt[:2, 3], blocked=blocked)
         debug = Image()
         debug.header = msg.header
         debug.height, debug.width = msg.height, msg.width
@@ -262,6 +267,7 @@ class Mapping(Node):
             floor_pixels=int(mask.sum()),
             visible_ground_cells=len(yy),
             candidate_cells=int(free.sum()),
+            obstructed_cells=int(blocked.sum()),
             confirmed_camera_cells=int((self.grid.camera_votes >= 2).sum()),
             camera_range_m=self.camera_range,
         )
