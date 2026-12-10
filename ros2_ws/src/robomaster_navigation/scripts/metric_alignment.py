@@ -14,15 +14,18 @@ from pathlib import Path
 import numpy as np
 import rclpy
 from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped
+from heading_fusion import HeadingFusion
 from localization_status import status_stage
+from map_stability import MapStability
 from nav_msgs.msg import Odometry
+from nav_msgs.msg import Path as TrajectoryPath
 from rclpy.clock import Clock, ClockType
 from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from scipy.spatial.transform import Rotation
-from sensor_msgs.msg import Image, JointState, PointCloud2
-from sensor_msgs_py.point_cloud2 import create_cloud_xyz32, read_points
+from sensor_msgs.msg import Image, Imu, JointState, PointCloud2
+from sensor_msgs_py.point_cloud2 import create_cloud, create_cloud_xyz32, read_points
 from similarity import fit_similarity
 from std_msgs.msg import Header, String
 from std_srvs.srv import Trigger
@@ -59,6 +62,21 @@ class Alignment(Node):
         ).value
         self.tf_tolerance = float(self.declare_parameter("transform_tolerance", 0.3).value)
         self.max_fit_rmse = float(self.declare_parameter("max_fit_rmse", 0.04).value)
+        self.heading_enabled = bool(self.declare_parameter("heading_fusion_enabled", True).value)
+        self.heading_parameters = dict(
+            time_constant=float(self.declare_parameter("heading_time_constant", 30.0).value),
+            max_correction_rate=math.radians(
+                float(self.declare_parameter("heading_max_rate_deg_s", 0.2).value)
+            ),
+            max_innovation=math.radians(
+                float(self.declare_parameter("heading_max_innovation_deg", 8.0).value)
+            ),
+        )
+        self.heading_filter = HeadingFusion(**self.heading_parameters)
+        self.heading_diagnostics = {}
+        self.map_stability = MapStability()
+        self.map_epoch = 0
+        self.imu = deque(maxlen=2000)
         self.rgb_count = self.odom_count = self.visual_count = 0
         self.raw_count = self.filtered_count = 0
         self.tracking = {}
@@ -70,6 +88,9 @@ class Alignment(Node):
         self.metric_points = None
         self.odom = deque(maxlen=1500)
         self.pairs = deque(maxlen=300)
+        self.calibration_targets = {}
+        self.trajectory_sub = None
+        self.optimized_trajectory_stamp = None
         self.solution = None
         self.last_pair = None
         self.joints = None
@@ -86,6 +107,9 @@ class Alignment(Node):
         self.pose_pub = self.create_publisher(
             PoseWithCovarianceStamped, "/localization/visual_pose_metric", 10
         )
+        self.raw_pose_pub = self.create_publisher(
+            PoseWithCovarianceStamped, "/localization/visual_pose_raw_metric", 10
+        )
         self.cloud_pub = self.create_publisher(PointCloud2, "/localization/landmarks_metric", qos)
         self.buffer = Buffer()
         self.listener = TransformListener(self.buffer, self)
@@ -101,7 +125,9 @@ class Alignment(Node):
         )
         self.create_subscription(PointCloud2, "/visual_slam/landmarks", self.on_raw, qos)
         self.create_subscription(Odometry, "/odom", self.local, 50)
+        self.create_subscription(Imu, "/imu/data", self.on_imu, qos_profile_sensor_data)
         self.create_subscription(Odometry, "/visual_slam/camera_pose", self.visual, 10)
+        self.subscribe_trajectory()
         self.create_subscription(PointCloud2, "/visual_slam/landmarks_filtered", self.cloud, qos)
         self.create_subscription(JointState, "/joint_states", self.on_joints, 10)
         self.create_service(Trigger, "/localization/reset_alignment", self.reset)
@@ -125,6 +151,42 @@ class Alignment(Node):
         self.last_odom_stamp = t
         self.odom.append((t, msg))
 
+    def subscribe_trajectory(self):
+        if self.trajectory_sub is None:
+            qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+            self.trajectory_sub = self.create_subscription(
+                TrajectoryPath, "/visual_slam/optimized_trajectory", self.on_trajectory, qos
+            )
+
+    def on_trajectory(self, msg):
+        if self.solution is not None:
+            return
+        pairs = []
+        last_target = None
+        for pose in msg.poses:
+            target = self.calibration_targets.get(round(stamp_seconds(pose.header.stamp), 6))
+            if target is None or (
+                last_target is not None and np.linalg.norm(target - last_target) < 0.025
+            ):
+                continue
+            p = pose.pose.position
+            source = np.array([p.x, p.y, p.z], dtype=float)
+            if not np.isfinite(source).all():
+                continue
+            pairs.append((source, target.copy()))
+            last_target = target
+        # Replace stale frame poses with the entire latest optimized snapshot.
+        self.pairs.clear()
+        self.pairs.extend(pairs)
+        self.optimized_trajectory_stamp = stamp_seconds(msg.header.stamp)
+
+    def on_imu(self, msg):
+        if all(
+            math.isfinite(v)
+            for v in (msg.angular_velocity.x, msg.angular_velocity.y, msg.angular_velocity.z)
+        ):
+            self.imu.append((stamp_seconds(msg.header.stamp), float(msg.angular_velocity.z)))
+
     def on_joints(self, msg):
         self.joints = (stamp_seconds(msg.header.stamp), dict(zip(msg.name, msg.position)))
 
@@ -146,6 +208,10 @@ class Alignment(Node):
         if abs(stamp_seconds(odom.header.stamp) - t) > 0.08:
             self.reason = "No synchronized odometry within 80 ms"
             return
+        if self.heading_enabled:
+            if not self.imu or min(abs(stamp - t) for stamp, _ in self.imu) > 0.08:
+                self.reason = "No synchronized IMU within 80 ms"
+                return
         try:
             transform = self.buffer.lookup_transform("base_link", "camera_link", rclpy.time.Time())
             base_camera = np.eye(4)
@@ -162,18 +228,18 @@ class Alignment(Node):
             return
         self.last_visual_wall = time.monotonic()
         if self.solution is None:
-            if (
-                self.last_pair is None
-                or np.linalg.norm(local_camera[:3, 3] - self.last_pair) >= 0.025
-            ):
-                self.pairs.append((visual_camera[:3, 3].copy(), local_camera[:3, 3].copy()))
-                self.last_pair = local_camera[:3, 3].copy()
+            self.calibration_targets[round(t, 6)] = local_camera[:3, 3].copy()
+            if len(self.calibration_targets) > 4000:
+                self.calibration_targets.pop(next(iter(self.calibration_targets)))
             try:
                 self.solution = fit_similarity(
                     [p[0] for p in self.pairs],
                     [p[1] for p in self.pairs],
                     max_rmse=self.max_fit_rmse,
                 )
+                if self.trajectory_sub is not None:
+                    self.destroy_subscription(self.trajectory_sub)
+                    self.trajectory_sub = None
                 self.get_logger().info(
                     f"Metric calibration accepted: scale={self.solution[0]:.5f} "
                     f"RMSE={self.solution[3]:.4f} m inliers={self.solution[4]}"
@@ -197,6 +263,54 @@ class Alignment(Node):
         if yaw_jump > 0.5:
             self.reason = "Visual heading jump >0.5 rad; reset/recalibration required"
             return
+        raw_metric_base = metric_base.copy()
+        raw_pose = PoseWithCovarianceStamped()
+        raw_pose.header = Header(stamp=msg.header.stamp, frame_id="map")
+        (
+            raw_pose.pose.pose.position.x,
+            raw_pose.pose.pose.position.y,
+            raw_pose.pose.pose.position.z,
+        ) = map(float, raw_metric_base[:3, 3])
+        rq = Rotation.from_matrix(raw_metric_base[:3, :3]).as_quat()
+        (
+            raw_pose.pose.pose.orientation.x,
+            raw_pose.pose.pose.orientation.y,
+            raw_pose.pose.pose.orientation.z,
+            raw_pose.pose.pose.orientation.w,
+        ) = map(float, rq)
+        # Conservative diagnostic uncertainty, not a calibrated sensor model.
+        for index in (0, 7, 14):
+            raw_pose.pose.covariance[index] = 0.04
+        for index in (21, 28, 35):
+            raw_pose.pose.covariance[index] = 0.03
+        self.raw_pose_pub.publish(raw_pose)
+        visual_yaw = math.atan2(raw_metric_base[1, 0], raw_metric_base[0, 0])
+        local_yaw = math.atan2(local_base[1, 0], local_base[0, 0])
+        fused_yaw, yaw_accepted, yaw_error = visual_yaw, True, 0.0
+        if self.heading_enabled:
+            fused_yaw, yaw_accepted, yaw_error = self.heading_filter.update(
+                visual_yaw, local_yaw, t
+            )
+        self.heading_diagnostics = {
+            "enabled": self.heading_enabled,
+            "imu_odom_yaw_rad": local_yaw,
+            "visual_yaw_rad": visual_yaw,
+            "fused_yaw_rad": fused_yaw,
+            "visual_innovation_deg": math.degrees(yaw_error),
+            "yaw_accepted": yaw_accepted,
+            "rejected": self.heading_filter.rejected,
+            "raw_map_odom_yaw_rad": math.atan2(
+                math.sin(visual_yaw - local_yaw), math.cos(visual_yaw - local_yaw)
+            ),
+        }
+        if not yaw_accepted:
+            self.reason = "Visual yaw inconsistent with IMU; localization paused"
+            return
+        if self.heading_enabled:
+            metric_base[:3, :3] = Rotation.from_euler("z", fused_yaw).as_matrix()
+            # Preserve the camera position while applying the correct lever arm
+            # with the gyro-supported body orientation.
+            metric_base[:3, 3] = metric_camera[:3, 3] - metric_base[:3, :3] @ base_camera[:3, 3]
         correction = metric_base @ np.linalg.inv(local_base)
         yaw = Rotation.from_matrix(correction[:3, :3]).as_euler("xyz")[2]
         q = Rotation.from_euler("z", yaw).as_quat()
@@ -241,13 +355,22 @@ class Alignment(Node):
         if self.solution is None or not self.reason.startswith("Aligned;"):
             return
         scale, rotation, translation, _, _ = self.solution
-        points = list(read_points(msg, field_names=("x", "y", "z"), skip_nans=True))
-        xyz = np.array([list(p) for p in points], dtype=float).reshape(-1, 3)
+        points = read_points(msg, skip_nans=False).reshape(-1)
+        xyz = np.column_stack([points[name] for name in ("x", "y", "z")]).astype(float)
         transformed = scale * xyz @ rotation.T + translation
         self.metric_points = transformed.copy()
-        header = msg.header
-        header.frame_id = "map"
-        self.cloud_pub.publish(create_cloud_xyz32(header, transformed.astype(np.float32)))
+        if {"landmark_id", "observations"}.issubset(points.dtype.names):
+            if self.map_stability.observe(
+                points["landmark_id"], transformed, points["observations"]
+            ):
+                self.map_epoch += 1
+                self.get_logger().warning("Landmark geometry revised; invalidating obstacle map")
+                self.report()
+        selected = points.copy()
+        for axis, name in enumerate(("x", "y", "z")):
+            selected[name] = transformed[:, axis]
+        header = Header(stamp=msg.header.stamp, frame_id="map")
+        self.cloud_pub.publish(create_cloud(header, msg.fields, selected))
 
     def reset(self, _request, response):
         self.solution = None
@@ -258,8 +381,16 @@ class Alignment(Node):
         self.last_accepted_ros = None
         self.last_visual_wall = 0.0
         self.pairs.clear()
+        self.calibration_targets.clear()
+        self.optimized_trajectory_stamp = None
+        self.subscribe_trajectory()
         self.odom.clear()
         self.last_pair = None
+        self.heading_filter = HeadingFusion(**self.heading_parameters)
+        self.heading_diagnostics = {}
+        self.imu.clear()
+        self.map_stability = MapStability()
+        self.map_epoch += 1
         self.reason = "Alignment reset; move camera in two directions"
         from std_msgs.msg import Header
 
@@ -269,6 +400,7 @@ class Alignment(Node):
                 np.empty((0, 3), dtype=np.float32),
             )
         )
+        self.report()
         response.success, response.message = True, self.reason
         return response
 
@@ -276,6 +408,7 @@ class Alignment(Node):
         if (
             self.metric_points is None
             or not len(self.metric_points)
+            or not self.navigation_usable()
             or not self.reason.startswith("Aligned;")
             or time.monotonic() - self.last_visual_wall > 2
         ):
@@ -302,6 +435,7 @@ class Alignment(Node):
         now_ros = self.get_clock().now().nanoseconds * 1e-9
         return (
             self.solution is not None
+            and self.map_stability.ready
             and self.reason.startswith("Aligned;")
             and self.tracking.get("state") == "Tracking"
             and self.tracking.get("pose_valid", False)
@@ -333,6 +467,8 @@ class Alignment(Node):
             else None,
             "reason": self.reason,
             "pairs": len(self.pairs),
+            "calibration_source": "optimized_frame_trajectory",
+            "optimized_trajectory_stamp_s": self.optimized_trajectory_stamp,
             "visual_age_wall_s": time.monotonic() - self.last_visual_wall
             if self.last_visual_wall
             else None,
@@ -361,6 +497,19 @@ class Alignment(Node):
             metric_points=metric_count,
         )
         report["stella"] = self.tracking.copy()
+        report["heading"] = self.heading_diagnostics.copy()
+        report["map_revision"] = self.map_epoch
+        report["map_stability"] = self.map_stability.details.copy()
+        if (
+            self.solution is not None
+            and self.reason.startswith("Aligned;")
+            and not self.map_stability.ready
+            and self.tracking.get("state") == "Tracking"
+            and time.monotonic() - self.last_accepted_wall < 2.0
+        ):
+            report["stage"] = "map_settling"
+            report["reason"] = "Waiting for stable landmark geometry"
+            report["hint"] = "SLAM is revising landmarks; navigation waits for stable snapshots"
         encoded = json.dumps(report)
         self.status.publish(String(data=encoded))
         temporary = self.status_path.with_suffix(".tmp")
@@ -369,6 +518,7 @@ class Alignment(Node):
             temporary.replace(self.status_path)
         except OSError as error:
             self.get_logger().warning("Cannot save localization diagnostics: " + str(error))
+        stage, hint = report["stage"], report["hint"]
         marker = Marker()
         marker.header.frame_id = "odom"
         marker.header.stamp = self.get_clock().now().to_msg()
