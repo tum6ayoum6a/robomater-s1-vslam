@@ -199,6 +199,41 @@ def main():
             assert node.command.linear.x == 0.0, label + " did not stop"
             report[label] = node.guard
         node.usable, node.distance = True, 3.0
+        # A public goal must be canceled on localization loss, and subsequent
+        # goals rejected until localization becomes usable again.
+        for _ in range(20):
+            node.tick()
+        recovery_goal = NavigateToPose.Goal()
+        recovery_goal.pose.header.frame_id = "map"
+        recovery_goal.pose.pose.position.x = -0.5
+        recovery_goal.pose.pose.orientation.w = 1.0
+        pending = node.client.send_goal_async(recovery_goal)
+        deadline = time.monotonic() + 10
+        while not pending.done() and time.monotonic() < deadline:
+            node.tick()
+        moving_handle = pending.result()
+        assert moving_handle.accepted, "fresh known-space goal rejected"
+        moving_result = moving_handle.get_result_async()
+        node.usable = False
+        deadline = time.monotonic() + 15
+        while not moving_result.done() and time.monotonic() < deadline:
+            node.tick()
+        assert moving_result.done(), "active goal not stopped after lost localization"
+        report["lost_active_goal_status"] = moving_result.result().status
+        assert moving_result.result().status == 6, "active goal must abort on lost localization"
+        for _ in range(10):
+            node.tick()
+        rejected = node.client.send_goal_async(recovery_goal)
+        deadline = time.monotonic() + 5
+        while not rejected.done() and time.monotonic() < deadline:
+            node.tick()
+        assert rejected.done() and not rejected.result().accepted, (
+            "goal accepted while localization lost"
+        )
+        report["lost_new_goal_rejected"] = True
+        node.usable = True
+        for _ in range(20):
+            node.tick()
         save = node.create_client(Trigger, "/obstacles/save_map")
         assert save.wait_for_service(timeout_sec=3)
         saved = save.call_async(Trigger.Request())
