@@ -2,7 +2,9 @@
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument, EmitEvent, RegisterEventHandler
+from launch.event_handlers import OnProcessExit
+from launch.events import Shutdown
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
 from nav2_common.launch import RewrittenYaml
@@ -34,7 +36,15 @@ def generate_launch_description():
                     "default_nav_through_poses_bt_xml": share + "/config/known_space.xml",
                 },
             ],
-            remappings=[("cmd_vel", "/navigation/cmd_vel")],
+            remappings=[("cmd_vel", "/navigation/cmd_vel")]
+            + (
+                [
+                    ("navigate_to_pose", "/navigation/navigate_to_pose"),
+                    ("goal_pose", "/navigation/native_goal_pose_unused"),
+                ]
+                if name == "bt_navigator"
+                else []
+            ),
             output="screen",
         )
         for package, name in servers
@@ -54,13 +64,26 @@ def generate_launch_description():
             output="screen",
         )
     ]
-    for name in ("obstacle_mapping.py", "navigation_guard.py"):
-        nodes.append(
-            Node(
-                package="robomaster_navigation",
-                executable=name,
-                parameters=[{"use_sim_time": LaunchConfiguration("use_sim_time")}],
-                output="screen",
-            )
+    for name in ("obstacle_mapping.py", "navigation_guard.py", "navigation_gateway.py"):
+        node = Node(
+            package="robomaster_navigation",
+            executable=name,
+            parameters=[{"use_sim_time": LaunchConfiguration("use_sim_time")}],
+            output="screen",
+        )
+        nodes.extend(
+            [
+                node,
+                RegisterEventHandler(
+                    OnProcessExit(
+                        target_action=node,
+                        on_exit=[
+                            EmitEvent(
+                                event=Shutdown(reason="Required navigation gate or mapper exited")
+                            )
+                        ],
+                    )
+                ),
+            ]
         )
     return LaunchDescription([DeclareLaunchArgument("use_sim_time", default_value="true")] + nodes)
