@@ -1,13 +1,17 @@
+import json
 import sys
 import time
 import unittest
 from collections import deque
 from pathlib import Path
 from types import SimpleNamespace as NS
+from unittest.mock import Mock
 
+from std_msgs.msg import String
 from tf2_ros import TransformException
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/robomaster_navigation/scripts"))
+from obstacle_grid import ObstacleGrid
 from obstacle_mapping import Mapping
 
 
@@ -36,6 +40,24 @@ class TestPendingTransforms(unittest.TestCase):
         self.assertEqual([kind for kind, _ in received], ["odom", "tof"])
         self.assertFalse(state.pending_odom)
         self.assertFalse(state.pending_range)
+
+    def test_visual_map_revision_invalidates_accumulated_obstacles(self):
+        grid = ObstacleGrid()
+        grid.footprint(0.0, 0.0, 0.0)
+        state = NS(
+            map_revision=1,
+            grid=grid,
+            floor_z=-0.115,
+            pending_odom=deque([1]),
+            pending_range=deque([1]),
+            get_logger=lambda: Mock(),
+        )
+        Mapping.status(state, String(data=json.dumps({"map_revision": 2, "usable": False})))
+        self.assertFalse(state.grid.free.any())
+        self.assertIsNone(state.floor_z)
+        self.assertFalse(state.pending_odom)
+        self.assertFalse(state.pending_range)
+        self.assertEqual(state.map_revision, 2)
 
     def test_expired_measurements_are_dropped(self):
         state = NS(

@@ -1,0 +1,8 @@
+metric_alignment:
+  ros__parameters:
+    use_sim_time: true
+    heading_fusion_enabled: true
+    # Gyro/EKF supplies fast heading changes; vision supplies slow drift correction.
+    heading_time_constant: 30.0
+    heading_max_rate_deg_s: 0.2
+    heading_max_innovation_deg: 8.0

@@ -1,0 +1,175 @@
+{
+  "fixture": "Gazebo RGB + stella + ToF scalar + IMU + wheel odometry",
+  "passed": true,
+  "bootstrap": "done",
+  "localization_before": {
+    "updated_unix_s": 1796902254.5352144,
+    "aligned": true,
+    "usable": true,
+    "accepted_visual_age_ros_s": 0.062000000000001165,
+    "reason": "Aligned; scale frozen until explicit reset",
+    "pairs": 24,
+    "calibration_source": "optimized_frame_trajectory",
+    "optimized_trajectory_stamp_s": 15.576,
+    "visual_age_wall_s": 0.1779905079965829,
+    "scale_to_m": 1.6508316377486982,
+    "fit_rmse_m": 0.003407899704572282,
+    "inliers": 24,
+    "stage": "ready",
+    "hint": "Metric cloud ready (wheel-anchored scale)",
+    "rgb_messages": 187,
+    "odometry_messages": 532,
+    "visual_pose_messages": 94,
+    "raw_points": 772,
+    "filtered_points": 702,
+    "metric_points": 702,
+    "stella": {
+      "state": "Tracking",
+      "keypoints": 965,
+      "processed_frames": 189,
+      "pose_valid": true
+    },
+    "heading": {
+      "enabled": true,
+      "imu_odom_yaw_rad": -1.4540054493750175e-08,
+      "visual_yaw_rad": -0.0030753974436150207,
+      "fused_yaw_rad": -0.0011730429196841578,
+      "visual_innovation_deg": -0.1092366785066469,
+      "yaw_accepted": true,
+      "rejected": 0,
+      "raw_map_odom_yaw_rad": -0.003075382903560527
+    },
+    "map_revision": 0,
+    "map_stability": {
+      "common_ids": 503,
+      "median_shift_m": 0.0,
+      "rigid_yaw_deg": -4.794861563144442e-16,
+      "ready": true,
+      "stable_snapshots": 3,
+      "reason": "stable"
+    }
+  },
+  "survey_distance_m": 0.47427222526076096,
+  "map_counts": {
+    "-1": 159539,
+    "0": 221,
+    "100": 240
+  },
+  "action_status": 4,
+  "guard": "allowed",
+  "goal_error_m": 0.14606108072155852,
+  "localization_after": {
+    "updated_unix_s": 1796902362.5344985,
+    "aligned": true,
+    "usable": true,
+    "accepted_visual_age_ros_s": 0.04000000000000625,
+    "reason": "Aligned; scale frozen until explicit reset",
+    "pairs": 24,
+    "calibration_source": "optimized_frame_trajectory",
+    "optimized_trajectory_stamp_s": 15.576,
+    "visual_age_wall_s": 0.08811158900061855,
+    "scale_to_m": 1.6508316377486982,
+    "fit_rmse_m": 0.003407899704572282,
+    "inliers": 24,
+    "stage": "ready",
+    "hint": "Metric cloud ready (wheel-anchored scale)",
+    "rgb_messages": 464,
+    "odometry_messages": 1224,
+    "visual_pose_messages": 371,
+    "raw_points": 862,
+    "filtered_points": 740,
+    "metric_points": 740,
+    "stella": {
+      "state": "Tracking",
+      "keypoints": 1015,
+      "processed_frames": 466,
+      "pose_valid": true
+    },
+    "heading": {
+      "enabled": true,
+      "imu_odom_yaw_rad": -0.013397326622465844,
+      "visual_yaw_rad": -0.01670235184857692,
+      "fused_yaw_rad": -0.015573659599536199,
+      "visual_innovation_deg": -0.0648115747040884,
+      "yaw_accepted": true,
+      "rejected": 0,
+      "raw_map_odom_yaw_rad": -0.0033050252261110774
+    },
+    "map_revision": 0,
+    "map_stability": {
+      "common_ids": 364,
+      "median_shift_m": 0.00730266228328708,
+      "rigid_yaw_deg": -0.030708403111762598,
+      "ready": true,
+      "stable_snapshots": 45,
+      "reason": "stable"
+    }
+  },
+  "map_file": "/home/nikifor/Projects/robomater-s1-vslam/artifacts/maps/obstacles.yaml",
+  "grid_origin": [
+    -10.0,
+    -10.0
+  ],
+  "resolution": 0.05000000074505806,
+  "last_odom_xy": [
+    -0.4310357620158928,
+    0.607321184747498
+  ],
+  "resources": {
+    "memory.peak": "2202787840",
+    "memory.max": "6442450944",
+    "cpu.max": "400000 100000"
+  },
+  "wall_s": 190.8890969960048,
+  "last_localization": {
+    "updated_unix_s": 1796902362.5344985,
+    "aligned": true,
+    "usable": true,
+    "accepted_visual_age_ros_s": 0.04000000000000625,
+    "reason": "Aligned; scale frozen until explicit reset",
+    "pairs": 24,
+    "calibration_source": "optimized_frame_trajectory",
+    "optimized_trajectory_stamp_s": 15.576,
+    "visual_age_wall_s": 0.08811158900061855,
+    "scale_to_m": 1.6508316377486982,
+    "fit_rmse_m": 0.003407899704572282,
+    "inliers": 24,
+    "stage": "ready",
+    "hint": "Metric cloud ready (wheel-anchored scale)",
+    "rgb_messages": 464,
+    "odometry_messages": 1224,
+    "visual_pose_messages": 371,
+    "raw_points": 862,
+    "filtered_points": 740,
+    "metric_points": 740,
+    "stella": {
+      "state": "Tracking",
+      "keypoints": 1015,
+      "processed_frames": 466,
+      "pose_valid": true
+    },
+    "heading": {
+      "enabled": true,
+      "imu_odom_yaw_rad": -0.013397326622465844,
+      "visual_yaw_rad": -0.01670235184857692,
+      "fused_yaw_rad": -0.015573659599536199,
+      "visual_innovation_deg": -0.0648115747040884,
+      "yaw_accepted": true,
+      "rejected": 0,
+      "raw_map_odom_yaw_rad": -0.0033050252261110774
+    },
+    "map_revision": 0,
+    "map_stability": {
+      "common_ids": 364,
+      "median_shift_m": 0.00730266228328708,
+      "rigid_yaw_deg": -0.030708403111762598,
+      "ready": true,
+      "stable_snapshots": 45,
+      "reason": "stable"
+    }
+  },
+  "last_guard": "allowed",
+  "guard_reasons": {
+    "allowed": 1
+  }
+}

@@ -28,7 +28,7 @@ def generate_launch_description():
         Node(
             package="robomaster_navigation",
             executable="metric_alignment.py",
-            parameters=[{"use_sim_time": True}],
+            parameters=[share + "/config/heading_fusion.yaml"],
             output="screen",
         ),
     ]

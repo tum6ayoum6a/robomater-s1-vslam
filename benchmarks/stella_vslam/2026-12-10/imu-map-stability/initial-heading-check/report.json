@@ -1,0 +1,318 @@
+{
+  "passed": true,
+  "phases": {
+    "strafe_left": {
+      "paired_poses": 64,
+      "raw_tf_yaw_span_deg": 1.0748762761993045,
+      "fused_tf_yaw_span_deg": 0.0686602889782497,
+      "actual_tf_yaw_span_deg": 0.0686602889782497,
+      "imu_odom_yaw_change_deg": -6.622999797619983e-07,
+      "fused_heading_change_deg": -0.06748780088674218,
+      "ground_truth_yaw_change_deg": -6.658952931406243e-07,
+      "landmarks_map": {
+        "common_ids": 327,
+        "observable": true,
+        "median_displacement_m": 0.17144430600322375,
+        "p95_displacement_m": 0.3645429282142437,
+        "rigid_yaw_deg": -3.321647099024683,
+        "rigid_translation_m": [
+          -0.18794300150445264,
+          0.05740904951129705
+        ],
+        "rigid_fit_inliers": 248
+      },
+      "landmarks_odom_fused": {
+        "common_ids": 327,
+        "observable": true,
+        "median_displacement_m": 0.2140970245491831,
+        "p95_displacement_m": 0.38492874797533433,
+        "rigid_yaw_deg": -3.2585734274824065,
+        "rigid_translation_m": [
+          -0.1832362278507006,
+          0.15854579211590386
+        ],
+        "rigid_fit_inliers": 248
+      },
+      "landmarks_odom_raw_shadow": {
+        "common_ids": 327,
+        "observable": true,
+        "median_displacement_m": 0.22032254989577493,
+        "p95_displacement_m": 0.3899680239680853,
+        "rigid_yaw_deg": -2.636027744734899,
+        "rigid_translation_m": [
+          -0.18321231207898248,
+          0.16343717423659615
+        ],
+        "rigid_fit_inliers": 248
+      }
+    },
+    "strafe_right": {
+      "paired_poses": 72,
+      "raw_tf_yaw_span_deg": 0.09940626827650853,
+      "fused_tf_yaw_span_deg": 0.125020740688059,
+      "actual_tf_yaw_span_deg": 0.1250207406880574,
+      "imu_odom_yaw_change_deg": 6.591859368400335e-07,
+      "fused_heading_change_deg": -0.12502008150212057,
+      "ground_truth_yaw_change_deg": 6.634543781379658e-07,
+      "landmarks_map": {
+        "common_ids": 441,
+        "observable": true,
+        "median_displacement_m": 0.0,
+        "p95_displacement_m": 0.0,
+        "rigid_yaw_deg": -1.0181467844332626e-14,
+        "rigid_translation_m": [
+          -2.220446049250313e-16,
+          2.220446049250313e-16
+        ],
+        "rigid_fit_inliers": 441
+      },
+      "landmarks_odom_fused": {
+        "common_ids": 441,
+        "observable": true,
+        "median_displacement_m": 0.08345990205510345,
+        "p95_displacement_m": 0.08364741546560932,
+        "rigid_yaw_deg": 0.13183187239345023,
+        "rigid_translation_m": [
+          0.006191682310594526,
+          -0.08457902052633015
+        ],
+        "rigid_fit_inliers": 441
+      },
+      "landmarks_odom_raw_shadow": {
+        "common_ids": 441,
+        "observable": true,
+        "median_displacement_m": 0.08492191558132255,
+        "p95_displacement_m": 0.08504693575567492,
+        "rigid_yaw_deg": -0.0031845874404143565,
+        "rigid_translation_m": [
+          0.007016358891806407,
+          -0.08459703696490994
+        ],
+        "rigid_fit_inliers": 441
+      }
+    },
+    "forward": {
+      "paired_poses": 41,
+      "raw_tf_yaw_span_deg": 0.6567971770727977,
+      "fused_tf_yaw_span_deg": 0.10415008924673726,
+      "actual_tf_yaw_span_deg": 0.10785869170186677,
+      "imu_odom_yaw_change_deg": -6.517338208880522e-10,
+      "fused_heading_change_deg": -0.10415008989847266,
+      "ground_truth_yaw_change_deg": -3.2174605531006195e-09,
+      "landmarks_map": {
+        "common_ids": 402,
+        "observable": true,
+        "median_displacement_m": 0.010849833237605123,
+        "p95_displacement_m": 0.07712199211682913,
+        "rigid_yaw_deg": -0.4807657245490205,
+        "rigid_translation_m": [
+          -0.009015858400030052,
+          0.006240193051788356
+        ],
+        "rigid_fit_inliers": 326
+      },
+      "landmarks_odom_fused": {
+        "common_ids": 402,
+        "observable": true,
+        "median_displacement_m": 0.04473418593434323,
+        "p95_displacement_m": 0.10371300539983708,
+        "rigid_yaw_deg": -0.38139293646840455,
+        "rigid_translation_m": [
+          0.0421992613045612,
+          0.002401748226307565
+        ],
+        "rigid_fit_inliers": 326
+      },
+      "landmarks_odom_raw_shadow": {
+        "common_ids": 402,
+        "observable": true,
+        "median_displacement_m": 0.04337156448475642,
+        "p95_displacement_m": 0.09857673574849789,
+        "rigid_yaw_deg": -0.13235603407273125,
+        "rigid_translation_m": [
+          0.041996405063774445,
+          0.003466229269383725
+        ],
+        "rigid_fit_inliers": 326
+      }
+    },
+    "backward": {
+      "paired_poses": 47,
+      "raw_tf_yaw_span_deg": 0.15460653192183035,
+      "fused_tf_yaw_span_deg": 0.09776406227356318,
+      "actual_tf_yaw_span_deg": 0.10486475612423694,
+      "imu_odom_yaw_change_deg": 0.0,
+      "fused_heading_change_deg": -0.09776406227356318,
+      "ground_truth_yaw_change_deg": -6.654804602070462e-16,
+      "landmarks_map": {
+        "common_ids": 434,
+        "observable": true,
+        "median_displacement_m": 0.0,
+        "p95_displacement_m": 0.0,
+        "rigid_yaw_deg": -1.0170347716493508e-14,
+        "rigid_translation_m": [
+          -4.440892098500626e-16,
+          -1.1102230246251565e-16
+        ],
+        "rigid_fit_inliers": 434
+      },
+      "landmarks_odom_fused": {
+        "common_ids": 434,
+        "observable": true,
+        "median_displacement_m": 0.05205457814100799,
+        "p95_displacement_m": 0.05513188481020078,
+        "rigid_yaw_deg": 0.10452186629888509,
+        "rigid_translation_m": [
+          -0.05158824524449579,
+          -0.0007643012751853417
+        ],
+        "rigid_fit_inliers": 434
+      },
+      "landmarks_odom_raw_shadow": {
+        "common_ids": 434,
+        "observable": true,
+        "median_displacement_m": 0.050387086161088196,
+        "p95_displacement_m": 0.05099449153109229,
+        "rigid_yaw_deg": 0.020996337265919953,
+        "rigid_translation_m": [
+          -0.0502799714748805,
+          0.00010564649352440281
+        ],
+        "rigid_fit_inliers": 434
+      }
+    },
+    "turn_left": {
+      "paired_poses": 55,
+      "raw_tf_yaw_span_deg": 1.2320341274448676,
+      "fused_tf_yaw_span_deg": 0.2263223928207037,
+      "actual_tf_yaw_span_deg": 0.09124810306683571,
+      "imu_odom_yaw_change_deg": 23.885028182394862,
+      "fused_heading_change_deg": 23.793780079328027,
+      "ground_truth_yaw_change_deg": 23.885447954557044,
+      "landmarks_map": {
+        "common_ids": 364,
+        "observable": true,
+        "median_displacement_m": 0.0161435840908162,
+        "p95_displacement_m": 0.18087392119744966,
+        "rigid_yaw_deg": -1.1514538002647563,
+        "rigid_translation_m": [
+          -0.0013767577689360877,
+          0.012676407041615434
+        ],
+        "rigid_fit_inliers": 249
+      },
+      "landmarks_odom_fused": {
+        "common_ids": 364,
+        "observable": true,
+        "median_displacement_m": 0.030521771937162746,
+        "p95_displacement_m": 0.16400684314697378,
+        "rigid_yaw_deg": -1.0472175781209494,
+        "rigid_translation_m": [
+          -0.027108298033660994,
+          0.00755400780119439
+        ],
+        "rigid_fit_inliers": 249
+      },
+      "landmarks_odom_raw_shadow": {
+        "common_ids": 364,
+        "observable": true,
+        "median_displacement_m": 0.02859553717160045,
+        "p95_displacement_m": 0.15819591600598437,
+        "rigid_yaw_deg": -0.24233743843406463,
+        "rigid_translation_m": [
+          -0.02147460915757904,
+          0.016299170980301037
+        ],
+        "rigid_fit_inliers": 249
+      }
+    },
+    "turn_right": {
+      "paired_poses": 54,
+      "raw_tf_yaw_span_deg": 0.6099447495917627,
+      "fused_tf_yaw_span_deg": 0.23060271917843675,
+      "actual_tf_yaw_span_deg": 0.23681121958886756,
+      "imu_odom_yaw_change_deg": -23.82717507352915,
+      "fused_heading_change_deg": -24.057777792707586,
+      "ground_truth_yaw_change_deg": -23.926700867595095,
+      "landmarks_map": {
+        "common_ids": 424,
+        "observable": true,
+        "median_displacement_m": 0.00611913679703616,
+        "p95_displacement_m": 0.04461326681809665,
+        "rigid_yaw_deg": -0.01243159538003286,
+        "rigid_translation_m": [
+          0.00019134747656845974,
+          -0.00023920297558088777
+        ],
+        "rigid_fit_inliers": 382
+      },
+      "landmarks_odom_fused": {
+        "common_ids": 424,
+        "observable": true,
+        "median_displacement_m": 0.020899504511659187,
+        "p95_displacement_m": 0.05174184917788792,
+        "rigid_yaw_deg": 0.220889190141308,
+        "rigid_translation_m": [
+          0.01683162830724827,
+          -0.016215839917261388
+        ],
+        "rigid_fit_inliers": 382
+      },
+      "landmarks_odom_raw_shadow": {
+        "common_ids": 424,
+        "observable": true,
+        "median_displacement_m": 0.019859952866697513,
+        "p95_displacement_m": 0.05053369212592003,
+        "rigid_yaw_deg": 0.2595600102734307,
+        "rigid_translation_m": [
+          0.016953688891911955,
+          -0.015393099371535213
+        ],
+        "rigid_fit_inliers": 382
+      }
+    }
+  },
+  "ground_truth": "checker only; not fused into localization",
+  "wall_s": 76.99253808699723,
+  "last_status": {
+    "updated_unix_s": 1796897654.2686315,
+    "aligned": true,
+    "usable": true,
+    "accepted_visual_age_ros_s": 0.1180000000000021,
+    "reason": "Aligned; scale frozen until explicit reset",
+    "pairs": 49,
+    "visual_age_wall_s": 0.1156422750063939,
+    "scale_to_m": 2.5268156714022854,
+    "fit_rmse_m": 0.03845991485919415,
+    "inliers": 37,
+    "stage": "ready",
+    "hint": "Metric cloud ready (wheel-anchored scale)",
+    "rgb_messages": 598,
+    "odometry_messages": 1569,
+    "visual_pose_messages": 499,
+    "raw_points": 768,
+    "filtered_points": 637,
+    "metric_points": 637,
+    "stella": {
+      "state": "Tracking",
+      "keypoints": 1036,
+      "processed_frames": 598,
+      "pose_valid": true
+    },
+    "heading": {
+      "enabled": true,
+      "imu_odom_yaw_rad": -0.0007388719091543372,
+      "visual_yaw_rad": 0.16734838296483875,
+      "fused_yaw_rad": 0.19522213008907183,
+      "visual_innovation_deg": -1.6075885866917303,
+      "yaw_accepted": true,
+      "rejected": 0,
+      "raw_map_odom_yaw_rad": 0.1680872548739931
+    }
+  },
+  "resources": {
+    "memory.peak": "1836572672",
+    "memory.max": "6442450944",
+    "cpu.max": "400000 100000"
+  }
+}

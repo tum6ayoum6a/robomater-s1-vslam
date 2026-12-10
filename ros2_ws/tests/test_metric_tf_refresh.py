@@ -17,6 +17,7 @@ from metric_alignment import Alignment
 class TestTransformRefresh(unittest.TestCase):
     def make_alignment(self):
         node = Alignment.__new__(Alignment)
+        node.map_stability = NS(ready=True)
         node.solution = (1.0,)
         node.reason = "Aligned; scale frozen until explicit reset"
         node.tracking = {"state": "Tracking", "pose_valid": True}
