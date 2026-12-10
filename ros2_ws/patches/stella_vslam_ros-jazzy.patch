@@ -51,7 +51,7 @@ index 2da33ad..8b75d7f 100644
      <depend>yaml-cpp</depend>
      <depend>tf2</depend>
 diff --git a/src/stella_vslam_ros.cc b/src/stella_vslam_ros.cc
-index b0eaafb..75e1dd5 100644
+index b0eaafb..7539ff5 100644
 --- a/src/stella_vslam_ros.cc
 +++ b/src/stella_vslam_ros.cc
 @@ -1,8 +1,13 @@
@@ -68,7 +68,7 @@ index b0eaafb..75e1dd5 100644
 
  #include <tf2_eigen/tf2_eigen.hpp>
  #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
-@@ -30,11 +35,19 @@ system::system(const std::shared_ptr<stella_vslam::system>& slam,
+@@ -30,12 +35,24 @@ system::system(const std::shared_ptr<stella_vslam::system>& slam,
      : slam_(slam), node_(node), custom_qos_(rmw_qos_profile_sensor_data),
        mask_(mask_img_path.empty() ? cv::Mat{} : cv::imread(mask_img_path, cv::IMREAD_GRAYSCALE)),
        pose_pub_(node_->create_publisher<nav_msgs::msg::Odometry>("~/camera_pose", 1)),
@@ -86,9 +86,37 @@ index b0eaafb..75e1dd5 100644
 +    tracking_status_pub_ = node_->create_publisher<std_msgs::msg::String>("~/tracking_status", rclcpp::QoS(1).transient_local());
 +    debug_image_pub_ = node_->create_publisher<sensor_msgs::msg::Image>("~/debug_image", rclcpp::SensorDataQoS().keep_last(1));
      custom_qos_.depth = 1;
++    camera_prior_sub_ = node_->create_subscription<geometry_msgs::msg::PoseStamped>(
++        "~/relocalize_camera_pose", 1, std::bind(&system::camera_prior_callback, this, std::placeholders::_1));
++    relocalization_status_pub_ = node_->create_publisher<std_msgs::msg::String>("~/relocalization_status", 1);
++
      init_pose_sub_ = node_->create_subscription<geometry_msgs::msg::PoseWithCovarianceStamped>(
          "/initialpose", 1,
-@@ -116,6 +129,89 @@ void system::publish_keyframes(const rclcpp::Time& stamp) {
+         std::bind(&system::init_pose_callback,
+@@ -47,6 +64,22 @@ system::system(const std::shared_ptr<stella_vslam::system>& slam,
+                                    .finished();
+ }
+
++void system::camera_prior_callback(const geometry_msgs::msg::PoseStamped::SharedPtr msg) {
++    std_msgs::msg::String status;
++    const double age = (node_->now() - rclcpp::Time(msg->header.stamp)).seconds();
++    if (msg->header.frame_id != map_frame_ || age < -0.1 || age > 0.5) {
++        status.data = "rejected: camera prior frame or timestamp";
++    } else {
++        Eigen::Affine3d ros_pose;
++        tf2::fromMsg(msg->pose, ros_pose);
++        const Eigen::Affine3d cv_pose = rot_ros_to_cv_map_frame_.inverse() * ros_pose * rot_ros_to_cv_map_frame_;
++        if (!cv_pose.matrix().allFinite()) status.data = "rejected: nonfinite camera prior";
++        else status.data = slam_->relocalize_by_pose(cv_pose.matrix()) ? "queued: visual matching required" : "busy";
++    }
++    relocalization_status_pub_->publish(status);
++    RCLCPP_INFO(node_->get_logger(), "Camera relocalization prior: %s", status.data.c_str());
++}
++
+ void system::publish_pose(const Eigen::Matrix4d& cam_pose_wc, const rclcpp::Time& stamp) {
+     // Extract rotation matrix and translation vector from
+     Eigen::Matrix3d rot(cam_pose_wc.block<3, 3>(0, 0));
+@@ -116,6 +149,90 @@ void system::publish_keyframes(const rclcpp::Time& stamp) {
      }
      keyframes_pub_->publish(keyframes_msg);
      keyframes_2d_pub_->publish(keyframes_2d_msg);
@@ -159,7 +187,8 @@ index b0eaafb..75e1dd5 100644
 +    std_msgs::msg::String status;
 +    status.data = "{\"state\":\"" + state + "\",\"keypoints\":" + std::to_string(keypoints.size())
 +        + ",\"processed_frames\":" + std::to_string(++processed_frames_)
-+        + ",\"pose_valid\":" + (pose_valid ? "true" : "false") + "}";
++        + ",\"pose_valid\":" + (pose_valid ? "true" : "false")
++        + ",\"input_age_ros_s\":" + std::to_string((node_->now() - rclcpp::Time(msg->header.stamp)).seconds()) + "}";
 +    tracking_status_pub_->publish(status);
 +    const double seconds = rclcpp::Time(msg->header.stamp).seconds();
 +    if (debug_image_pub_->get_subscription_count() == 0 ||
@@ -178,7 +207,7 @@ index b0eaafb..75e1dd5 100644
  }
 
  void system::setParams() {
-@@ -231,6 +327,7 @@ void mono::callback(sensor_msgs::msg::Image::UniquePtr msg_unique_ptr) {
+@@ -231,6 +348,7 @@ void mono::callback(sensor_msgs::msg::Image::UniquePtr msg_unique_ptr) {
 
      // input the current frame and estimate the camera pose
      auto cam_pose_wc = slam_->feed_monocular_frame(cv_bridge::toCvShare(msg, encoding_)->image, timestamp, mask_);
@@ -186,7 +215,7 @@ index b0eaafb..75e1dd5 100644
 
      const rclcpp::Time tp_2 = node_->now();
      const double track_time = (tp_2 - tp_1).seconds();
-@@ -255,6 +352,7 @@ void mono::callback(const sensor_msgs::msg::Image::ConstSharedPtr& msg) {
+@@ -255,6 +373,7 @@ void mono::callback(const sensor_msgs::msg::Image::ConstSharedPtr& msg) {
 
      // input the current frame and estimate the camera pose
      auto cam_pose_wc = slam_->feed_monocular_frame(cv_bridge::toCvShare(msg, encoding_)->image, timestamp, mask_);
@@ -195,7 +224,7 @@ index b0eaafb..75e1dd5 100644
      const rclcpp::Time tp_2 = node_->now();
      const double track_time = (tp_2 - tp_1).seconds();
 diff --git a/src/stella_vslam_ros.h b/src/stella_vslam_ros.h
-index 35b7c16..dceb1c9 100644
+index 35b7c16..167517c 100644
 --- a/src/stella_vslam_ros.h
 +++ b/src/stella_vslam_ros.h
 @@ -12,8 +12,9 @@
@@ -218,15 +247,16 @@ index 35b7c16..dceb1c9 100644
  #include <geometry_msgs/msg/pose_with_covariance_stamped.hpp>
 
  namespace stella_vslam_ros {
-@@ -33,6 +36,7 @@ public:
+@@ -33,6 +36,8 @@ public:
      void publish_pose(const Eigen::Matrix4d& cam_pose_wc, const rclcpp::Time& stamp);
      void publish_keyframes(const rclcpp::Time& stamp);
      void setParams();
++    void camera_prior_callback(const geometry_msgs::msg::PoseStamped::SharedPtr msg);
 +    void publish_diagnostics(const sensor_msgs::msg::Image::ConstSharedPtr& msg, bool pose_valid);
      std::shared_ptr<stella_vslam::system> slam_;
      std::shared_ptr<stella_vslam::config> cfg_;
      rclcpp::Node* node_;
-@@ -40,7 +44,14 @@ public:
+@@ -40,7 +45,16 @@ public:
      cv::Mat mask_;
      std::vector<double> track_times_;
      std::shared_ptr<rclcpp::Publisher<nav_msgs::msg::Odometry>> pose_pub_;
@@ -238,6 +268,8 @@ index 35b7c16..dceb1c9 100644
 +    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr debug_image_pub_;
      std::shared_ptr<rclcpp::Publisher<geometry_msgs::msg::PoseArray>> keyframes_pub_;
 +    std::shared_ptr<rclcpp::Publisher<nav_msgs::msg::Path>> trajectory_pub_;
++    rclcpp::Subscription<geometry_msgs::msg::PoseStamped>::SharedPtr camera_prior_sub_;
++    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr relocalization_status_pub_;
      std::shared_ptr<rclcpp::Publisher<geometry_msgs::msg::PoseArray>> keyframes_2d_pub_;
      std::shared_ptr<rclcpp::Subscription<geometry_msgs::msg::PoseWithCovarianceStamped>>
          init_pose_sub_;

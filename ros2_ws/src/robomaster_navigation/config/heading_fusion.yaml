@@ -6,3 +6,10 @@ metric_alignment:
     heading_time_constant: 30.0
     heading_max_rate_deg_s: 0.2
     heading_max_innovation_deg: 8.0
+    # Hold the accepted map/odom correction across short scheduling gaps.
+    # This never extends the 0.5 s accepted-visual freshness requirement.
+    transform_tolerance: 0.5
+    # Preserve the requested three-keyframe confirmation; tighten spatial support.
+    metric_min_observations: 3
+    metric_radius_m: 0.15
+    metric_min_neighbors: 3

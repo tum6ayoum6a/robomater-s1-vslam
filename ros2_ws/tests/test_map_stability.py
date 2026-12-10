@@ -13,7 +13,7 @@ class TestRevisions(unittest.TestCase):
         rng = np.random.default_rng(9)
         self.points = rng.normal(size=(100, 3))
         self.ids = np.arange(100, dtype=np.uint32)
-        self.obs = np.full(100, 6)
+        self.obs = np.full(100, 3)
 
     def ready(self):
         state = MapStability()

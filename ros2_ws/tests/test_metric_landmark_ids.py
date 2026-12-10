@@ -10,6 +10,7 @@ from sensor_msgs_py.point_cloud2 import create_cloud, read_points
 from std_msgs.msg import Header
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/robomaster_navigation/scripts"))
+from map_anchors import MapAnchors
 from map_stability import MapStability
 from metric_alignment import Alignment
 
@@ -34,6 +35,12 @@ class TestMetricLandmarks(unittest.TestCase):
             solution=(2.0, np.eye(3), np.array([1.0, 0.0, -1.0]), 0.0, 20),
             reason="Aligned;",
             cloud_pub=Mock(),
+            raw_metric_cloud_pub=Mock(),
+            tracking={},
+            map_anchors=MapAnchors(),
+            metric_minimum=3,
+            metric_radius=0.0,
+            metric_neighbors=3,
         )
         Alignment.cloud(state, source)
         output = state.cloud_pub.publish.call_args.args[0]

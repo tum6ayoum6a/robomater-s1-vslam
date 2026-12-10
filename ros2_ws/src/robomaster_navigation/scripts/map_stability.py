@@ -19,7 +19,7 @@ class MapStability:
 
     def observe(self, ids, xyz, observations):
         ids, xyz, observations = np.asarray(ids), np.asarray(xyz), np.asarray(observations)
-        keep = (observations >= 5) & np.isfinite(xyz).all(axis=1)
+        keep = (observations >= 3) & np.isfinite(xyz).all(axis=1)
         current = (ids[keep].copy(), xyz[keep].copy())
         changed = False
         details = {"common_ids": 0, "median_shift_m": None, "rigid_yaw_deg": None}
