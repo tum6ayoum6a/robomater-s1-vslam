@@ -197,3 +197,5 @@ smoke-test трекинга, не измерение точности или о�
 `navigation` отключён: круговой виртуальный лидар удалён.
 
 Карта препятствий и навигация по обследованной области без лидара: [SENSOR_NAVIGATION.md](SENSOR_NAVIGATION.md).
+
+Аппаратный рендеринг и план переноса frontend SLAM на GPU: [GPU_ACCELERATION.md](GPU_ACCELERATION.md).

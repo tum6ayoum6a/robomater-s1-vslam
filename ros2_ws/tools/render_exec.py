@@ -27,30 +27,63 @@ def hardware(renderer):
     )
 
 
+def select_environment(mode, original, probe_fn=probe):
+    """Prefer discrete NVIDIA; probe before selecting and keep a hardware fallback."""
+    base = original.copy()
+    base.pop("LIBGL_ALWAYS_SOFTWARE", None)
+    base.pop("__NV_PRIME_RENDER_OFFLOAD", None)
+    base.pop("__GLX_VENDOR_LIBRARY_NAME", None)
+    attempts = []
+    candidates = []
+    if mode in ("auto", "gpu", "nvidia"):
+        nvidia = base.copy()
+        nvidia["__NV_PRIME_RENDER_OFFLOAD"] = "1"
+        nvidia["__GLX_VENDOR_LIBRARY_NAME"] = "nvidia"
+        candidates.append(("nvidia", nvidia))
+    if mode in ("auto", "gpu", "integrated"):
+        integrated = base.copy()
+        integrated["DRI_PRIME"] = "0"
+        candidates.append(("integrated", integrated))
+    for backend, env in candidates:
+        renderer = probe_fn(env)
+        attempts.append({"backend": backend, "renderer": renderer})
+        # PRIME may silently fall back to another vendor; explicit NVIDIA must verify it.
+        if hardware(renderer) and (backend != "nvidia" or "nvidia" in renderer.lower()):
+            return env, {
+                "requested": mode,
+                "selected": "gpu",
+                "backend": backend,
+                "renderer": renderer,
+                "attempts": attempts,
+            }
+    if mode not in ("auto", "software"):
+        raise RuntimeError(
+            "Requested GPU renderer unavailable; use rendering:=auto or rendering:=software."
+        )
+    env = base.copy()
+    env["LIBGL_ALWAYS_SOFTWARE"] = "1"
+    renderer = probe_fn(env)
+    return env, {
+        "requested": mode,
+        "selected": "software",
+        "backend": "software",
+        "renderer": renderer,
+        "attempts": attempts,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["auto", "gpu", "nvidia", "software"], default="auto")
+    parser.add_argument(
+        "--mode", choices=["auto", "gpu", "nvidia", "integrated", "software"], default="auto"
+    )
     parser.add_argument("--probe-only", action="store_true")
     parser.add_argument("command", nargs=argparse.REMAINDER)
     args = parser.parse_args()
-    env = os.environ.copy()
-    env.pop("LIBGL_ALWAYS_SOFTWARE", None)
-    if args.mode == "nvidia":
-        env["__NV_PRIME_RENDER_OFFLOAD"] = "1"
-        env["__GLX_VENDOR_LIBRARY_NAME"] = "nvidia"
-    renderer = probe(env) if args.mode != "software" else None
-    selected = "gpu" if hardware(renderer) else "software"
-    if args.mode in ("gpu", "nvidia") and selected != "gpu":
-        parser.exit(
-            1, "Requested GPU renderer unavailable; use rendering:=auto or rendering:=software.\n"
-        )
-    if args.mode == "software" or selected == "software":
-        selected = "software"
-        env["LIBGL_ALWAYS_SOFTWARE"] = "1"
-        env.pop("__NV_PRIME_RENDER_OFFLOAD", None)
-        env.pop("__GLX_VENDOR_LIBRARY_NAME", None)
-        renderer = probe(env)
-    info = {"requested": args.mode, "selected": selected, "renderer": renderer}
+    try:
+        env, info = select_environment(args.mode, os.environ)
+    except RuntimeError as error:
+        parser.exit(1, str(error) + "\n")
     output = Path(__file__).resolve().parents[2] / "artifacts/rendering"
     output.mkdir(parents=True, exist_ok=True)
     (output / "latest.json").write_text(json.dumps(info, indent=2) + "\n")
