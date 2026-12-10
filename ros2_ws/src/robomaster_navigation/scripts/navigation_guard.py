@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Fail-closed gate for Nav2 commands; manual /cmd_vel is deliberately separate."""
+
+import json
+import math
+import time
+
+import numpy as np
+import rclpy
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import OccupancyGrid
+from rclpy.clock import Clock, ClockType
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
+from rclpy.time import Time
+from sensor_msgs.msg import Range
+from std_msgs.msg import String
+from tf2_ros import Buffer, TransformException, TransformListener
+
+
+class Guard(Node):
+    def __init__(self):
+        super().__init__("navigation_guard")
+        self.command = Twist()
+        self.command_wall = self.tof_wall = self.status_wall = self.map_wall = 0.0
+        self.usable = False
+        self.distance = 0.0
+        self.grid = None
+        self.tf = Buffer()
+        self.listener = TransformListener(self.tf, self)
+        self.pub = self.create_publisher(Twist, "/cmd_vel", 10)
+        self.diagnostic = self.create_publisher(String, "/navigation/guard_status", 10)
+        qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.create_subscription(Twist, "/navigation/cmd_vel", self.receive, 10)
+        self.create_subscription(String, "/localization/status", self.status, qos)
+        self.create_subscription(Range, "/tof/range", self.range, qos_profile_sensor_data)
+        self.create_subscription(OccupancyGrid, "/obstacles/map", self.map, qos)
+        self.create_timer(0.05, self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
+        self.last_reason = None
+
+    def receive(self, msg):
+        self.command, self.command_wall = msg, time.monotonic()
+
+    def status(self, msg):
+        self.usable = json.loads(msg.data).get("usable", False)
+        self.status_wall = time.monotonic()
+
+    def range(self, msg):
+        # +Inf means no return, not a guarantee of free space. NaN/invalid stops.
+        valid = msg.range == math.inf or (
+            math.isfinite(msg.range) and msg.min_range <= msg.range <= msg.max_range
+        )
+        self.distance = msg.range if valid else 0.0
+        self.tof_wall = time.monotonic() if valid else 0.0
+
+    def map(self, msg):
+        self.grid, self.map_wall = msg, time.monotonic()
+
+    def reason(self):
+        now = time.monotonic()
+        if now - self.command_wall > 0.3:
+            return "command timeout"
+        if not self.usable or now - self.status_wall > 2.0:
+            return "visual localization unavailable"
+        if now - self.tof_wall > 0.5:
+            return "ToF stale or invalid"
+        if self.distance < 0.45:
+            return "ToF obstacle within 0.45 m"
+        if self.grid is None or now - self.map_wall > 3.0:
+            return "obstacle map unavailable"
+        v = self.command
+        if not all(math.isfinite(a) for a in (v.linear.x, v.linear.y, v.angular.z)):
+            return "nonfinite command"
+        if abs(v.linear.x) > 0.16 or abs(v.linear.y) > 0.16 or abs(v.angular.z) > 0.41:
+            return "velocity limit exceeded"
+        try:
+            latest = self.tf.lookup_transform("map", "base_link", Time())
+            if (
+                self.get_clock().now() - Time.from_msg(latest.header.stamp)
+            ).nanoseconds > 300_000_000:
+                return "base transform stale"
+            t = latest.transform
+        except TransformException:
+            return "map transform unavailable"
+        q = t.rotation
+        yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+        grid = self.grid
+        data = np.asarray(grid.data).reshape(grid.info.height, grid.info.width)
+        # Test footprint at multiple future poses. Unknown is blocked, including lateral/reverse.
+        for dt in (0.1, 0.3, 0.6, 1.0):
+            a = yaw + v.angular.z * dt
+            x = t.translation.x + (math.cos(yaw) * v.linear.x - math.sin(yaw) * v.linear.y) * dt
+            y = t.translation.y + (math.sin(yaw) * v.linear.x + math.cos(yaw) * v.linear.y) * dt
+            for bx in np.linspace(-0.19, 0.19, 9):
+                for by in np.linspace(-0.16, 0.16, 8):
+                    wx, wy = (
+                        x + math.cos(a) * bx - math.sin(a) * by,
+                        y + math.sin(a) * bx + math.cos(a) * by,
+                    )
+                    ix = int(math.floor((wx - grid.info.origin.position.x) / grid.info.resolution))
+                    iy = int(math.floor((wy - grid.info.origin.position.y) / grid.info.resolution))
+                    if (
+                        not (0 <= ix < grid.info.width and 0 <= iy < grid.info.height)
+                        or data[iy, ix] != 0
+                    ):
+                        return "predicted footprint intersects unknown or occupied space"
+        return "allowed"
+
+    def tick(self):
+        reason = self.reason()
+        # Only publish while Nav2 recently sent commands (including its explicit stop).
+        # A final zero on transition to timeout is needed for downstream drivers.
+        if time.monotonic() - self.command_wall < 0.5:
+            self.pub.publish(self.command if reason == "allowed" else Twist())
+        if reason != self.last_reason:
+            self.diagnostic.publish(String(data=reason))
+            self.last_reason = reason
+
+
+def main():
+    rclpy.init()
+    node = Guard()
+    try:
+        rclpy.spin(node)
+    finally:
+        node.pub.publish(Twist())
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == "__main__":
+    main()

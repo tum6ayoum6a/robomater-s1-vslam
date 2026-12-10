@@ -31,7 +31,7 @@ def generate_launch_description():
                 }.items(),
             ),
             IncludeLaunchDescription(
-                PythonLaunchDescriptionSource(nav + "/launch/diagnostic_navigation.launch.py"),
+                PythonLaunchDescriptionSource(nav + "/launch/sensor_navigation.launch.py"),
                 condition=IfCondition(LaunchConfiguration("navigation")),
             ),
             IncludeLaunchDescription(

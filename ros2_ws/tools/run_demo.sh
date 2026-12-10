@@ -14,8 +14,7 @@ for demo_arg in "$@"; do
     software_rendering:=true) demo_rendering=software ;;
     software_rendering:=false) demo_rendering=gpu ;;
     navigation:=true)
-      echo "Lidar navigation removed; camera+ToF Nav2 is not implemented yet." >&2
-      exit 2 ;;
+      demo_vslam=true; demo_args+=("$demo_arg" "metric:=true" "vslam:=true") ;;
     bootstrap:=true) demo_bootstrap=true; demo_vslam=true; demo_args+=("$demo_arg" "metric:=true" "vslam:=true") ;;
     metric:=true) demo_vslam=true; demo_args+=("$demo_arg" "vslam:=true") ;;
     vslam:=true) demo_vslam=true; demo_args+=("$demo_arg") ;;

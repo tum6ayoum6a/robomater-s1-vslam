@@ -1,0 +1,68 @@
+"""Guard checks without DDS or a running simulator."""
+
+import sys
+import time
+import unittest
+from pathlib import Path
+from types import SimpleNamespace as NS
+
+import numpy as np
+from builtin_interfaces.msg import Time as TimeMessage
+from geometry_msgs.msg import Twist
+from nav_msgs.msg import OccupancyGrid
+from rclpy.clock import ClockType
+from rclpy.time import Time
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src/robomaster_navigation/scripts"))
+from navigation_guard import Guard
+
+
+class TestGuard(unittest.TestCase):
+    def make_guard(self):
+        guard = Guard.__new__(Guard)
+        guard.command = Twist()
+        guard.command.linear.x = 0.1
+        guard.command_wall = guard.status_wall = guard.tof_wall = guard.map_wall = time.monotonic()
+        guard.usable = True
+        guard.distance = 1.0
+        guard.grid = OccupancyGrid()
+        guard.grid.info.width = guard.grid.info.height = 100
+        guard.grid.info.resolution = 0.05
+        guard.grid.info.origin.position.x = guard.grid.info.origin.position.y = -2.5
+        guard.grid.data = np.zeros(10000, dtype=np.int8).tolist()
+        transform = NS(translation=NS(x=0.0, y=0.0), rotation=NS(w=1.0, x=0.0, y=0.0, z=0.0))
+        guard.get_clock = lambda: NS(now=lambda: Time(clock_type=ClockType.ROS_TIME))
+        guard.tf = NS(
+            lookup_transform=lambda *args: NS(transform=transform, header=NS(stamp=TimeMessage()))
+        )
+        return guard
+
+    def test_known_corridor_passes(self):
+        self.assertEqual(self.make_guard().reason(), "allowed")
+
+    def test_unknown_and_occupied_stop(self):
+        for value in (-1, 100):
+            guard = self.make_guard()
+            guard.grid.data = [value] * 10000
+            self.assertIn("unknown or occupied", guard.reason())
+
+    def test_stale_and_lost_stop(self):
+        for field in ("command_wall", "tof_wall", "status_wall", "map_wall"):
+            guard = self.make_guard()
+            setattr(guard, field, 0.0)
+            self.assertNotEqual(guard.reason(), "allowed")
+        guard = self.make_guard()
+        guard.usable = False
+        self.assertNotEqual(guard.reason(), "allowed")
+
+    def test_close_obstacle_and_nonfinite_stop(self):
+        guard = self.make_guard()
+        guard.distance = 0.3
+        self.assertIn("ToF obstacle", guard.reason())
+        guard.distance = 2.0
+        guard.command.linear.x = float("nan")
+        self.assertEqual(guard.reason(), "nonfinite command")
+
+
+if __name__ == "__main__":
+    unittest.main()
