@@ -1,0 +1,108 @@
+{
+  "fixture": "Gazebo RGB + stella + ToF scalar + IMU + wheel odometry",
+  "passed": false,
+  "bootstrap": "done",
+  "localization_before": {
+    "updated_unix_s": 1796895676.1809669,
+    "aligned": true,
+    "usable": true,
+    "accepted_visual_age_ros_s": 0.022000000000002018,
+    "reason": "Aligned; scale frozen until explicit reset",
+    "pairs": 38,
+    "visual_age_wall_s": 0.03407123400393175,
+    "scale_to_m": 2.0460287261737182,
+    "fit_rmse_m": 0.038836367250885545,
+    "inliers": 28,
+    "stage": "ready",
+    "hint": "Metric cloud ready (wheel-anchored scale)",
+    "rgb_messages": 191,
+    "odometry_messages": 561,
+    "visual_pose_messages": 116,
+    "raw_points": 624,
+    "filtered_points": 493,
+    "metric_points": 493,
+    "stella": {
+      "state": "Tracking",
+      "keypoints": 992,
+      "processed_frames": 192,
+      "pose_valid": true
+    }
+  },
+  "survey_distance_m": 0.47440399547412315,
+  "map_counts": {
+    "-1": 159533,
+    "0": 186,
+    "100": 281
+  },
+  "action_status": 6,
+  "guard": "allowed",
+  "goal_error_m": 0.47438042922247103,
+  "localization_after": {
+    "updated_unix_s": 1796895826.6811113,
+    "aligned": true,
+    "usable": true,
+    "accepted_visual_age_ros_s": 0.1600000000000037,
+    "reason": "Aligned; scale frozen until explicit reset",
+    "pairs": 38,
+    "visual_age_wall_s": 0.6516541079981835,
+    "scale_to_m": 2.0460287261737182,
+    "fit_rmse_m": 0.038836367250885545,
+    "inliers": 28,
+    "stage": "ready",
+    "hint": "Metric cloud ready (wheel-anchored scale)",
+    "rgb_messages": 615,
+    "odometry_messages": 1795,
+    "visual_pose_messages": 548,
+    "raw_points": 787,
+    "filtered_points": 688,
+    "metric_points": 688,
+    "stella": {
+      "state": "Tracking",
+      "keypoints": 1015,
+      "processed_frames": 624,
+      "pose_valid": true
+    }
+  },
+  "grid_origin": [
+    -10.0,
+    -10.0
+  ],
+  "resolution": 0.05000000074505806,
+  "last_odom_xy": [
+    -0.9159685523988335,
+    0.608916898684568
+  ],
+  "resources": {
+    "memory.peak": "2112917504",
+    "memory.max": "6442450944",
+    "cpu.max": "400000 100000"
+  },
+  "wall_s": 212.7212531289988,
+  "last_localization": {
+    "updated_unix_s": 1796895826.6811113,
+    "aligned": true,
+    "usable": true,
+    "accepted_visual_age_ros_s": 0.1600000000000037,
+    "reason": "Aligned; scale frozen until explicit reset",
+    "pairs": 38,
+    "visual_age_wall_s": 0.6516541079981835,
+    "scale_to_m": 2.0460287261737182,
+    "fit_rmse_m": 0.038836367250885545,
+    "inliers": 28,
+    "stage": "ready",
+    "hint": "Metric cloud ready (wheel-anchored scale)",
+    "rgb_messages": 615,
+    "odometry_messages": 1795,
+    "visual_pose_messages": 548,
+    "raw_points": 787,
+    "filtered_points": 688,
+    "metric_points": 688,
+    "stella": {
+      "state": "Tracking",
+      "keypoints": 1015,
+      "processed_frames": 624,
+      "pose_valid": true
+    }
+  },
+  "last_guard": "allowed"
+}
