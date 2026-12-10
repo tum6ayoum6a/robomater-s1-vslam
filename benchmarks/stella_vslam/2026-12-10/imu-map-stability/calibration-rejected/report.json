@@ -1,0 +1,48 @@
+{
+  "passed": false,
+  "phases": {},
+  "ground_truth": "checker only; not fused into localization",
+  "wall_s": 72.5328133830044,
+  "last_status": {
+    "updated_unix_s": 1796898006.5034783,
+    "aligned": false,
+    "usable": false,
+    "accepted_visual_age_ros_s": null,
+    "reason": "Similarity scale/residual outside bounds",
+    "pairs": 85,
+    "visual_age_wall_s": 0.0019085960011580028,
+    "stage": "calibrating_scale",
+    "hint": "Drive backward and sideways; keep turret centered",
+    "rgb_messages": 447,
+    "odometry_messages": 1200,
+    "visual_pose_messages": 357,
+    "raw_points": 1266,
+    "filtered_points": 1060,
+    "metric_points": 0,
+    "stella": {
+      "state": "Tracking",
+      "keypoints": 1069,
+      "processed_frames": 446,
+      "pose_valid": true
+    },
+    "heading": {},
+    "map_revision": 0,
+    "map_stability": {
+      "reason": "waiting for landmark IDs"
+    }
+  },
+  "map_revisions": [
+    [
+      "initialization",
+      0,
+      {
+        "reason": "waiting for landmark IDs"
+      }
+    ]
+  ],
+  "resources": {
+    "memory.peak": "1824759808",
+    "memory.max": "6442450944",
+    "cpu.max": "400000 100000"
+  }
+}
