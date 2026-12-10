@@ -40,6 +40,11 @@ if ! flock --nonblock 9; then
   echo "Если это оставшийся demo: ./ros2_ws/tools/stop_demo.sh" >&2
   exit 75
 fi
+# A timed-out stop can leave the previous transient scope in failed state.
+# We already hold the exclusive project lock; clear only our failed unit.
+if systemctl --user is-failed --quiet "robomaster-limited-${UID}.scope" 2>/dev/null; then
+  systemctl --user reset-failed "robomaster-limited-${UID}.scope"
+fi
 exec systemd-run --user --scope --unit="robomaster-limited-${UID}" \
   -p MemoryHigh="$resource_high" -p MemoryMax="$resource_max" -p MemorySwapMax=0 \
   -p CPUQuota="$resource_cpu" -p TasksMax="$resource_tasks" \
