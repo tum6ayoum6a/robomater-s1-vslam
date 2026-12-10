@@ -29,6 +29,7 @@ class Mapping(Node):
         self.grid = ObstacleGrid()
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
+        self.map_revision = None
         self.usable = False
         self.status_wall = 0.0
         self.odom = None
@@ -75,6 +76,14 @@ class Mapping(Node):
 
     def status(self, msg):
         data = json.loads(msg.data)
+        revision = data.get("map_revision")
+        if revision is not None and self.map_revision is not None and revision != self.map_revision:
+            self.grid = ObstacleGrid()
+            self.floor_z = None
+            self.pending_odom.clear()
+            self.pending_range.clear()
+            self.get_logger().warning("Cleared obstacle grid after visual map revision")
+        self.map_revision = revision
         self.usable = data.get("usable", False)
         self.status_wall = time.monotonic()
 
