@@ -17,13 +17,14 @@ from geometry_msgs.msg import PoseWithCovarianceStamped, TransformStamped
 from localization_status import status_stage
 from nav_msgs.msg import Odometry
 from rclpy.clock import Clock, ClockType
+from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from scipy.spatial.transform import Rotation
 from sensor_msgs.msg import Image, JointState, PointCloud2
 from sensor_msgs_py.point_cloud2 import create_cloud_xyz32, read_points
 from similarity import fit_similarity
-from std_msgs.msg import String
+from std_msgs.msg import Header, String
 from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformListener
 from visualization_msgs.msg import Marker
@@ -47,6 +48,8 @@ class Alignment(Node):
         self.save_path = self.declare_parameter(
             "save_path", "artifacts/maps/landmarks_metric.ply"
         ).value
+        self.tf_tolerance = float(self.declare_parameter("transform_tolerance", 0.3).value)
+        self.max_fit_rmse = float(self.declare_parameter("max_fit_rmse", 0.04).value)
         self.rgb_count = self.odom_count = self.visual_count = 0
         self.raw_count = self.filtered_count = 0
         self.tracking = {}
@@ -151,7 +154,9 @@ class Alignment(Node):
                 self.last_pair = local_camera[:3, 3].copy()
             try:
                 self.solution = fit_similarity(
-                    [p[0] for p in self.pairs], [p[1] for p in self.pairs]
+                    [p[0] for p in self.pairs],
+                    [p[1] for p in self.pairs],
+                    max_rmse=self.max_fit_rmse,
                 )
                 self.get_logger().info(
                     f"Metric calibration accepted: scale={self.solution[0]:.5f} "
@@ -177,7 +182,11 @@ class Alignment(Node):
             return
         q = Rotation.from_euler("z", yaw).as_quat()
         tf = TransformStamped()
-        tf.header.stamp = msg.header.stamp
+        # Hold the accepted map/odom correction over a short TF horizon, as localization
+        # updates lag the controller. Measurement pose timestamps remain unchanged.
+        tf.header.stamp = (
+            rclpy.time.Time.from_msg(msg.header.stamp) + Duration(seconds=self.tf_tolerance)
+        ).to_msg()
         tf.header.frame_id, tf.child_frame_id = "map", "odom"
         tf.transform.translation.x, tf.transform.translation.y = map(float, correction[:2, 3])
         (
@@ -188,7 +197,7 @@ class Alignment(Node):
         ) = map(float, q)
         self.broadcaster.sendTransform(tf)
         pose = PoseWithCovarianceStamped()
-        pose.header = tf.header
+        pose.header = Header(stamp=msg.header.stamp, frame_id="map")
         pose.pose.pose.position.x, pose.pose.pose.position.y, pose.pose.pose.position.z = map(
             float, metric_base[:3, 3]
         )

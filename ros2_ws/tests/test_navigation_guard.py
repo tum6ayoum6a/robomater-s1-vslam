@@ -46,6 +46,17 @@ class TestGuard(unittest.TestCase):
             guard.grid.data = [value] * 10000
             self.assertIn("unknown or occupied", guard.reason())
 
+    def test_current_footprint_raster_boundary_does_not_block_departure(self):
+        guard = self.make_guard()
+        data = np.asarray(guard.grid.data).reshape(100, 100)
+        data[:, 46] = -1  # cell [-.20, -.15): currently under the rear of the body
+        guard.grid.data = data.ravel().tolist()
+        self.assertEqual(guard.reason(), "allowed")
+        # Occupied remains blocked even under the current footprint.
+        data[:, 46] = 100
+        guard.grid.data = data.ravel().tolist()
+        self.assertIn("occupied", guard.reason())
+
     def test_stale_and_lost_stop(self):
         for field in ("command_wall", "tof_wall", "status_wall", "map_wall"):
             guard = self.make_guard()

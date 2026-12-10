@@ -5,10 +5,16 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from nav2_common.launch import RewrittenYaml
 
 
 def generate_launch_description():
     share = get_package_share_directory("robomaster_navigation")
+    configured_params = RewrittenYaml(
+        source_file=share + "/config/sensor_nav2.yaml",
+        param_rewrites={"use_sim_time": LaunchConfiguration("use_sim_time")},
+        convert_types=True,
+    )
     servers = [
         ("nav2_controller", "controller_server"),
         ("nav2_planner", "planner_server"),
@@ -21,7 +27,7 @@ def generate_launch_description():
             executable=name,
             name=name,
             parameters=[
-                share + "/config/sensor_nav2.yaml",
+                configured_params,
                 {
                     "use_sim_time": LaunchConfiguration("use_sim_time"),
                     "default_nav_to_pose_bt_xml": share + "/config/known_space.xml",

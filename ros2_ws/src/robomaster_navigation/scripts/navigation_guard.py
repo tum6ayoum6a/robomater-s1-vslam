@@ -10,6 +10,7 @@ import rclpy
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import OccupancyGrid
 from rclpy.clock import Clock, ClockType
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from rclpy.time import Time
@@ -29,8 +30,8 @@ class Guard(Node):
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
         self.pub = self.create_publisher(Twist, "/cmd_vel", 10)
-        self.diagnostic = self.create_publisher(String, "/navigation/guard_status", 10)
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self.diagnostic = self.create_publisher(String, "/navigation/guard_status", qos)
         self.create_subscription(Twist, "/navigation/cmd_vel", self.receive, 10)
         self.create_subscription(String, "/localization/status", self.status, qos)
         self.create_subscription(Range, "/tof/range", self.range, qos_profile_sensor_data)
@@ -99,11 +100,20 @@ class Guard(Node):
                     )
                     ix = int(math.floor((wx - grid.info.origin.position.x) / grid.info.resolution))
                     iy = int(math.floor((wy - grid.info.origin.position.y) / grid.info.resolution))
-                    if (
-                        not (0 <= ix < grid.info.width and 0 <= iy < grid.info.height)
-                        or data[iy, ix] != 0
-                    ):
-                        return "predicted footprint intersects unknown or occupied space"
+                    if not (0 <= ix < grid.info.width and 0 <= iy < grid.info.height):
+                        return "predicted footprint outside map"
+                    value = data[iy, ix]
+                    if value == -1:
+                        # The current physical footprint is occupied by the robot itself.
+                        # A boundary cell may have its centre outside the surveyed rectangle;
+                        # do not confuse raster rounding with entering new space.
+                        dx, dy = wx - t.translation.x, wy - t.translation.y
+                        current_x = math.cos(yaw) * dx + math.sin(yaw) * dy
+                        current_y = -math.sin(yaw) * dx + math.cos(yaw) * dy
+                        if abs(current_x) <= 0.20 and abs(current_y) <= 0.17:
+                            continue
+                    if value != 0:
+                        return f"predicted footprint intersects unknown or occupied space (cell={int(value)}, x={wx:.2f}, y={wy:.2f})"
         return "allowed"
 
     def tick(self):
@@ -122,8 +132,11 @@ def main():
     node = Guard()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
-        node.pub.publish(Twist())
+        if rclpy.ok():
+            node.pub.publish(Twist())
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()

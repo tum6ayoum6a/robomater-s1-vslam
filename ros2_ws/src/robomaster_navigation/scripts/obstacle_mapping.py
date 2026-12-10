@@ -4,12 +4,15 @@
 import json
 import math
 import time
+from collections import deque
 from pathlib import Path
 
 import numpy as np
 import rclpy
 from nav_msgs.msg import OccupancyGrid, Odometry
 from obstacle_grid import ObstacleGrid
+from rclpy.clock import Clock, ClockType
+from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from rclpy.time import Time
@@ -31,15 +34,44 @@ class Mapping(Node):
         self.odom = None
         self.floor_z = None
         self.last_range_wall = 0.0
+        self.pending_odom = deque(maxlen=100)
+        self.pending_range = deque(maxlen=100)
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.pub = self.create_publisher(OccupancyGrid, "/obstacles/map", qos)
         self.create_subscription(String, "/localization/status", self.status, qos)
-        self.create_subscription(Odometry, "/odom", self.odometry, 10)
-        self.create_subscription(Range, "/tof/range", self.range, qos_profile_sensor_data)
+        self.create_subscription(
+            Odometry, "/odom", lambda msg: self.pending_odom.append((time.monotonic(), msg)), 10
+        )
+        self.create_subscription(
+            Range,
+            "/tof/range",
+            lambda msg: self.pending_range.append((time.monotonic(), msg)),
+            qos_profile_sensor_data,
+        )
         self.create_subscription(PointCloud2, "/localization/landmarks_metric", self.cloud, qos)
         self.create_service(Trigger, "/obstacles/save_map", self.save)
         self.create_service(Trigger, "/obstacles/reset_map", self.reset)
         self.create_timer(1.0, self.publish)
+        self.create_timer(0.05, self.drain, clock=Clock(clock_type=ClockType.STEADY_TIME))
+
+    def drain(self):
+        if not self.ready():
+            return
+        for queue, frame, handler in (
+            (self.pending_odom, "base_link", self.odometry),
+            (self.pending_range, None, self.range),
+        ):
+            while queue:
+                received, msg = queue[0]
+                if time.monotonic() - received > 2.0:
+                    queue.popleft()
+                    continue
+                try:
+                    self.pose(frame or msg.header.frame_id, msg.header.stamp)
+                except TransformException:
+                    break  # Visual map TF lags odom/ToF; retry without inventing timestamps.
+                queue.popleft()
+                handler(msg)
 
     def status(self, msg):
         data = json.loads(msg.data)
@@ -93,6 +125,8 @@ class Mapping(Node):
             self.grid.landmarks(read_points_numpy(msg, field_names=("x", "y", "z")), self.floor_z)
 
     def publish(self):
+        if self.floor_z is None:
+            return  # No map frame before the first accepted metric pose.
         msg = OccupancyGrid()
         msg.header.frame_id = "map"
         msg.header.stamp = self.get_clock().now().to_msg()
@@ -105,6 +139,7 @@ class Mapping(Node):
 
     def reset(self, request, response):
         self.grid = ObstacleGrid()
+        self.floor_z = None
         response.success, response.message = (
             True,
             "Grid reset; reset after SLAM/alignment reset as well",
@@ -134,6 +169,8 @@ def main():
     node = Mapping()
     try:
         rclpy.spin(node)
+    except (KeyboardInterrupt, ExternalShutdownException):
+        pass
     finally:
         node.destroy_node()
         if rclpy.ok():

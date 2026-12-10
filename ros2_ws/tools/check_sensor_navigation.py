@@ -169,6 +169,24 @@ def main():
         report["action_status"] = result.result().status
         assert result.result().status == 4, f"goal failed: {result.result()}"
         assert abs(node.x - 0.5) < 0.2, "robot did not reach goal"
+        # Unknown-space goals must fail; no recovery may drive blindly into them.
+        unknown = NavigateToPose.Goal()
+        unknown.pose.header.frame_id = "map"
+        unknown.pose.pose.position.x = 2.5
+        unknown.pose.pose.orientation.w = 1.0
+        unknown_sent = node.client.send_goal_async(unknown)
+        deadline = time.monotonic() + 10
+        while not unknown_sent.done() and time.monotonic() < deadline:
+            node.tick(integrate=True)
+        unknown_handle = unknown_sent.result()
+        assert unknown_handle.accepted
+        unknown_result = unknown_handle.get_result_async()
+        deadline = time.monotonic() + 15
+        while not unknown_result.done() and time.monotonic() < deadline:
+            node.tick(integrate=True)
+        assert unknown_result.done(), "unknown goal did not terminate"
+        report["unknown_goal_status"] = unknown_result.result().status
+        assert unknown_result.result().status == 6, "unknown goal must be aborted"
         # Direct guard checks via DDS, no active goal. Commands must become zero.
         commands = node.create_publisher(Twist, "/navigation/cmd_vel", 10)
         for label, distance, usable in [("close_tof", 0.2, True), ("lost_visual", 3.0, False)]:
@@ -192,6 +210,15 @@ def main():
         report["map_file"] = saved.result().message
         report["passed"] = True
     finally:
+        try:
+            group = Path("/proc/self/cgroup").read_text().strip().split(":")[-1]
+            cgroup = Path("/sys/fs/cgroup") / group.lstrip("/")
+            report["resources"] = {
+                name: (cgroup / name).read_text().strip()
+                for name in ("memory.peak", "memory.max", "cpu.max")
+            }
+        except OSError:
+            pass
         report["wall_s"] = time.monotonic() - start
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
         os.killpg(process.pid, signal.SIGINT)
@@ -202,7 +229,8 @@ def main():
             process.wait()
         log.close()
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
     print(json.dumps(report, indent=2))
 
 
