@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "fixture": "Gazebo RGB, monocular stella, relative-depth camera floor, scalar ToF, wheel/IMU; no virtual scan",
+  "survey_passes": [
+    {
+      "revision_before": 0,
+      "revision_after": 0,
+      "confirmed_cells": 1353
+    }
+  ],
+  "camera_before_goal": {
+    "state": "ready",
+    "fit": {
+      "a": 0.19078133398205172,
+      "b": 0.19251287747275708,
+      "inliers": 48,
+      "candidates": 67,
+      "rmse_m": 0.10768105494844273,
+      "relative_error": 0.047778802350010446,
+      "image_regions": 5,
+      "source": "slam_floor_rays_and_known_ground_plane"
+    },
+    "floor_pixels": 13776,
+    "visible_ground_cells": 684,
+    "candidate_cells": 100,
+    "obstructed_cells": 88,
+    "confirmed_camera_cells": 1353,
+    "camera_range_m": 2.0,
+    "updated_unix_s": 1796933071.8918393,
+    "map_revision": 0
+  },
+  "map_from_odom_before_goal": {
+    "translation_xy": [
+      -0.006404066445707457,
+      -0.002486882187194825
+    ],
+    "yaw_rad": -0.01254125195351572
+  },
+  "camera_only_free_cells_before_goal": 691,
+  "body_corner_radius_m": 0.26248809496813374,
+  "goal_map_xy": [
+    -0.02499985136091709,
+    0.3250001538544893
+  ],
+  "goal_distance_from_previous_body_centers_m": 0.3223309853558253,
+  "action_status": 4,
+  "goal_error_m": 0.13732756492818396,
+  "navigation_displacement_m": 0.5333961699272404,
+  "final_body_samples_in_camera_only_space": 5,
+  "map_file": "/home/nikifor/Projects/robomater-s1-vslam/artifacts/maps/obstacles.yaml",
+  "wall_s": 151.6708689449879,
+  "state": {
+    "localization": {
+      "updated_unix_s": 1796933078.085185,
+      "aligned": true,
+      "usable": true,
+      "accepted_visual_age_ros_s": 0.0800000000000125,
+      "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+      "pairs": 34,
+      "calibration_source": "optimized_frame_trajectory",
+      "optimized_trajectory_stamp_s": 23.694,
+      "visual_age_wall_s": 0.05129700900579337,
+      "scale_to_m": 1.663070411682108,
+      "fit_rmse_m": 0.004026473928012794,
+      "inliers": 34,
+      "stage": "ready",
+      "hint": "Metric cloud ready (wheel-anchored scale)",
+      "rgb_messages": 464,
+      "odometry_messages": 3300,
+      "visual_pose_messages": 405,
+      "raw_points": 1029,
+      "filtered_points": 884,
+      "metric_points": 746,
+      "stella": {
+        "state": "Tracking",
+        "keypoints": 1295,
+        "processed_frames": 455,
+        "pose_valid": true,
+        "input_age_ros_s": 0.042
+      },
+      "heading": {
+        "enabled": true,
+        "imu_odom_yaw_rad": -0.05069036969310804,
+        "visual_yaw_rad": -0.06292337815528645,
+        "fused_yaw_rad": -0.06326087242555146,
+        "visual_innovation_deg": 0.0195071628722377,
+        "yaw_accepted": true,
+        "rejected": 0,
+        "raw_map_odom_yaw_rad": -0.012233008462178412
+      },
+      "map_revision": 0,
+      "map_anchors": {
+        "state": "anchors consistent",
+        "common_ids": 432,
+        "median_shift_m": 0.013142597772249727
+      },
+      "map_rebases": 0,
+      "relocalization_requests": 0,
+      "relocalization_status": "not requested",
+      "metric_filter": {
+        "input": 884,
+        "output": 746,
+        "min_observations": 3,
+        "radius_m": 0.15,
+        "min_neighbors": 3
+      },
+      "pose_innovation": {
+        "translation_m": 0.004128802680645098,
+        "yaw_deg": 0.019514118603963636
+      },
+      "first_fault": null,
+      "visual_received_age_wall_s": 0.05235149699728936,
+      "visual_input_age_ros_s": 0.0800000000000125,
+      "map_stability": {
+        "common_ids": 432,
+        "median_shift_m": 0.013142597772249727,
+        "rigid_yaw_deg": -0.07439327069930296,
+        "ready": true,
+        "stable_snapshots": 116,
+        "reason": "stable"
+      }
+    },
+    "bootstrap": "done",
+    "test_odom_xy": [
+      -0.17018008780858485,
+      0.2747170410727425
+    ],
+    "depth": {
+      "state": "ready",
+      "device": "cuda",
+      "processed": 249,
+      "input_age_ros_s": 0.08600000000001273,
+      "inference_wall_ms": 25.139340999885462,
+      "received_frames": 481,
+      "queue_capacity": 1,
+      "updated_unix_s": 1796933078.087164
+    },
+    "test_stage": "survey 1, waypoint 7",
+    "floor": {
+      "state": "ready",
+      "fit": {
+        "a": 0.23420500496113075,
+        "b": 0.19845061086023819,
+        "inliers": 49,
+        "candidates": 63,
+        "rmse_m": 0.0750906428358579,
+        "relative_error": 0.04231211382776442,
+        "image_regions": 7,
+        "source": "slam_floor_rays_and_known_ground_plane"
+      },
+      "floor_pixels": 21376,
+      "visible_ground_cells": 690,
+      "candidate_cells": 143,
+      "obstructed_cells": 335,
+      "confirmed_camera_cells": 1389,
+      "camera_range_m": 2.0,
+      "updated_unix_s": 1796933077.6170704,
+      "map_revision": 0
+    },
+    "guard": "allowed"
+  },
+  "resources": {
+    "memory.peak": "3144429568",
+    "memory.max": "6442450944",
+    "cpu.max": "400000 100000",
+    "pids.peak": "402",
+    "pids.events": "max 0"
+  }
+}

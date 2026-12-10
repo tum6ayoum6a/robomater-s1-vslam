@@ -1,0 +1,9 @@
+{
+  "pids.current": "15",
+  "pids.peak": "384",
+  "pids.max": "384",
+  "pids.events": "max 3",
+  "memory.peak": "2692792320",
+  "memory.max": "6442450944",
+  "cpu.max": "400000 100000"
+}

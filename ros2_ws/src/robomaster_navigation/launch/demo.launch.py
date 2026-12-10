@@ -15,6 +15,8 @@ def generate_launch_description():
     return LaunchDescription(
         [
             DeclareLaunchArgument("navigation", default_value="false"),
+            DeclareLaunchArgument("camera_map", default_value="true"),
+            DeclareLaunchArgument("perception_device", default_value="auto"),
             DeclareLaunchArgument("vslam", default_value="false"),
             DeclareLaunchArgument("metric", default_value="false"),
             DeclareLaunchArgument("bootstrap", default_value="false"),
@@ -32,6 +34,10 @@ def generate_launch_description():
             ),
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(nav + "/launch/sensor_navigation.launch.py"),
+                launch_arguments={
+                    "camera_map": LaunchConfiguration("camera_map"),
+                    "perception_device": LaunchConfiguration("perception_device"),
+                }.items(),
                 condition=IfCondition(LaunchConfiguration("navigation")),
             ),
             IncludeLaunchDescription(

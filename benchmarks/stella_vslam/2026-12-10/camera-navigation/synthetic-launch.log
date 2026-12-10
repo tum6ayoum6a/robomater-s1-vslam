@@ -1,0 +1,255 @@
+[INFO] [launch]: All log files can be found below /home/nikifor/Projects/robomater-s1-vslam/artifacts/ros_logs/2026-12-10-23-06-50-379728-nikifor-NP5x-60-7x-RNx1-1809355
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [controller_server-1]: process started with pid [1809393]
+[INFO] [planner_server-2]: process started with pid [1809394]
+[INFO] [behavior_server-3]: process started with pid [1809395]
+[INFO] [bt_navigator-4]: process started with pid [1809396]
+[INFO] [lifecycle_manager-5]: process started with pid [1809397]
+[INFO] [obstacle_mapping.py-6]: process started with pid [1809398]
+[INFO] [navigation_guard.py-7]: process started with pid [1809399]
+[INFO] [navigation_gateway.py-8]: process started with pid [1809400]
+[controller_server-1] [INFO] [1796933210.678465341] [controller_server]: 
+[controller_server-1] 	controller_server lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1796933210.773565320] [controller_server]: Creating controller server
+[bt_navigator-4] [INFO] [1796933210.878987505] [bt_navigator]: 
+[bt_navigator-4] 	bt_navigator lifecycle node launched. 
+[bt_navigator-4] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-4] [INFO] [1796933210.970053182] [bt_navigator]: Creating
+[controller_server-1] [INFO] [1796933210.973921119] [local_costmap.local_costmap]: 
+[controller_server-1] 	local_costmap lifecycle node launched. 
+[controller_server-1] 	Waiting on external lifecycle transitions to activate
+[controller_server-1] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-1] [INFO] [1796933210.974246148] [local_costmap.local_costmap]: Creating Costmap
+[behavior_server-3] [INFO] [1796933210.974664442] [behavior_server]: 
+[behavior_server-3] 	behavior_server lifecycle node launched. 
+[behavior_server-3] 	Waiting on external lifecycle transitions to activate
+[behavior_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-2] [INFO] [1796933211.076813080] [planner_server]: 
+[planner_server-2] 	planner_server lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-5] [INFO] [1796933211.077143787] [lifecycle_manager_sensor_navigation]: Creating
+[planner_server-2] [INFO] [1796933211.077604723] [planner_server]: Creating
+[planner_server-2] [INFO] [1796933211.174171356] [global_costmap.global_costmap]: 
+[planner_server-2] 	global_costmap lifecycle node launched. 
+[planner_server-2] 	Waiting on external lifecycle transitions to activate
+[planner_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-5] [INFO] [1796933211.174425293] [lifecycle_manager_sensor_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-2] [INFO] [1796933211.174541770] [global_costmap.global_costmap]: Creating Costmap
+[lifecycle_manager-5] [INFO] [1796933211.177889427] [lifecycle_manager_sensor_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-5] [INFO] [1796933211.177919950] [lifecycle_manager_sensor_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-1] [INFO] [1796933211.178084860] [controller_server]: Configuring controller interface
+[controller_server-1] [INFO] [1796933211.178099918] [controller_server]: getting progress checker plugins..
+[controller_server-1] [INFO] [1796933211.178155535] [controller_server]: getting goal checker plugins..
+[controller_server-1] [INFO] [1796933211.178171729] [controller_server]: Controller frequency set to 5.0000Hz
+[controller_server-1] [INFO] [1796933211.178185331] [local_costmap.local_costmap]: Configuring
+[controller_server-1] [INFO] [1796933211.271238200] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-1] [INFO] [1796933211.274305288] [local_costmap.local_costmap]: Subscribing to the map topic (/navigation/map) with transient local durability
+[controller_server-1] [INFO] [1796933211.275439007] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-1] [INFO] [1796933211.275464136] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-1] [INFO] [1796933211.275650464] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-1] [INFO] [1796933211.285230968] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-1] [INFO] [1796933211.285341286] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-1] [INFO] [1796933211.369759588] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-1] [INFO] [1796933211.370768218] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-1] [INFO] [1796933211.373803024] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-1] [INFO] [1796933211.374413523] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-1] [INFO] [1796933211.375547884] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-1] [INFO] [1796933211.375571259] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-1] [INFO] [1796933211.375867778] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-1] [INFO] [1796933211.375880714] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-1] [INFO] [1796933211.375982751] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1796933211.375988774] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-1] [INFO] [1796933211.376120296] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-1] [INFO] [1796933211.376127937] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-1] [INFO] [1796933211.376345335] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-1] [INFO] [1796933211.376354916] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-1] [INFO] [1796933211.376476923] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-1] [INFO] [1796933211.376642362] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-1] [INFO] [1796933211.376649249] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-1] [INFO] [1796933211.376753361] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-1] [INFO] [1796933211.376757804] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-1] [INFO] [1796933211.376897662] [controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1796933211.379038390] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-1] [INFO] [1796933211.379061731] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-5] [INFO] [1796933211.468912957] [lifecycle_manager_sensor_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-2] [INFO] [1796933211.469599685] [planner_server]: Configuring
+[planner_server-2] [INFO] [1796933211.469680223] [global_costmap.global_costmap]: Configuring
+[planner_server-2] [INFO] [1796933211.476597359] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-2] [INFO] [1796933211.478652301] [global_costmap.global_costmap]: Subscribing to the map topic (/navigation/map) with transient local durability
+[planner_server-2] [INFO] [1796933211.479718378] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-2] [INFO] [1796933211.479735429] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-2] [INFO] [1796933211.479917925] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-2] [INFO] [1796933211.573010040] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-2] [INFO] [1796933211.573073870] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1796933211.573421202] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-5] [INFO] [1796933211.578204411] [lifecycle_manager_sensor_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-3] [INFO] [1796933211.578390396] [behavior_server]: Configuring
+[behavior_server-3] [INFO] [1796933211.580739041] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-3] [INFO] [1796933211.670471586] [behavior_server]: Configuring wait
+[lifecycle_manager-5] [INFO] [1796933211.675132451] [lifecycle_manager_sensor_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1796933211.675365777] [bt_navigator]: Configuring
+[bt_navigator-4] [INFO] [1796933211.678983173] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[lifecycle_manager-5] [INFO] [1796933211.969218627] [lifecycle_manager_sensor_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-1] [INFO] [1796933211.969889427] [controller_server]: Activating
+[controller_server-1] [INFO] [1796933211.970027047] [local_costmap.local_costmap]: Activating
+[controller_server-1] [INFO] [1796933211.970063561] [local_costmap.local_costmap]: Checking transform
+[controller_server-1] [INFO] [1796933211.970603235] [local_costmap.local_costmap]: start
+[controller_server-1] [WARN] [1796933212.021033531] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-1] [INFO] [1796933212.021256462] [controller_server]: Optimizer reset
+[controller_server-1] [INFO] [1796933212.021525970] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-1] [INFO] [1796933212.021571122] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-5] [INFO] [1796933212.174126504] [lifecycle_manager_sensor_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-5] [INFO] [1796933212.174165184] [lifecycle_manager_sensor_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-2] [INFO] [1796933212.174427663] [planner_server]: Activating
+[planner_server-2] [INFO] [1796933212.174463975] [global_costmap.global_costmap]: Activating
+[planner_server-2] [INFO] [1796933212.174473040] [global_costmap.global_costmap]: Checking transform
+[planner_server-2] [INFO] [1796933212.174585359] [global_costmap.global_costmap]: start
+[planner_server-2] [INFO] [1796933212.224784392] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1796933212.268300913] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-5] [INFO] [1796933212.377729015] [lifecycle_manager_sensor_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-5] [INFO] [1796933212.377780917] [lifecycle_manager_sensor_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-3] [INFO] [1796933212.378026238] [behavior_server]: Activating
+[behavior_server-3] [INFO] [1796933212.378048754] [behavior_server]: Activating wait
+[behavior_server-3] [INFO] [1796933212.378063881] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-5] [INFO] [1796933212.488645630] [lifecycle_manager_sensor_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-5] [INFO] [1796933212.488700760] [lifecycle_manager_sensor_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-4] [INFO] [1796933212.489134344] [bt_navigator]: Activating
+[bt_navigator-4] [INFO] [1796933212.575497013] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-5] [INFO] [1796933212.687745250] [lifecycle_manager_sensor_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-5] [INFO] [1796933212.687785137] [lifecycle_manager_sensor_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-5] [INFO] [1796933212.687791372] [lifecycle_manager_sensor_navigation]: [34m[1mCreating bond timer...[0m[0m
+[controller_server-1] [INFO] [1796933214.584652739] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 400 X 400 at 0.050000 m/pix
+[planner_server-2] [INFO] [1796933214.584652750] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 400 at 0.050000 m/pix
+[bt_navigator-4] [INFO] [1796933240.380701458] [bt_navigator]: Begin navigating from current location (0.00, 0.00) to (0.50, 0.00)
+[controller_server-1] [INFO] [1796933240.402657007] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-1] [WARN] [1796933240.402737663] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-1] [WARN] [1796933240.402758101] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-1] [INFO] [1796933241.603073437] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796933242.602913230] [controller_server]: Passing new path to controller.
+[controller_server-1] [INFO] [1796933243.003004442] [controller_server]: Reached the goal!
+[controller_server-1] [INFO] [1796933243.003247323] [controller_server]: Optimizer reset
+[bt_navigator-4] [INFO] [1796933243.031443560] [bt_navigator]: Goal succeeded
+[navigation_gateway.py-8] [INFO] [1796933243.073402997] [navigation_gateway]: Goal succeeded
+[bt_navigator-4] [INFO] [1796933243.175838835] [bt_navigator]: Begin navigating from current location (0.39, -0.02) to (2.50, 0.00)
+[planner_server-2] [WARN] [1796933243.185625855] [planner_server]: GridBased plugin failed to plan from (0.39, -0.02) to (2.50, 0.00): "Failed to create plan with tolerance of: 0.100000"
+[planner_server-2] [WARN] [1796933243.185676979] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-4] [WARN] [1796933243.206355322] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-4] [ERROR] [1796933243.206890612] [bt_navigator]: Goal failed
+[navigation_gateway.py-8] [INFO] [1796933243.209117264] [navigation_gateway]: Goal aborted: Nav2 failed (error_code=208); inspect controller/planner diagnostics
+[bt_navigator-4] [INFO] [1796933246.025011868] [bt_navigator]: Begin navigating from current location (0.43, -0.02) to (-0.50, 0.00)
+[controller_server-1] [INFO] [1796933246.046998273] [controller_server]: Received a goal, begin computing control effort.
+[navigation_gateway.py-8] [INFO] [1796933246.179659520] [navigation_gateway]: Goal stopping: localization unavailable
+[bt_navigator-4] [ERROR] [1796933246.206291595] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-4] [INFO] [1796933246.206461119] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-4] [INFO] [1796933246.206609079] [bt_navigator]: Goal canceled
+[navigation_gateway.py-8] [INFO] [1796933246.208671707] [navigation_gateway]: Goal aborted: Navigation stopped: localization unavailable
+[controller_server-1] [INFO] [1796933246.247406459] [controller_server]: Cancellation was successful. Stopping the robot.
+[controller_server-1] [INFO] [1796933246.247515840] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[controller_server-1] [INFO] [1796933246.247887856] [controller_server]: Optimizer reset
+[navigation_gateway.py-8] [INFO] [1796933246.786690976] [navigation_gateway]: Goal rejected: localization unavailable
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[bt_navigator-4] [INFO] [1796933247.842462444] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-4] [INFO] [1796933247.842532400] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-4] [INFO] [1796933247.842600289] [bt_navigator]: Deactivating
+[bt_navigator-4] [INFO] [1796933247.842618265] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[INFO] [navigation_gateway.py-8]: sending signal 'SIGINT' to process[navigation_gateway.py-8]
+[INFO] [navigation_guard.py-7]: sending signal 'SIGINT' to process[navigation_guard.py-7]
+[INFO] [obstacle_mapping.py-6]: sending signal 'SIGINT' to process[obstacle_mapping.py-6]
+[INFO] [lifecycle_manager-5]: sending signal 'SIGINT' to process[lifecycle_manager-5]
+[INFO] [bt_navigator-4]: sending signal 'SIGINT' to process[bt_navigator-4]
+[INFO] [behavior_server-3]: sending signal 'SIGINT' to process[behavior_server-3]
+[INFO] [planner_server-2]: sending signal 'SIGINT' to process[planner_server-2]
+[INFO] [controller_server-1]: sending signal 'SIGINT' to process[controller_server-1]
+[planner_server-2] [INFO] [1796933247.842605476] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-2] [INFO] [1796933247.842683976] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-2] [INFO] [1796933247.842743847] [planner_server]: Deactivating
+[planner_server-2] [INFO] [1796933247.842774588] [global_costmap.global_costmap]: Deactivating
+[behavior_server-3] [INFO] [1796933247.842604252] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-3] [INFO] [1796933247.842705887] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-3] [INFO] [1796933247.842763047] [behavior_server]: Deactivating
+[behavior_server-3] [INFO] [1796933247.842782529] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[controller_server-1] [INFO] [1796933247.842623097] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO] [1796933247.842699533] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-1] [INFO] [1796933247.842768652] [controller_server]: Deactivating
+[controller_server-1] [INFO] [1796933247.842815043] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-1] [INFO] [1796933247.842840748] [local_costmap.local_costmap]: Deactivating
+[lifecycle_manager-5] [INFO] [1796933247.842840872] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-5] [INFO] [1796933247.842946527] [lifecycle_manager_sensor_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_sensor_navigation)
+[lifecycle_manager-5] [INFO] [1796933247.842996153] [lifecycle_manager_sensor_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[navigation_guard.py-7] Traceback (most recent call last):
+[navigation_guard.py-7]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/navigation_guard.py", line 146, in <module>
+[navigation_guard.py-7]     main()
+[navigation_guard.py-7]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/navigation_guard.py", line 140, in main
+[navigation_guard.py-7]     node.destroy_node()
+[navigation_guard.py-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1962, in destroy_node
+[navigation_guard.py-7]     self.destroy_service(self._services[0])
+[navigation_guard.py-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1886, in destroy_service
+[navigation_guard.py-7]     service.destroy()
+[navigation_guard.py-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/service.py", line 123, in destroy
+[navigation_guard.py-7]     self.__service.destroy_when_not_in_use()
+[navigation_guard.py-7] KeyboardInterrupt
+[bt_navigator-4] [INFO] [1796933247.852946765] [bt_navigator]: Cleaning up
+[obstacle_mapping.py-6] Traceback (most recent call last):
+[obstacle_mapping.py-6]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/obstacle_mapping.py", line 404, in <module>
+[obstacle_mapping.py-6]     main()
+[obstacle_mapping.py-6]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/obstacle_mapping.py", line 398, in main
+[obstacle_mapping.py-6]     node.destroy_node()
+[obstacle_mapping.py-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1958, in destroy_node
+[obstacle_mapping.py-6]     self.destroy_subscription(self._subscriptions[0])
+[obstacle_mapping.py-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1854, in destroy_subscription
+[navigation_gateway.py-8] Traceback (most recent call last):
+[navigation_gateway.py-8]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/navigation_gateway.py", line 201, in <module>
+[navigation_gateway.py-8]     main()
+[navigation_gateway.py-8]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/navigation_gateway.py", line 195, in main
+[navigation_gateway.py-8]     node.destroy_node()
+[navigation_gateway.py-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1956, in destroy_node
+[navigation_gateway.py-8]     self.destroy_publisher(self._publishers[0])
+[navigation_gateway.py-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1836, in destroy_publisher
+[navigation_gateway.py-8]     publisher.destroy()
+[navigation_gateway.py-8]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 105, in destroy
+[navigation_gateway.py-8]     self.__publisher.destroy_when_not_in_use()
+[navigation_gateway.py-8] KeyboardInterrupt
+[obstacle_mapping.py-6]     subscription.destroy()
+[obstacle_mapping.py-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/subscription.py", line 101, in destroy
+[obstacle_mapping.py-6]     self.handle.destroy_when_not_in_use()
+[obstacle_mapping.py-6] KeyboardInterrupt
+[behavior_server-3] [INFO] [1796933247.873061444] [behavior_server]: Cleaning up
+[behavior_server-3] [INFO] [1796933247.874081633] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[behavior_server-3] [INFO] [1796933247.874495035] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-1] [INFO] [1796933247.971055505] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[behavior_server-3] [INFO] [1796933247.976602320] [behavior_server]: Destroying
+[controller_server-1] [INFO] [1796933247.981528675] [controller_server]: Cleaning up
+[controller_server-1] [INFO] [1796933248.067649537] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-1] [INFO] [1796933248.068024058] [local_costmap.local_costmap]: Cleaning up
+[bt_navigator-4] [INFO] [1796933248.077156457] [bt_navigator]: Completed Cleaning up
+[bt_navigator-4] [INFO] [1796933248.077200460] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[bt_navigator-4] [INFO] [1796933248.077381544] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-5] [INFO] [1796933248.077958558] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-5] [INFO] [1796933248.173132039] [lifecycle_manager_sensor_navigation]: Destroying lifecycle_manager_sensor_navigation
+[planner_server-2] [INFO] [1796933248.174786857] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1796933248.174837470] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[bt_navigator-4] [INFO] [1796933248.175524063] [bt_navigator]: Destroying
+[planner_server-2] [INFO] [1796933248.267466365] [planner_server]: Cleaning up
+[planner_server-2] [INFO] [1796933248.276051245] [global_costmap.global_costmap]: Cleaning up
+[controller_server-1] [INFO] [1796933248.276689180] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-1] [INFO] [1796933248.369225519] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-2] [INFO] [1796933248.373674194] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-2] [INFO] [1796933248.373906532] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[controller_server-1] [INFO] [1796933248.376017441] [local_costmap.local_costmap]: Destroying
+[INFO] [behavior_server-3]: process has finished cleanly [pid 1809395]
+[INFO] [lifecycle_manager-5]: process has finished cleanly [pid 1809397]
+[planner_server-2] [INFO] [1796933248.474906247] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[controller_server-1] [INFO] [1796933248.475268947] [controller_server]: Destroying
+[planner_server-2] [INFO] [1796933248.475445315] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-2] [INFO] [1796933248.477224673] [global_costmap.global_costmap]: Destroying
+[INFO] [bt_navigator-4]: process has finished cleanly [pid 1809396]
+[planner_server-2] [INFO] [1796933248.571102124] [planner_server]: Destroying
+[ERROR] [navigation_guard.py-7]: process has died [pid 1809399, exit code -2, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/navigation_guard.py --ros-args --params-file /tmp/launch_params_d7c6hxau'].
+[ERROR] [obstacle_mapping.py-6]: process has died [pid 1809398, exit code -2, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/obstacle_mapping.py --ros-args --params-file /tmp/launch_params_jl78yhvy --params-file /tmp/launch_params_5m3umt1t'].
+[ERROR] [navigation_gateway.py-8]: process has died [pid 1809400, exit code -2, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/navigation_gateway.py --ros-args --params-file /tmp/launch_params_1j4eycwh'].
+[INFO] [controller_server-1]: process has finished cleanly [pid 1809393]
+[INFO] [planner_server-2]: process has finished cleanly [pid 1809394]

@@ -69,6 +69,43 @@ class TestGateway(unittest.TestCase):
         node.downstream.cancel_goal_async.assert_called_once()
         self.assertTrue(node.interrupted)
 
+    def test_short_frame_gap_holds_action_but_long_gap_cancels(self):
+        node = self.make()
+        node.active = NS(is_cancel_requested=False)
+        node.downstream = Mock()
+        node.cancel_sent = False
+        node.localization = {
+            "usable": False,
+            "reason": "Aligned; scale frozen",
+            "accepted_visual_age_ros_s": 0.7,
+            "visual_received_age_wall_s": 0.8,
+            "stella": {"state": "Tracking", "pose_valid": True},
+            "map_stability": {"ready": True},
+        }
+        # New goals remain rejected during the gap; no freshness is fabricated.
+        self.assertEqual(node.accept(None), GoalResponse.REJECT)
+        node.monitor()
+        node.downstream.cancel_goal_async.assert_not_called()
+        node.gap_started -= 1.1
+        node.monitor()
+        node.downstream.cancel_goal_async.assert_called_once()
+
+    def test_rejected_pose_never_gets_frame_gap_grace(self):
+        node = self.make()
+        node.active = NS(is_cancel_requested=False)
+        node.downstream = Mock()
+        node.cancel_sent = False
+        node.localization = {
+            "usable": False,
+            "reason": "Visual jump >0.75 m",
+            "accepted_visual_age_ros_s": 0.7,
+            "visual_received_age_wall_s": 0.8,
+            "stella": {"state": "Tracking", "pose_valid": True},
+            "map_stability": {"ready": True},
+        }
+        node.monitor()
+        node.downstream.cancel_goal_async.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

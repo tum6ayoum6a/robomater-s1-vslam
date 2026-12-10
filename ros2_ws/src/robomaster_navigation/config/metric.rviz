@@ -94,6 +94,21 @@ Visualization Manager:
       Value: /plan
       Reliability Policy: Reliable
       Depth: 1
+  - Class: rviz_default_plugins/Image
+    Name: Camera floor evidence
+    Enabled: true
+    Topic:
+      Value: /perception/floor_mask
+      Reliability Policy: Best Effort
+      Durability Policy: Volatile
+      Depth: 1
+  - Class: rviz_default_plugins/Image
+    Name: Relative depth (not metres)
+    Enabled: false
+    Topic:
+      Value: /perception/depth_debug
+      Reliability Policy: Best Effort
+      Depth: 1
   Tools:
   - Class: rviz_default_plugins/SetGoal
     Topic: /goal_pose

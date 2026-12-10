@@ -22,6 +22,17 @@ for demo_arg in "$@"; do
   esac
 done
 set -- "${demo_args[@]}"
+demo_navigation=false
+demo_camera_map=true
+for demo_arg in "$@"; do
+  case "$demo_arg" in
+    navigation:=*) demo_navigation=${demo_arg#navigation:=} ;;
+    camera_map:=*) demo_camera_map=${demo_arg#camera_map:=} ;;
+  esac
+done
+if [[ "${demo_navigation,,}" == true && "${demo_camera_map,,}" == true ]]; then
+  /usr/bin/python3 "$ros_workspace_root/tools/setup_camera_map.py"
+fi
 if [[ "$demo_vslam" == true ]]; then
   if [[ ! -f assets/orb_vocab.fbow ]]; then
     echo "Missing assets/orb_vocab.fbow; see ros2_ws/README.md" >&2

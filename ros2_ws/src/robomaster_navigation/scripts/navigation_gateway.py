@@ -99,6 +99,33 @@ class Gateway(Node):
         if self.active is None or self.downstream is None or self.cancel_sent:
             return
         reason = self.unavailable()
+        # The velocity guard stops immediately on an unusable status. Preserve
+        # the *active action* briefly during a bounded inter-frame gap only;
+        # do not turn one delayed pose into cancellation of the entire route.
+        # Lost/rejected poses, map revisions and user cancellation bypass this.
+        data = self.localization
+        age = data.get("accepted_visual_age_ros_s")
+        wall_age = data.get("visual_received_age_wall_s")
+        short_gap = (
+            reason
+            and not self.active.is_cancel_requested
+            and time.monotonic() - self.status_wall < 1.0
+            and data.get("reason", "").startswith("Aligned;")
+            and data.get("stella", {}).get("state") == "Tracking"
+            and data.get("stella", {}).get("pose_valid", False)
+            and data.get("map_stability", {}).get("ready", False)
+            and age is not None
+            and 0.5 <= age < 1.5
+            and wall_age is not None
+            and wall_age < 2.0
+        )
+        if short_gap:
+            if getattr(self, "gap_started", None) is None:
+                self.gap_started = time.monotonic()
+            if time.monotonic() - self.gap_started < 1.0:
+                return
+        else:
+            self.gap_started = None
         if reason or self.active.is_cancel_requested:
             self.interrupted = bool(reason)
             self.cancel_sent = True
@@ -107,6 +134,7 @@ class Gateway(Node):
 
     async def execute(self, handle):
         self.active = handle
+        self.gap_started = None
         self.cancel_sent = self.interrupted = False
         result = NavigateToPose.Result()
         try:

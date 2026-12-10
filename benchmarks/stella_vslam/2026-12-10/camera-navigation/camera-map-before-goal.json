@@ -1,0 +1,109 @@
+{
+  "localization": {
+    "updated_unix_s": 1796933072.085863,
+    "aligned": true,
+    "usable": true,
+    "accepted_visual_age_ros_s": 0.060000000000016485,
+    "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+    "pairs": 34,
+    "calibration_source": "optimized_frame_trajectory",
+    "optimized_trajectory_stamp_s": 23.694,
+    "visual_age_wall_s": 0.040705245002754964,
+    "scale_to_m": 1.663070411682108,
+    "fit_rmse_m": 0.004026473928012794,
+    "inliers": 34,
+    "stage": "ready",
+    "hint": "Metric cloud ready (wheel-anchored scale)",
+    "rgb_messages": 450,
+    "odometry_messages": 3175,
+    "visual_pose_messages": 386,
+    "raw_points": 994,
+    "filtered_points": 848,
+    "metric_points": 690,
+    "stella": {
+      "state": "Tracking",
+      "keypoints": 1125,
+      "processed_frames": 436,
+      "pose_valid": true,
+      "input_age_ros_s": 0.024
+    },
+    "heading": {
+      "enabled": true,
+      "imu_odom_yaw_rad": 5.533658420375787e-09,
+      "visual_yaw_rad": -0.012478325546414724,
+      "fused_yaw_rad": -0.01254139217527364,
+      "visual_innovation_deg": 0.0036214012553896138,
+      "yaw_accepted": true,
+      "rejected": 0,
+      "raw_map_odom_yaw_rad": -0.012478331080073145
+    },
+    "map_revision": 0,
+    "map_anchors": {
+      "state": "anchors consistent",
+      "common_ids": 443,
+      "median_shift_m": 0.014999201800335631
+    },
+    "map_rebases": 0,
+    "relocalization_requests": 0,
+    "relocalization_status": "not requested",
+    "metric_filter": {
+      "input": 848,
+      "output": 690,
+      "min_observations": 3,
+      "radius_m": 0.15,
+      "min_neighbors": 3
+    },
+    "pose_innovation": {
+      "translation_m": 0.0006949381590383848,
+      "yaw_deg": 0.003624282739369162
+    },
+    "first_fault": null,
+    "visual_received_age_wall_s": 0.041701680995174684,
+    "visual_input_age_ros_s": 0.060000000000016485,
+    "map_stability": {
+      "common_ids": 443,
+      "median_shift_m": 0.014999201800335631,
+      "rigid_yaw_deg": -0.08245363904837455,
+      "ready": true,
+      "stable_snapshots": 111,
+      "reason": "stable"
+    }
+  },
+  "bootstrap": "done",
+  "test_odom_xy": [
+    -0.6600984987099511,
+    0.1185378264805688
+  ],
+  "depth": {
+    "state": "ready",
+    "device": "cuda",
+    "processed": 238,
+    "input_age_ros_s": 0.13000000000000966,
+    "inference_wall_ms": 38.23660900525283,
+    "received_frames": 459,
+    "queue_capacity": 1,
+    "updated_unix_s": 1796933071.8243504
+  },
+  "test_stage": "survey 1, waypoint 7",
+  "floor": {
+    "state": "ready",
+    "fit": {
+      "a": 0.19078133398205172,
+      "b": 0.19251287747275708,
+      "inliers": 48,
+      "candidates": 67,
+      "rmse_m": 0.10768105494844273,
+      "relative_error": 0.047778802350010446,
+      "image_regions": 5,
+      "source": "slam_floor_rays_and_known_ground_plane"
+    },
+    "floor_pixels": 13776,
+    "visible_ground_cells": 684,
+    "candidate_cells": 100,
+    "obstructed_cells": 88,
+    "confirmed_camera_cells": 1353,
+    "camera_range_m": 2.0,
+    "updated_unix_s": 1796933071.8918393,
+    "map_revision": 0
+  }
+}

@@ -1,0 +1,5 @@
+# Optional camera-floor mapping only; use a ROS-compatible Python 3.12 environment.
+# Install torch/torchvision for your CUDA driver (or CPU) first, then this file.
+transformers>=4.56,<5
+safetensors>=0.5,<1
+Pillow>=10,<13

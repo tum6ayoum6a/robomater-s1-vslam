@@ -1,0 +1,121 @@
+Running as unit: robomaster-limited-1000.scope; invocation ID: 86484943047740a3a5b77c05106b2c16
+Starting >>> robomaster_description
+-- Install configuration: ""
+-- Execute custom install script
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/urdf/robomaster.urdf
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/models/robomaster/model.config
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/models/robomaster/model.sdf
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/tools/__pycache__/generate_model.cpython-312.pyc
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/tools/generate_model.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/ament_index/resource_index/package_run_dependencies/robomaster_description
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/ament_index/resource_index/parent_prefix_path/robomaster_description
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/environment/ament_prefix_path.sh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/environment/ament_prefix_path.dsv
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/environment/path.sh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/environment/path.dsv
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/local_setup.bash
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/local_setup.sh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/local_setup.zsh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/local_setup.dsv
+-- Symlinking: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/package.dsv
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/ament_index/resource_index/packages/robomaster_description
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/cmake/robomaster_descriptionConfig.cmake
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/cmake/robomaster_descriptionConfig-version.cmake
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/package.xml
+Finished <<< robomaster_description [0.12s]
+Starting >>> robomaster_sim
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/launch/__pycache__/sim.launch.cpython-312.pyc
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/launch/sim.launch.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/worlds/room.sdf
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/config/bridge.yaml
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/config/bridge_localization.yaml
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/config/gazebo_gui.config
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/tof_range.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/sim_control.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/check_sim.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/drive_square.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/ament_index/resource_index/package_run_dependencies/robomaster_sim
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/ament_index/resource_index/parent_prefix_path/robomaster_sim
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/environment/ament_prefix_path.sh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/environment/ament_prefix_path.dsv
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/environment/path.sh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/environment/path.dsv
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/local_setup.bash
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/local_setup.sh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/local_setup.zsh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/local_setup.dsv
+-- Symlinking: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/package.dsv
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/ament_index/resource_index/packages/robomaster_sim
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/cmake/robomaster_simConfig.cmake
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/cmake/robomaster_simConfig-version.cmake
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/package.xml
+Finished <<< robomaster_sim [0.08s]
+Starting >>> robomaster_navigation
+-- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Configuring done (0.3s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/build/robomaster_navigation
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/launch/__pycache__/demo.launch.cpython-312.pyc
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/launch/__pycache__/diagnostic_navigation.launch.cpython-312.pyc
+-- Symlinking: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/launch/__pycache__/localization.launch.cpython-312.pyc
+-- Symlinking: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/launch/__pycache__/sensor_navigation.launch.cpython-312.pyc
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/launch/__pycache__/stella.launch.cpython-312.pyc
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/launch/demo.launch.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/launch/diagnostic_navigation.launch.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/launch/localization.launch.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/launch/sensor_navigation.launch.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/launch/stella.launch.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/camera_mask.png
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/demo.rviz
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/diagnostic_lidar_slam.yaml
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/heading_fusion.yaml
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/known_space.xml
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/landmark_filter.yaml
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/local_ekf.yaml
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/metric.rviz
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/nav2.yaml
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/sensor_nav2.yaml
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/stella_camera.yaml
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/vslam.rviz
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/obstacle_grid.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/obstacle_mapping.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/navigation_guard.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/navigation_gateway.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/bootstrap_slam.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/localization_status.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/localization_inputs.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/metric_alignment.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/similarity.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/heading_fusion.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/map_stability.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/map_anchors.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/metric_filter.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/floor_geometry.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/model_assets.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/relative_depth.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/landmark_filter.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/check_navigation.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/check_stella.py
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/ament_index/resource_index/package_run_dependencies/robomaster_navigation
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/ament_index/resource_index/parent_prefix_path/robomaster_navigation
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/environment/ament_prefix_path.sh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/environment/ament_prefix_path.dsv
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/environment/path.sh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/environment/path.dsv
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/local_setup.bash
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/local_setup.sh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/local_setup.zsh
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/local_setup.dsv
+-- Symlinking: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/package.dsv
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/ament_index/resource_index/packages/robomaster_navigation
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/cmake/robomaster_navigationConfig.cmake
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/cmake/robomaster_navigationConfig-version.cmake
+-- Up-to-date symlink: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/package.xml
+Finished <<< robomaster_navigation [0.36s]
+
+Summary: 3 packages finished [0.69s]

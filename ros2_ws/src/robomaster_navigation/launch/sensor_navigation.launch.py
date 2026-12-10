@@ -1,8 +1,12 @@
 """Sensor-only mapping and minimal Nav2 stack; no map server, AMCL or scan."""
 
+import os
+from pathlib import Path
+
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, EmitEvent, RegisterEventHandler
+from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
 from launch.events import Shutdown
 from launch.substitutions import LaunchConfiguration
@@ -68,7 +72,17 @@ def generate_launch_description():
         node = Node(
             package="robomaster_navigation",
             executable=name,
-            parameters=[{"use_sim_time": LaunchConfiguration("use_sim_time")}],
+            parameters=[{"use_sim_time": LaunchConfiguration("use_sim_time")}]
+            + (
+                [
+                    {
+                        "camera_map_enabled": LaunchConfiguration("camera_map"),
+                        "camera_mask": share + "/config/camera_mask.png",
+                    }
+                ]
+                if name == "obstacle_mapping.py"
+                else []
+            ),
             output="screen",
         )
         nodes.extend(
@@ -86,4 +100,38 @@ def generate_launch_description():
                 ),
             ]
         )
-    return LaunchDescription([DeclareLaunchArgument("use_sim_time", default_value="true")] + nodes)
+    nodes.append(
+        Node(
+            package="robomaster_navigation",
+            executable="relative_depth.py",
+            prefix=LaunchConfiguration("perception_python"),
+            parameters=[
+                {
+                    "use_sim_time": LaunchConfiguration("use_sim_time"),
+                    "model_path": LaunchConfiguration("floor_model"),
+                    "device": LaunchConfiguration("perception_device"),
+                }
+            ],
+            condition=IfCondition(LaunchConfiguration("camera_map")),
+            output="screen",
+        )
+    )
+    return LaunchDescription(
+        [
+            DeclareLaunchArgument("use_sim_time", default_value="true"),
+            DeclareLaunchArgument("camera_map", default_value="false"),
+            DeclareLaunchArgument(
+                "floor_model",
+                default_value=os.environ.get(
+                    "ROBOMASTER_FLOOR_MODEL",
+                    str(Path.cwd() / "ros2_ws/assets/depth-anything-small"),
+                ),
+            ),
+            DeclareLaunchArgument("perception_device", default_value="auto"),
+            DeclareLaunchArgument(
+                "perception_python",
+                default_value=os.environ.get("ROBOMASTER_PERCEPTION_PYTHON", "/usr/bin/python3"),
+            ),
+        ]
+        + nodes
+    )

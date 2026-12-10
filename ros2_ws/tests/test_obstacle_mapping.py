@@ -7,6 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace as NS
 from unittest.mock import Mock
 
+from builtin_interfaces.msg import Time as TimeMessage
 from std_msgs.msg import String
 from tf2_ros import TransformException
 
@@ -16,6 +17,41 @@ from obstacle_mapping import Mapping
 
 
 class TestPendingTransforms(unittest.TestCase):
+    def test_waiting_frame_reports_existing_confirmed_map(self):
+        grid = ObstacleGrid(size=2.0)
+        grid.camera_votes[5, 5] = 2
+        publisher = Mock()
+        state = NS(
+            grid=grid,
+            map_revision=3,
+            floor_status=publisher,
+            last_floor_reason="temporary rejection",
+            get_logger=lambda: Mock(),
+        )
+        Mapping.floor_report(state, state="waiting", reason="temporary rejection")
+        data = json.loads(publisher.publish.call_args.args[0].data)
+        self.assertEqual(data["confirmed_camera_cells"], 1)
+        self.assertEqual(data["map_revision"], 3)
+
+    def test_navigation_map_blocks_unknown_without_changing_display_map(self):
+        raw, navigation = [], []
+        grid = ObstacleGrid(size=2.0)
+        grid.footprint(0, 0, 0)
+        grid.tof[0, 0] = True
+        state = NS(
+            floor_z=-0.115,
+            grid=grid,
+            get_clock=lambda: NS(now=lambda: NS(to_msg=lambda: TimeMessage())),
+            pub=NS(publish=lambda msg: raw.extend(msg.data)),
+            navigation_map=NS(publish=lambda msg: navigation.extend(msg.data)),
+        )
+        Mapping.publish(state)
+        self.assertIn(-1, raw)
+        self.assertNotIn(-1, navigation)
+        self.assertEqual(raw.count(0), navigation.count(0))
+        self.assertEqual(navigation[0], 100)
+        self.assertEqual(navigation.count(100), raw.count(100) + raw.count(-1))
+
     def test_future_tf_is_retried_not_dropped(self):
         message = NS(header=NS(frame_id="tof_link", stamp=None))
         received = []
