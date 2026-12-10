@@ -9,6 +9,7 @@ import os
 import signal
 import subprocess
 import time
+from collections import Counter, deque
 from pathlib import Path
 
 import numpy as np
@@ -30,6 +31,14 @@ class Check(Node):
         self.localization = {}
         self.bootstrap = ""
         self.guard = ""
+        self.guard_reasons = Counter()
+        self.commands = deque(maxlen=3000)
+        self.create_subscription(
+            Twist, "/navigation/cmd_vel", lambda msg: self.record_command("nav", msg), 10
+        )
+        self.create_subscription(
+            Twist, "/cmd_vel", lambda msg: self.record_command("output", msg), 10
+        )
         self.map = None
         self.odom = None
         self.create_subscription(String, "/localization/status", self.status, qos)
@@ -48,6 +57,10 @@ class Check(Node):
 
     def gate(self, msg):
         self.guard = msg.data
+        self.guard_reasons[msg.data] += 1
+
+    def record_command(self, source, msg):
+        self.commands.append([time.monotonic(), source, msg.linear.x, msg.linear.y, msg.angular.z])
 
     def grid(self, msg):
         self.map = msg
@@ -208,6 +221,8 @@ def main():
         report["wall_s"] = time.monotonic() - start
         report["last_localization"] = node.localization
         report["last_guard"] = node.guard
+        report["guard_reasons"] = dict(node.guard_reasons)
+        (output / "commands.json").write_text(json.dumps(list(node.commands)) + "\n")
         report["bootstrap"] = node.bootstrap
         (output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
         os.killpg(process.pid, signal.SIGINT)

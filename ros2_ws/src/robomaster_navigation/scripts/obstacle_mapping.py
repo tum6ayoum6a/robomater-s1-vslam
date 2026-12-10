@@ -51,7 +51,7 @@ class Mapping(Node):
         self.create_subscription(PointCloud2, "/localization/landmarks_metric", self.cloud, qos)
         self.create_service(Trigger, "/obstacles/save_map", self.save)
         self.create_service(Trigger, "/obstacles/reset_map", self.reset)
-        self.create_timer(1.0, self.publish)
+        self.create_timer(1.0, self.publish, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.create_timer(0.05, self.drain, clock=Clock(clock_type=ClockType.STEADY_TIME))
 
     def drain(self):

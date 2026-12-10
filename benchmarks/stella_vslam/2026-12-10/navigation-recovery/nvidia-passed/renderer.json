@@ -1,0 +1,12 @@
+{
+  "requested": "nvidia",
+  "selected": "gpu",
+  "backend": "nvidia",
+  "renderer": "NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2",
+  "attempts": [
+    {
+      "backend": "nvidia",
+      "renderer": "NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2"
+    }
+  ]
+}
