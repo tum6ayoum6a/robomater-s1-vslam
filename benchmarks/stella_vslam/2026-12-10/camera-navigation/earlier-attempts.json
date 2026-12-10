@@ -1,0 +1,52 @@
+[
+  {
+    "attempt": "controller-unknown-and-frame",
+    "passed": false,
+    "error": "Nav2 failed: nav2_msgs.action.NavigateToPose_GetResult_Response(status=6, result=nav2_msgs.action.NavigateToPose_Result(error_code=102, error_msg='Nav2 failed (error_code=102); inspect controller/planner diagnostics'))"
+  },
+  {
+    "attempt": "early-initialization",
+    "passed": false,
+    "error": "no camera-mapped footprint-clear goal ahead of traversed area"
+  },
+  {
+    "attempt": "fixture-waiting-counter",
+    "passed": false,
+    "error": "camera survey did not settle: [{\"revision_before\": 0, \"revision_after\": 0, \"confirmed_cells\": 0}, {\"revision_before\": 0, \"revision_after\": 0, \"confirmed_cells\": 0}, {\"revision_before\": 0, \"revision_after\": 0, \"confirmed_cells\": 0}]"
+  },
+  {
+    "attempt": "frame-gap-cancel",
+    "passed": false,
+    "error": "Nav2 failed: nav2_msgs.action.NavigateToPose_GetResult_Response(status=6, result=nav2_msgs.action.NavigateToPose_Result(error_code=0, error_msg='Navigation stopped: localization unavailable'))"
+  },
+  {
+    "attempt": "future-tf-18ms",
+    "passed": false,
+    "error": "Nav2 failed: nav2_msgs.action.NavigateToPose_GetResult_Response(status=6, result=nav2_msgs.action.NavigateToPose_Result(error_code=102, error_msg='Nav2 failed (error_code=102); inspect controller/planner diagnostics'))"
+  },
+  {
+    "attempt": "landmark-height-noise",
+    "passed": false,
+    "error": "timeout"
+  },
+  {
+    "attempt": "narrow-start-clearance",
+    "passed": false,
+    "error": "no camera-mapped footprint-clear goal ahead of traversed area"
+  },
+  {
+    "attempt": "revision-needs-new-views",
+    "passed": false,
+    "error": "timeout"
+  },
+  {
+    "attempt": "uncertain-pixels-erased-floor",
+    "passed": false,
+    "error": "no camera-mapped footprint-clear goal ahead of traversed area"
+  },
+  {
+    "attempt": "unknown-neck-too-narrow",
+    "passed": false,
+    "error": "Nav2 failed: nav2_msgs.action.NavigateToPose_GetResult_Response(status=6, result=nav2_msgs.action.NavigateToPose_Result(error_code=208, error_msg='Nav2 failed (error_code=208); inspect controller/planner diagnostics'))"
+  }
+]

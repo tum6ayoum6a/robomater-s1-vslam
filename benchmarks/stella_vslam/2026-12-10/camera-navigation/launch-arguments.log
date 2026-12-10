@@ -1,0 +1,65 @@
+Camera map model verified: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/assets/depth-anything-small
+assets/orb_vocab.fbow: OK
+OpenGL: {"requested": "auto", "selected": "gpu", "backend": "nvidia", "renderer": "NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2", "attempts": [{"backend": "nvidia", "renderer": "NVIDIA GeForce RTX 3050 6GB Laptop GPU/PCIe/SSE2"}]}
+Running as unit: robomaster-limited-1000.scope; invocation ID: fb1a19bf0dad470f9fdd861a9f085196
+Arguments (pass arguments as '<name>:=<value>'):
+
+    'navigation':
+        no description given
+        (default: 'false')
+
+    'camera_map':
+        no description given
+        (default: 'true')
+
+    'perception_device':
+        no description given
+        (default: 'auto')
+
+    'vslam':
+        no description given
+        (default: 'false')
+
+    'metric':
+        no description given
+        (default: 'false')
+
+    'bootstrap':
+        no description given
+        (default: 'false')
+
+    'vocab':
+        no description given
+        (default: '')
+
+    'gui':
+        no description given
+        (default: 'false')
+
+    'rviz':
+        no description given
+        (default: 'true')
+
+    'software_rendering':
+        no description given
+        (default: 'false')
+
+    'use_sim_time':
+        no description given
+        (default: 'true')
+
+    'floor_model':
+        no description given
+        (default: '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/assets/depth-anything-small')
+
+    'perception_python':
+        no description given
+        (default: '/usr/bin/python3')
+
+    'log_level':
+        no description given
+        (default: 'info')
+
+    'mask':
+        no description given
+        (default: '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/camera_mask.png')

@@ -1,0 +1,12 @@
+{
+  "ros_unit_tests": 59,
+  "ros_unit_passed": true,
+  "workspace_packages_built": 3,
+  "native_stella_wrapper_build_passed": true,
+  "ruff_passed": true,
+  "shell_syntax_passed": true,
+  "canonical_launch_arguments_passed": true,
+  "runtime_source_fingerprint_matches": true,
+  "gazebo_camera_nav_rviz_passed": true,
+  "synthetic_sensor_navigation_passed": true
+}

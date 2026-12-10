@@ -1,0 +1,594 @@
+[INFO] [launch]: All log files can be found below /home/nikifor/Projects/robomater-s1-vslam/artifacts/ros_logs/2026-12-10-23-02-07-089417-nikifor-NP5x-60-7x-RNx1-1803359
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gz-1]: process started with pid [1803362]
+[INFO] [parameter_bridge-2]: process started with pid [1803363]
+[INFO] [robot_state_publisher-3]: process started with pid [1803364]
+[INFO] [tof_range.py-4]: process started with pid [1803365]
+[INFO] [sim_control.py-5]: process started with pid [1803366]
+[INFO] [controller_server-6]: process started with pid [1803367]
+[INFO] [planner_server-7]: process started with pid [1803370]
+[INFO] [behavior_server-8]: process started with pid [1803371]
+[INFO] [bt_navigator-9]: process started with pid [1803372]
+[INFO] [lifecycle_manager-10]: process started with pid [1803373]
+[INFO] [obstacle_mapping.py-11]: process started with pid [1803376]
+[INFO] [navigation_guard.py-12]: process started with pid [1803377]
+[INFO] [navigation_gateway.py-13]: process started with pid [1803378]
+[INFO] [python3-14]: process started with pid [1803379]
+[INFO] [landmark_filter.py-15]: process started with pid [1803380]
+[INFO] [run_slam-16]: process started with pid [1803387]
+[INFO] [localization_inputs.py-17]: process started with pid [1803389]
+[INFO] [ekf_node-18]: process started with pid [1803395]
+[INFO] [metric_alignment.py-19]: process started with pid [1803396]
+[INFO] [bootstrap_slam.py-20]: process started with pid [1803400]
+[INFO] [rviz2-21]: process started with pid [1803401]
+[robot_state_publisher-3] [WARN] [1796932927.305249788] [kdl_parser]: The root link base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.
+[robot_state_publisher-3] [INFO] [1796932927.305358273] [robot_state_publisher]: Robot initialized
+[controller_server-6] [INFO] [1796932927.344916883] [controller_server]: 
+[controller_server-6] 	controller_server lifecycle node launched. 
+[controller_server-6] 	Waiting on external lifecycle transitions to activate
+[controller_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-6] [INFO] [1796932927.350760702] [controller_server]: Creating controller server
+[controller_server-6] [INFO] [1796932927.364332625] [local_costmap.local_costmap]: 
+[controller_server-6] 	local_costmap lifecycle node launched. 
+[controller_server-6] 	Waiting on external lifecycle transitions to activate
+[controller_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-6] [INFO] [1796932927.364637879] [local_costmap.local_costmap]: Creating Costmap
+[planner_server-7] [INFO] [1796932927.482678603] [planner_server]: 
+[planner_server-7] 	planner_server lifecycle node launched. 
+[planner_server-7] 	Waiting on external lifecycle transitions to activate
+[planner_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-10] [INFO] [1796932927.482763036] [lifecycle_manager_sensor_navigation]: Creating
+[planner_server-7] [INFO] [1796932927.485144487] [planner_server]: Creating
+[lifecycle_manager-10] [INFO] [1796932927.507037063] [lifecycle_manager_sensor_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-7] [INFO] [1796932927.544575483] [global_costmap.global_costmap]: 
+[planner_server-7] 	global_costmap lifecycle node launched. 
+[planner_server-7] 	Waiting on external lifecycle transitions to activate
+[planner_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-7] [INFO] [1796932927.545236335] [global_costmap.global_costmap]: Creating Costmap
+[run_slam-16] [2026-12-10 23:02:07.824] [I] config file loaded: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/stella_camera.yaml
+[run_slam-16] [2026-12-10 23:02:07.824] [I] 
+[run_slam-16] original version of OpenVSLAM,
+[run_slam-16] Copyright (C) 2019,
+[run_slam-16] National Institute of Advanced Industrial Science and Technology (AIST)
+[run_slam-16] All rights reserved.
+[run_slam-16] stella_vslam (the changes after forking from OpenVSLAM),
+[run_slam-16] Copyright (C) 2022, stella-cv, All rights reserved.
+[run_slam-16] 
+[run_slam-16] This is free software,
+[run_slam-16] and you are welcome to redistribute it under certain conditions.
+[run_slam-16] See the LICENSE file.
+[run_slam-16] 
+[run_slam-16] Camera:
+[run_slam-16]   name: Gazebo RoboMaster 640x480
+[run_slam-16]   setup: monocular
+[run_slam-16]   model: perspective
+[run_slam-16]   fx: 467.742703
+[run_slam-16]   fy: 467.742703
+[run_slam-16]   cx: 320.0
+[run_slam-16]   cy: 240.0
+[run_slam-16]   k1: 0.0
+[run_slam-16]   k2: 0.0
+[run_slam-16]   p1: 0.0
+[run_slam-16]   p2: 0.0
+[run_slam-16]   k3: 0.0
+[run_slam-16]   fps: 15.0
+[run_slam-16]   cols: 640
+[run_slam-16]   rows: 480
+[run_slam-16]   color_order: RGB
+[run_slam-16] Preprocessing:
+[run_slam-16]   min_size: 480
+[run_slam-16] Feature:
+[run_slam-16]   name: simulation ORB
+[run_slam-16]   scale_factor: 1.2
+[run_slam-16]   num_levels: 8
+[run_slam-16]   ini_fast_threshold: 12
+[run_slam-16]   min_fast_threshold: 5
+[run_slam-16] Mapping:
+[run_slam-16]   baseline_dist_thr_ratio: 0.02
+[run_slam-16]   redundant_obs_ratio_thr: 0.9
+[run_slam-16]   num_covisibilities_for_landmark_generation: 10
+[run_slam-16]   num_covisibilities_for_landmark_fusion: 10
+[run_slam-16] 
+[run_slam-16] [2026-12-10 23:02:07.824] [I] loading ORB vocabulary: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/assets/orb_vocab.fbow
+[run_slam-16] [2026-12-10 23:02:07.915] [I] load orb_params "simulation ORB"
+[run_slam-16] [2026-12-10 23:02:07.915] [I] startup SLAM system
+[run_slam-16] [2026-12-10 23:02:07.917] [I] start mapping module
+[run_slam-16] [2026-12-10 23:02:07.917] [I] start global optimization module
+[behavior_server-8] [INFO] [1796932928.557753170] [behavior_server]: 
+[behavior_server-8] 	behavior_server lifecycle node launched. 
+[behavior_server-8] 	Waiting on external lifecycle transitions to activate
+[behavior_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-10] [INFO] [1796932928.591421775] [lifecycle_manager_sensor_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-10] [INFO] [1796932928.591458972] [lifecycle_manager_sensor_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-6] [INFO] [1796932928.591984868] [controller_server]: Configuring controller interface
+[controller_server-6] [INFO] [1796932928.592002015] [controller_server]: getting progress checker plugins..
+[controller_server-6] [INFO] [1796932928.593901827] [controller_server]: getting goal checker plugins..
+[controller_server-6] [INFO] [1796932928.594191077] [controller_server]: Controller frequency set to 5.0000Hz
+[controller_server-6] [INFO] [1796932928.594227513] [local_costmap.local_costmap]: Configuring
+[run_slam-16] [INFO] [1796932928.595465553] [visual_slam]: ORB exclusion mask loaded: /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/camera_mask.png (640x480)
+[bt_navigator-9] [INFO] [1796932928.597168246] [bt_navigator]: 
+[bt_navigator-9] 	bt_navigator lifecycle node launched. 
+[bt_navigator-9] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-9] [INFO] [1796932928.600989248] [bt_navigator]: Creating
+[ekf_node-18] [INFO] [1796932928.604134509] [ekf_local]: Waiting for clock to start...
+[controller_server-6] [INFO] [1796932928.632910830] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-6] [INFO] [1796932928.643710586] [local_costmap.local_costmap]: Subscribing to the map topic (/navigation/map) with transient local durability
+[controller_server-6] [INFO] [1796932928.648994754] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-6] [INFO] [1796932928.649979838] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-6] [INFO] [1796932928.658669395] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-6] [INFO] [1796932928.741843441] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-6] [INFO] [1796932928.743271407] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-6] [INFO] [1796932928.744066539] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-6] [INFO] [1796932928.745529195] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-6] [INFO] [1796932928.754002595] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-6] [INFO] [1796932928.756335477] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-6] [INFO] [1796932928.757460894] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-6] [INFO] [1796932928.757485537] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-6] [INFO] [1796932928.757677405] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-6] [INFO] [1796932928.757688314] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-6] [INFO] [1796932928.757774409] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-6] [INFO] [1796932928.757779133] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-6] [INFO] [1796932928.757864173] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[controller_server-6] [INFO] [1796932928.757871284] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-6] [INFO] [1796932928.757997427] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-6] [INFO] [1796932928.758003153] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-6] [INFO] [1796932928.758082438] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-6] [INFO] [1796932928.758198932] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-6] [INFO] [1796932928.758204551] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-6] [INFO] [1796932928.758269660] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-6] [INFO] [1796932928.758273826] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-6] [INFO] [1796932928.766552966] [controller_server]: Optimizer reset
+[controller_server-6] [INFO] [1796932928.783826555] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-6] [INFO] [1796932928.783855930] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-10] [INFO] [1796932928.817652169] [lifecycle_manager_sensor_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-7] [INFO] [1796932928.817919218] [planner_server]: Configuring
+[planner_server-7] [INFO] [1796932928.817945676] [global_costmap.global_costmap]: Configuring
+[planner_server-7] [INFO] [1796932928.847714079] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-7] [INFO] [1796932928.863562763] [global_costmap.global_costmap]: Subscribing to the map topic (/navigation/map) with transient local durability
+[planner_server-7] [INFO] [1796932928.871777788] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-7] [INFO] [1796932928.871812859] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-7] [INFO] [1796932928.873791467] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-7] [INFO] [1796932928.955935555] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-7] [INFO] [1796932928.955975632] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1796932928.965187944] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-10] [INFO] [1796932929.016743535] [lifecycle_manager_sensor_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-8] [INFO] [1796932929.017004718] [behavior_server]: Configuring
+[behavior_server-8] [INFO] [1796932929.020136208] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-8] [INFO] [1796932929.053465843] [behavior_server]: Configuring wait
+[lifecycle_manager-10] [INFO] [1796932929.070562568] [lifecycle_manager_sensor_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-9] [INFO] [1796932929.071502989] [bt_navigator]: Configuring
+[bt_navigator-9] [INFO] [1796932929.088474618] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[lifecycle_manager-10] [INFO] [1796932929.271784908] [lifecycle_manager_sensor_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-6] [INFO] [1796932929.272334950] [controller_server]: Activating
+[controller_server-6] [INFO] [1796932929.272360730] [local_costmap.local_costmap]: Activating
+[controller_server-6] [INFO] [1796932929.272366302] [local_costmap.local_costmap]: Checking transform
+[controller_server-6] [INFO] [1796932929.272396809] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[rviz2-21] [INFO] [1796932929.341947343] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-21] [INFO] [1796932929.342019960] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-21] [INFO] [1796932929.362373494] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-21] [INFO] [1796932929.457435539] [rviz]: Subscribing to: /localization/landmarks_metric
+[rviz2-21] 
+[rviz2-21] [INFO] [1796932929.508346551] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-21] [INFO] [1796932929.539482215] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-21] [INFO] [1796932929.560990558] [rviz2]: Stereo is NOT SUPPORTED
+[parameter_bridge-2] [INFO] [1796932929.581273459] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796932929.585251751] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/sim/cmd_vel (geometry_msgs/msg/Twist) -> /model/robomaster/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796932929.592621853] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/model/robomaster/odometry (gz.msgs.Odometry) -> /wheel/odometry (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796932929.602188303] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796932929.604442565] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/joint_states (gz.msgs.Model) -> /joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796932929.608802068] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/imu/data (gz.msgs.IMU) -> /imu/data (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796932929.613636740] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/image_raw (gz.msgs.Image) -> /camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796932929.617441334] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/camera/camera_info (gz.msgs.CameraInfo) -> /camera/camera_info (sensor_msgs/msg/CameraInfo)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796932929.621788385] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/tof/rays/points (gz.msgs.PointCloudPacked) -> /tof/internal/points (sensor_msgs/msg/PointCloud2)] (Lazy 1)
+[parameter_bridge-2] [INFO] [1796932929.624167443] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/gimbal/yaw/target (std_msgs/msg/Float64) -> /gimbal/yaw/target (gz.msgs.Double)] (Lazy 0)
+[parameter_bridge-2] [INFO] [1796932929.626733203] [ros_gz_bridge]: Creating ROS->GZ Bridge: [/gimbal/pitch/target (std_msgs/msg/Float64) -> /gimbal/pitch/target (gz.msgs.Double)] (Lazy 0)
+[controller_server-6] [INFO] [1796932929.772463449] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932930.272452749] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[metric_alignment.py-19] [INFO] [1796932930.331627693] [metric_alignment]: Localization status: {"updated_unix_s": 1796932930.085023, "aligned": false, "usable": false, "accepted_visual_age_ros_s": null, "reason": "Waiting for camera translation in two directions", "pairs": 0, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": null, "visual_age_wall_s": null, "stage": "waiting_camera", "hint": "No RGB frames received", "rgb_messages": 0, "odometry_messages": 0, "visual_pose_messages": 0, "raw_points": 0, "filtered_points": 0, "metric_points": 0, "stella": {}, "heading": {}, "map_revision": 0, "map_anchors": {"state": "waiting for stable landmark anchors"}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {}, "pose_innovation": {}, "first_fault": null, "visual_received_age_wall_s": null, "visual_input_age_ros_s": null, "map_stability": {"reason": "waiting for landmark IDs"}}
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robomaster"]/link[@name="base_link"]/sensor[@name="imu"]/gz_frame_id:/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/models/robomaster/model.sdf:L37]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robomaster"]/link[@name="camera_link"]/sensor[@name="camera"]/gz_frame_id:/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/models/robomaster/model.sdf:L179]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gz-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robomaster"]/link[@name="tof_link"]/sensor[@name="tof_rays"]/gz_frame_id:/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_description/share/robomaster_description/models/robomaster/model.sdf:L228]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[parameter_bridge-2] [INFO] [1796932930.705413249] [ros_gz_bridge]: Passing message from ROS std_msgs/msg/Float64 to Gazebo gz.msgs.Double (showing msg only once per type)
+[parameter_bridge-2] [INFO] [1796932930.705506153] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[controller_server-6] [INFO] [1796932930.772453409] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932931.272532774] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932931.772466419] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[bootstrap_slam.py-20] [INFO] [1796932932.162040620] [bootstrap_slam]: Simulation bootstrap: moving: do not run teleop until bootstrap finishes
+[controller_server-6] [INFO] [1796932932.272455824] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932932.773515540] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932933.272446847] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932933.774374411] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932934.272444563] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932934.772445912] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932935.272445769] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[python3-14] [INFO] [1796932935.393112138] [camera_relative_depth]: Relative depth model ready on cuda
+[metric_alignment.py-19] [INFO] [1796932935.591261774] [metric_alignment]: Localization status: {"updated_unix_s": 1796932935.5859408, "aligned": false, "usable": false, "accepted_visual_age_ros_s": null, "reason": "Waiting for camera translation in two directions", "pairs": 0, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 2.904, "visual_age_wall_s": null, "stage": "waiting_visual_initialization", "hint": "stella has no camera pose yet; translate while viewing textured surfaces", "rgb_messages": 13, "odometry_messages": 78, "visual_pose_messages": 0, "raw_points": 0, "filtered_points": 0, "metric_points": 0, "stella": {"state": "Initializing", "keypoints": 1268, "processed_frames": 12, "pose_valid": false, "input_age_ros_s": 0.032}, "heading": {}, "map_revision": 0, "map_anchors": {"state": "waiting for stable landmark anchors"}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {}, "pose_innovation": {}, "first_fault": null, "visual_received_age_wall_s": null, "visual_input_age_ros_s": null, "map_stability": {"reason": "waiting for landmark IDs"}}
+[controller_server-6] [INFO] [1796932935.772446938] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932936.272459862] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932936.772445011] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932937.272474174] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932937.772474247] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932938.272696247] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932938.772455690] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932939.272444539] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932939.772449103] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932940.272446114] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932940.772565688] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[metric_alignment.py-19] [INFO] [1796932941.090278541] [metric_alignment]: Localization status: {"updated_unix_s": 1796932941.0857368, "aligned": false, "usable": false, "accepted_visual_age_ros_s": null, "reason": "Waiting for camera translation in two directions", "pairs": 0, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 6.27, "visual_age_wall_s": null, "stage": "waiting_visual_initialization", "hint": "stella has no camera pose yet; translate while viewing textured surfaces", "rgb_messages": 28, "odometry_messages": 204, "visual_pose_messages": 0, "raw_points": 0, "filtered_points": 0, "metric_points": 0, "stella": {"state": "Initializing", "keypoints": 1110, "processed_frames": 30, "pose_valid": false, "input_age_ros_s": 0.052}, "heading": {}, "map_revision": 0, "map_anchors": {"state": "waiting for stable landmark anchors"}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {}, "pose_innovation": {}, "first_fault": null, "visual_received_age_wall_s": null, "visual_input_age_ros_s": null, "map_stability": {"reason": "waiting for landmark IDs"}}
+[controller_server-6] [INFO] [1796932941.273355739] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932941.772720616] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932942.272495806] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932942.775568511] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932943.272449870] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932943.772447841] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932944.272456981] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932944.772927846] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932945.272447190] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932945.772447850] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932946.273033471] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[metric_alignment.py-19] [INFO] [1796932946.592685254] [metric_alignment]: Localization status: {"updated_unix_s": 1796932946.5872803, "aligned": false, "usable": false, "accepted_visual_age_ros_s": null, "reason": "Waiting for camera translation in two directions", "pairs": 0, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 11.55, "visual_age_wall_s": null, "stage": "waiting_visual_initialization", "hint": "stella has no camera pose yet; translate while viewing textured surfaces", "rgb_messages": 48, "odometry_messages": 331, "visual_pose_messages": 0, "raw_points": 0, "filtered_points": 0, "metric_points": 0, "stella": {"state": "Initializing", "keypoints": 1038, "processed_frames": 49, "pose_valid": false, "input_age_ros_s": 0.012}, "heading": {}, "map_revision": 0, "map_anchors": {"state": "waiting for stable landmark anchors"}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {}, "pose_innovation": {}, "first_fault": null, "visual_received_age_wall_s": null, "visual_input_age_ros_s": null, "map_stability": {"reason": "waiting for landmark IDs"}}
+[run_slam-16] [2026-12-10 23:02:26.738] [I] initialization succeeded with F
+[run_slam-16] [2026-12-10 23:02:26.743] [I] new map created with 74 points: frame 46 - frame 50
+[controller_server-6] [INFO] [1796932946.772450292] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932947.274480942] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932947.772447160] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932948.276676454] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932948.772446360] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932949.272450850] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932949.772932037] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932950.273159261] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932950.772449803] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932951.272446602] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932951.772443750] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[metric_alignment.py-19] [INFO] [1796932952.088428022] [metric_alignment]: Localization status: {"updated_unix_s": 1796932952.0849533, "aligned": false, "usable": false, "accepted_visual_age_ros_s": null, "reason": "Need >=20 synchronized 3D correspondences", "pairs": 12, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 15.51, "visual_age_wall_s": 0.21133082800952252, "stage": "calibrating_scale", "hint": "Drive backward and sideways; keep turret centered", "rgb_messages": 67, "odometry_messages": 459, "visual_pose_messages": 22, "raw_points": 523, "filtered_points": 464, "metric_points": 0, "stella": {"state": "Tracking", "keypoints": 997, "processed_frames": 72, "pose_valid": true, "input_age_ros_s": 0.034}, "heading": {}, "map_revision": 0, "map_anchors": {"state": "waiting for stable landmark anchors"}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {}, "pose_innovation": {}, "first_fault": null, "visual_received_age_wall_s": 0.21182733100431506, "visual_input_age_ros_s": 0.20000000000000107, "map_stability": {"reason": "waiting for landmark IDs"}}
+[controller_server-6] [INFO] [1796932952.272552687] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932952.773423906] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932953.273185270] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932953.772442607] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932954.272461050] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932954.772455893] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932955.272447885] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932955.772446647] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932956.272515759] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932956.772451510] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[metric_alignment.py-19] [INFO] [1796932957.093288927] [metric_alignment]: Localization status: {"updated_unix_s": 1796932957.085005, "aligned": false, "usable": false, "accepted_visual_age_ros_s": null, "reason": "Need translation in two directions; rotate-only/straight paths are insufficient", "pairs": 23, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 19.47, "visual_age_wall_s": 0.2739311909972457, "stage": "calibrating_scale", "hint": "Drive backward and sideways; keep turret centered", "rgb_messages": 85, "odometry_messages": 572, "visual_pose_messages": 39, "raw_points": 610, "filtered_points": 576, "metric_points": 0, "stella": {"state": "Tracking", "keypoints": 952, "processed_frames": 88, "pose_valid": true, "input_age_ros_s": 0.028}, "heading": {}, "map_revision": 0, "map_anchors": {"state": "waiting for stable landmark anchors"}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {}, "pose_innovation": {}, "first_fault": null, "visual_received_age_wall_s": 0.2745395279926015, "visual_input_age_ros_s": 0.23000000000000398, "map_stability": {"reason": "waiting for landmark IDs"}}
+[controller_server-6] [INFO] [1796932957.272564145] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932957.772688235] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932958.272447452] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932958.772488881] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932959.272451132] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932959.772693232] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932960.272472636] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932960.772462362] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932961.272447492] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932961.773286176] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932962.275825532] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[metric_alignment.py-19] [INFO] [1796932962.590460393] [metric_alignment]: Localization status: {"updated_unix_s": 1796932962.5859191, "aligned": false, "usable": false, "accepted_visual_age_ros_s": null, "reason": "Need translation in two directions; rotate-only/straight paths are insufficient", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.3085171669954434, "stage": "calibrating_scale", "hint": "Drive backward and sideways; keep turret centered", "rgb_messages": 105, "odometry_messages": 700, "visual_pose_messages": 54, "raw_points": 653, "filtered_points": 611, "metric_points": 0, "stella": {"state": "Tracking", "keypoints": 1075, "processed_frames": 104, "pose_valid": true, "input_age_ros_s": 0.026}, "heading": {}, "map_revision": 0, "map_anchors": {"state": "waiting for stable landmark anchors"}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {}, "pose_innovation": {}, "first_fault": null, "visual_received_age_wall_s": 0.31471726299787406, "visual_input_age_ros_s": 0.2680000000000007, "map_stability": {"reason": "waiting for landmark IDs"}}
+[controller_server-6] [INFO] [1796932962.772448132] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[metric_alignment.py-19] [INFO] [1796932962.907271409] [metric_alignment]: Metric calibration accepted: scale=1.66307 RMSE=0.0040 m inliers=34
+[controller_server-6] [INFO] [1796932963.275182844] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932963.772453282] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932964.272448958] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932964.772466373] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932965.272446392] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932965.772446655] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Invalid frame ID "map" passed to canTransform argument target_frame - frame does not exist
+[controller_server-6] [INFO] [1796932966.273504001] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 26.660000 but the earliest data is at time 27.122000, when looking up transform from frame [base_link] to frame [map]
+[bootstrap_slam.py-20] [INFO] [1796932966.588826548] [bootstrap_slam]: Simulation bootstrap: done
+[controller_server-6] [INFO] [1796932966.772474614] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 27.030000 but the earliest data is at time 27.122000, when looking up transform from frame [base_link] to frame [map]
+[INFO] [bootstrap_slam.py-20]: process has finished cleanly [pid 1803400]
+[controller_server-6] [INFO] [1796932967.272606320] [local_costmap.local_costmap]: start
+[controller_server-6] [WARN] [1796932967.322781846] [controller_server]: Parameter controller_server.verbose not found
+[controller_server-6] [INFO] [1796932967.323012461] [controller_server]: Optimizer reset
+[controller_server-6] [INFO] [1796932967.323932311] [MPPIController]: Activated MPPI Controller: FollowPath
+[controller_server-6] [INFO] [1796932967.323955510] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-10] [INFO] [1796932967.446635139] [lifecycle_manager_sensor_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-10] [INFO] [1796932967.446740652] [lifecycle_manager_sensor_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-7] [INFO] [1796932967.447059994] [planner_server]: Activating
+[planner_server-7] [INFO] [1796932967.447092959] [global_costmap.global_costmap]: Activating
+[planner_server-7] [INFO] [1796932967.447099274] [global_costmap.global_costmap]: Checking transform
+[planner_server-7] [INFO] [1796932967.447219834] [global_costmap.global_costmap]: start
+[planner_server-7] [WARN] [1796932967.448061561] [nav2_costmap_2d]: Robot is out of bounds of the costmap
+[planner_server-7] [INFO] [1796932967.497351884] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1796932967.504131483] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-10] [INFO] [1796932967.633870546] [lifecycle_manager_sensor_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-10] [INFO] [1796932967.633920349] [lifecycle_manager_sensor_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-8] [INFO] [1796932967.634794341] [behavior_server]: Activating
+[behavior_server-8] [INFO] [1796932967.634817700] [behavior_server]: Activating wait
+[behavior_server-8] [INFO] [1796932967.634829620] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-10] [INFO] [1796932967.746732775] [lifecycle_manager_sensor_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-10] [INFO] [1796932967.746781152] [lifecycle_manager_sensor_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-9] [INFO] [1796932967.747608466] [bt_navigator]: Activating
+[bt_navigator-9] [INFO] [1796932967.852161381] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[obstacle_mapping.py-11] [INFO] [1796932967.970704654] [obstacle_mapping]: Camera floor: ready
+[lifecycle_manager-10] [INFO] [1796932967.972607216] [lifecycle_manager_sensor_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-10] [INFO] [1796932967.972647829] [lifecycle_manager_sensor_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-10] [INFO] [1796932967.972662742] [lifecycle_manager_sensor_navigation]: [34m[1mCreating bond timer...[0m[0m
+[metric_alignment.py-19] [INFO] [1796932968.087148930] [metric_alignment]: Localization status: {"updated_unix_s": 1796932968.0849254, "aligned": true, "usable": false, "accepted_visual_age_ros_s": 0.5140000000000029, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.6381339420040604, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "visual_unavailable", "hint": "Visual correction is stale or rejected; check reason", "rgb_messages": 123, "odometry_messages": 822, "visual_pose_messages": 71, "raw_points": 899, "filtered_points": 699, "metric_points": 572, "stella": {"state": "Tracking", "keypoints": 1037, "processed_frames": 121, "pose_valid": true, "input_age_ros_s": 0.04}, "heading": {"enabled": true, "imu_odom_yaw_rad": 3.3149656353259616e-09, "visual_yaw_rad": -0.012481094148024225, "fused_yaw_rad": -0.012634660936868033, "visual_innovation_deg": 0.00881808607764996, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.01248109746298986}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 666, "median_shift_m": 0.0}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 699, "output": 572, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.00043902147131177064, "yaw_deg": 0.00881981790858063}, "first_fault": null, "visual_received_age_wall_s": 0.6388860129954992, "visual_input_age_ros_s": 0.5140000000000029, "map_stability": {"common_ids": 666, "median_shift_m": 0.0, "rigid_yaw_deg": -2.133201911843506e-14, "ready": true, "stable_snapshots": 4, "reason": "stable"}}
+[rviz2-21] [INFO] [1796932969.875012671] [rviz2]: Trying to create a map of size 400 x 400 using 1 swatches
+[controller_server-6] [INFO] [1796932969.876334475] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 400 X 400 at 0.050000 m/pix
+[planner_server-7] [INFO] [1796932969.878770089] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 400 X 400 at 0.050000 m/pix
+[metric_alignment.py-19] [INFO] [1796932973.091923151] [metric_alignment]: Localization status: {"updated_unix_s": 1796932973.0871098, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.2560000000000038, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.263845007008058, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 139, "odometry_messages": 939, "visual_pose_messages": 86, "raw_points": 830, "filtered_points": 746, "metric_points": 583, "stella": {"state": "Tracking", "keypoints": 981, "processed_frames": 136, "pose_valid": true, "input_age_ros_s": 0.038}, "heading": {"enabled": true, "imu_odom_yaw_rad": 3.315657526314908e-09, "visual_yaw_rad": -0.01331650651934412, "fused_yaw_rad": -0.012662830951700958, "visual_innovation_deg": -0.03778243628730314, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.013316509835001647}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 596, "median_shift_m": 0.007728816348812735}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 746, "output": 583, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0029352114715707907, "yaw_deg": 0.03778010114538758}, "first_fault": null, "visual_received_age_wall_s": 0.2662572779954644, "visual_input_age_ros_s": 0.2560000000000038, "map_stability": {"common_ids": 596, "median_shift_m": 0.007728816348812735, "rigid_yaw_deg": -0.036366554211736894, "ready": true, "stable_snapshots": 9, "reason": "stable"}}
+[metric_alignment.py-19] [INFO] [1796932978.586474905] [metric_alignment]: Localization status: {"updated_unix_s": 1796932978.584992, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.030000000000001137, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.03509684099117294, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 159, "odometry_messages": 1063, "visual_pose_messages": 106, "raw_points": 855, "filtered_points": 746, "metric_points": 556, "stella": {"state": "Tracking", "keypoints": 942, "processed_frames": 156, "pose_valid": true, "input_age_ros_s": 0.01}, "heading": {"enabled": true, "imu_odom_yaw_rad": 3.316030561251182e-09, "visual_yaw_rad": -0.012848811514988945, "fused_yaw_rad": -0.012713773319363837, "visual_innovation_deg": -0.007805205326785676, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012848814831019507}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 548, "median_shift_m": 0.010027792025689153}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 746, "output": 556, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.003868912104997565, "yaw_deg": 0.007802628519556974}, "first_fault": null, "visual_received_age_wall_s": 0.03609254000184592, "visual_input_age_ros_s": 0.030000000000001137, "map_stability": {"common_ids": 548, "median_shift_m": 0.010027792025689153, "rigid_yaw_deg": -0.03458273015519256, "ready": true, "stable_snapshots": 16, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796932978.656833618] [obstacle_mapping]: Camera floor: metric depth residual too high
+[obstacle_mapping.py-11] [INFO] [1796932979.798778786] [obstacle_mapping]: Camera floor: ready
+[obstacle_mapping.py-11] [INFO] [1796932981.437760125] [obstacle_mapping]: Camera floor: metric depth residual too high
+[obstacle_mapping.py-11] [INFO] [1796932983.579786049] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[metric_alignment.py-19] [INFO] [1796932983.589715957] [metric_alignment]: Localization status: {"updated_unix_s": 1796932983.5849643, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.4340000000000046, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.4975889749912312, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 177, "odometry_messages": 1176, "visual_pose_messages": 122, "raw_points": 868, "filtered_points": 761, "metric_points": 566, "stella": {"state": "Tracking", "keypoints": 941, "processed_frames": 172, "pose_valid": true, "input_age_ros_s": 0.028}, "heading": {"enabled": true, "imu_odom_yaw_rad": 3.3162046442214432e-09, "visual_yaw_rad": -0.012590305699863408, "fused_yaw_rad": -0.01274362457716405, "visual_innovation_deg": 0.008803850543106765, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.01259030901606805}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 526, "median_shift_m": 0.011866695494575877}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 761, "output": 566, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.003560922451927174, "yaw_deg": 0.008806471338047524}, "first_fault": null, "visual_received_age_wall_s": 0.4984419749962399, "visual_input_age_ros_s": 0.4340000000000046, "map_stability": {"common_ids": 526, "median_shift_m": 0.011866695494575877, "rigid_yaw_deg": 0.004906954531376303, "ready": true, "stable_snapshots": 21, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796932984.126529606] [obstacle_mapping]: Camera floor: ready
+[obstacle_mapping.py-11] [INFO] [1796932984.655368277] [obstacle_mapping]: Camera floor: metric depth residual too high
+[obstacle_mapping.py-11] [INFO] [1796932986.819113603] [obstacle_mapping]: Camera floor: ready
+[obstacle_mapping.py-11] [INFO] [1796932987.354899500] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[obstacle_mapping.py-11] [INFO] [1796932989.018978747] [obstacle_mapping]: Camera floor: ready
+[metric_alignment.py-19] [INFO] [1796932989.090355383] [metric_alignment]: Localization status: {"updated_unix_s": 1796932989.0855095, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.04800000000000182, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.025483618010184728, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 198, "odometry_messages": 1302, "visual_pose_messages": 141, "raw_points": 917, "filtered_points": 807, "metric_points": 610, "stella": {"state": "Tracking", "keypoints": 910, "processed_frames": 191, "pose_valid": true, "input_age_ros_s": 0.03}, "heading": {"enabled": true, "imu_odom_yaw_rad": -3.272577764334983e-09, "visual_yaw_rad": -0.01276496894218089, "fused_yaw_rad": -0.012693152324426046, "visual_innovation_deg": -0.004123841632268498, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012764965669603124}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 514, "median_shift_m": 0.011338494879126576}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 807, "output": 610, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.00279977560600372, "yaw_deg": 0.004122585504227718}, "first_fault": null, "visual_received_age_wall_s": 0.026317910000216216, "visual_input_age_ros_s": 0.04800000000000182, "map_stability": {"common_ids": 514, "median_shift_m": 0.011338494879126576, "rigid_yaw_deg": -0.013239969077942323, "ready": true, "stable_snapshots": 27, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796932990.130785196] [obstacle_mapping]: Camera floor: metric depth residual too high
+[obstacle_mapping.py-11] [INFO] [1796932991.730650728] [obstacle_mapping]: Camera floor: ready
+[metric_alignment.py-19] [INFO] [1796932994.095245225] [metric_alignment]: Localization status: {"updated_unix_s": 1796932994.0874245, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.08399999999999608, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.043796904996270314, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 215, "odometry_messages": 1415, "visual_pose_messages": 159, "raw_points": 917, "filtered_points": 807, "metric_points": 610, "stella": {"state": "Tracking", "keypoints": 950, "processed_frames": 209, "pose_valid": true, "input_age_ros_s": 0.054}, "heading": {"enabled": true, "imu_odom_yaw_rad": -3.3997662463036704e-09, "visual_yaw_rad": -0.012230706789676863, "fused_yaw_rad": -0.012647889050507765, "visual_innovation_deg": 0.02395536895556995, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012230703389910617}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 514, "median_shift_m": 0.011338494879126576}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 807, "output": 610, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.00443941663468253, "yaw_deg": 0.023957494415810455}, "first_fault": null, "visual_received_age_wall_s": 0.04602228800649755, "visual_input_age_ros_s": 0.08399999999999608, "map_stability": {"common_ids": 514, "median_shift_m": 0.011338494879126576, "rigid_yaw_deg": -0.013239969077942323, "ready": true, "stable_snapshots": 33, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796932997.086057354] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[obstacle_mapping.py-11] [INFO] [1796932997.892215975] [obstacle_mapping]: Camera floor: ready
+[metric_alignment.py-19] [INFO] [1796932999.593255876] [metric_alignment]: Localization status: {"updated_unix_s": 1796932999.5864902, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.2680000000000007, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.30979792700964026, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 230, "odometry_messages": 1542, "visual_pose_messages": 176, "raw_points": 917, "filtered_points": 807, "metric_points": 610, "stella": {"state": "Tracking", "keypoints": 1007, "processed_frames": 226, "pose_valid": true, "input_age_ros_s": 0.024}, "heading": {"enabled": true, "imu_odom_yaw_rad": -3.526634984041266e-09, "visual_yaw_rad": -0.012544293934481032, "fused_yaw_rad": -0.01261395213438527, "visual_innovation_deg": 0.003999901328889987, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012544290407846048}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 514, "median_shift_m": 0.011338494879126576}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 807, "output": 610, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.00173372835219263, "yaw_deg": 0.004002233842706916}, "first_fault": null, "visual_received_age_wall_s": 0.3106121919990983, "visual_input_age_ros_s": 0.2680000000000007, "map_stability": {"common_ids": 514, "median_shift_m": 0.011338494879126576, "rigid_yaw_deg": -0.013239969077942323, "ready": true, "stable_snapshots": 39, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796933001.788506811] [obstacle_mapping]: Camera floor: relative depth timestamp stale
+[obstacle_mapping.py-11] [INFO] [1796933001.917663757] [obstacle_mapping]: Camera floor: ready
+[metric_alignment.py-19] [INFO] [1796933005.089091728] [metric_alignment]: Localization status: {"updated_unix_s": 1796933005.0864832, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.3879999999999981, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.5098891840025317, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 252, "odometry_messages": 1666, "visual_pose_messages": 194, "raw_points": 917, "filtered_points": 807, "metric_points": 610, "stella": {"state": "Tracking", "keypoints": 1031, "processed_frames": 244, "pose_valid": true, "input_age_ros_s": 0.024}, "heading": {"enabled": true, "imu_odom_yaw_rad": -3.631465350650842e-09, "visual_yaw_rad": -0.012419584220492282, "fused_yaw_rad": -0.01259467736340163, "visual_innovation_deg": 0.010186592421286484, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012419580589026931}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 514, "median_shift_m": 0.011338494879126576}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 807, "output": 610, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0008809299689942494, "yaw_deg": 0.010188640102382279}, "first_fault": null, "visual_received_age_wall_s": 0.5142907330009621, "visual_input_age_ros_s": 0.3879999999999981, "map_stability": {"common_ids": 514, "median_shift_m": 0.011338494879126576, "rigid_yaw_deg": -0.013239969077942323, "ready": true, "stable_snapshots": 45, "reason": "stable"}}
+[metric_alignment.py-19] [INFO] [1796933010.095027818] [metric_alignment]: Localization status: {"updated_unix_s": 1796933010.0854113, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.09200000000000585, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.07609832799062133, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 271, "odometry_messages": 1778, "visual_pose_messages": 211, "raw_points": 897, "filtered_points": 792, "metric_points": 607, "stella": {"state": "Tracking", "keypoints": 1119, "processed_frames": 261, "pose_valid": true, "input_age_ros_s": 0.034}, "heading": {"enabled": true, "imu_odom_yaw_rad": -1.7225674220355813e-09, "visual_yaw_rad": -0.012087096570590178, "fused_yaw_rad": -0.012551625834279106, "visual_innovation_deg": 0.02690833749866198, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012087094848022754}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 498, "median_shift_m": 0.010822646455279934}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 792, "output": 607, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0019201602556348626, "yaw_deg": 0.02691019221871083}, "first_fault": null, "visual_received_age_wall_s": 0.07733256698702462, "visual_input_age_ros_s": 0.09200000000000585, "map_stability": {"common_ids": 498, "median_shift_m": 0.010822646455279934, "rigid_yaw_deg": -0.012533238894643264, "ready": true, "stable_snapshots": 51, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796933012.599588574] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[obstacle_mapping.py-11] [INFO] [1796933015.232964606] [obstacle_mapping]: Camera floor: ready
+[metric_alignment.py-19] [INFO] [1796933015.587929020] [metric_alignment]: Localization status: {"updated_unix_s": 1796933015.5863862, "aligned": true, "usable": false, "accepted_visual_age_ros_s": 0.6240000000000023, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.7560004380065948, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "visual_unavailable", "hint": "Visual correction is stale or rejected; check reason", "rgb_messages": 281, "odometry_messages": 1907, "visual_pose_messages": 223, "raw_points": 938, "filtered_points": 826, "metric_points": 645, "stella": {"state": "Tracking", "keypoints": 1199, "processed_frames": 273, "pose_valid": true, "input_age_ros_s": 0.022}, "heading": {"enabled": true, "imu_odom_yaw_rad": 6.225701287831953e-09, "visual_yaw_rad": -0.012814441257165481, "fused_yaw_rad": -0.012532021866473658, "visual_innovation_deg": -0.0162170383054042, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012814447482866769}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 479, "median_shift_m": 0.011409779937996786}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 826, "output": 645, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0006519797765026945, "yaw_deg": 0.0162143370675078}, "first_fault": null, "visual_received_age_wall_s": 0.7576674429874402, "visual_input_age_ros_s": 0.6240000000000023, "map_stability": {"common_ids": 479, "median_shift_m": 0.011409779937996786, "rigid_yaw_deg": -0.006044350006593487, "ready": true, "stable_snapshots": 55, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796933017.448621369] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[obstacle_mapping.py-11] [INFO] [1796933018.551855907] [obstacle_mapping]: Camera floor: ready
+[metric_alignment.py-19] [INFO] [1796933021.087595051] [metric_alignment]: Localization status: {"updated_unix_s": 1796933021.084963, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.0800000000000125, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.03401178200147115, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 298, "odometry_messages": 2029, "visual_pose_messages": 241, "raw_points": 980, "filtered_points": 875, "metric_points": 697, "stella": {"state": "Tracking", "keypoints": 1127, "processed_frames": 291, "pose_valid": true, "input_age_ros_s": 0.05}, "heading": {"enabled": true, "imu_odom_yaw_rad": 1.1942964839306569e-08, "visual_yaw_rad": -0.013605430189143718, "fused_yaw_rad": -0.012596356525420509, "visual_innovation_deg": -0.05794285660587131, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.013605442132108557}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 476, "median_shift_m": 0.0125732791493562}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 875, "output": 697, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0013471756590479993, "yaw_deg": 0.05794122656884499}, "first_fault": null, "visual_received_age_wall_s": 0.03706529599730857, "visual_input_age_ros_s": 0.0800000000000125, "map_stability": {"common_ids": 476, "median_shift_m": 0.0125732791493562, "rigid_yaw_deg": -0.039949500271866493, "ready": true, "stable_snapshots": 61, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796933025.048739310] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[metric_alignment.py-19] [INFO] [1796933026.090071370] [metric_alignment]: Localization status: {"updated_unix_s": 1796933026.0849612, "aligned": true, "usable": false, "accepted_visual_age_ros_s": 0.6899999999999977, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.8748547109862557, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "visual_unavailable", "hint": "Visual correction is stale or rejected; check reason", "rgb_messages": 316, "odometry_messages": 2142, "visual_pose_messages": 256, "raw_points": 980, "filtered_points": 875, "metric_points": 697, "stella": {"state": "Tracking", "keypoints": 1054, "processed_frames": 306, "pose_valid": true, "input_age_ros_s": 0.024}, "heading": {"enabled": true, "imu_odom_yaw_rad": 1.2030492602121967e-08, "visual_yaw_rad": -0.013322842260294555, "fused_yaw_rad": -0.01264946473980083, "visual_innovation_deg": -0.03866656966114961, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.013322854290787155}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 476, "median_shift_m": 0.0125732791493562}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 875, "output": 697, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0010133320429356197, "yaw_deg": 0.03866400144727813}, "first_fault": null, "visual_received_age_wall_s": 0.8787206530105323, "visual_input_age_ros_s": 0.6899999999999977, "map_stability": {"common_ids": 476, "median_shift_m": 0.0125732791493562, "rigid_yaw_deg": -0.039949500271866493, "ready": true, "stable_snapshots": 66, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796933026.706096805] [obstacle_mapping]: Camera floor: relative depth timestamp stale
+[obstacle_mapping.py-11] [INFO] [1796933026.770227523] [obstacle_mapping]: Camera floor: ready
+[obstacle_mapping.py-11] [INFO] [1796933028.877432233] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[metric_alignment.py-19] [INFO] [1796933031.151160531] [metric_alignment]: Localization status: {"updated_unix_s": 1796933031.1468754, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.04399999999999693, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.00473064101242926, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 328, "odometry_messages": 2260, "visual_pose_messages": 262, "raw_points": 980, "filtered_points": 875, "metric_points": 697, "stella": {"state": "Tracking", "keypoints": 1036, "processed_frames": 312, "pose_valid": true, "input_age_ros_s": 0.03}, "heading": {"enabled": true, "imu_odom_yaw_rad": 1.213924027965163e-08, "visual_yaw_rad": -0.013013413746764822, "fused_yaw_rad": -0.012671447986951032, "visual_innovation_deg": -0.019919748021569653, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.013013425886005101}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 476, "median_shift_m": 0.0125732791493562}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 875, "output": 697, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0017945371702233184, "yaw_deg": 0.019917152029423135}, "first_fault": null, "visual_received_age_wall_s": 0.0075379600020824, "visual_input_age_ros_s": 0.04399999999999693, "map_stability": {"common_ids": 476, "median_shift_m": 0.0125732791493562, "rigid_yaw_deg": -0.039949500271866493, "ready": true, "stable_snapshots": 68, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796933031.279950756] [obstacle_mapping]: Camera floor: ready
+[obstacle_mapping.py-11] [INFO] [1796933033.899390860] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[obstacle_mapping.py-11] [INFO] [1796933034.471770662] [obstacle_mapping]: Camera floor: ready
+[metric_alignment.py-19] [INFO] [1796933036.488839185] [metric_alignment]: Localization status: {"updated_unix_s": 1796933036.4809735, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.04000000000000625, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.0010373530094511807, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 346, "odometry_messages": 2378, "visual_pose_messages": 276, "raw_points": 980, "filtered_points": 875, "metric_points": 697, "stella": {"state": "Tracking", "keypoints": 996, "processed_frames": 326, "pose_valid": true, "input_age_ros_s": 0.04}, "heading": {"enabled": true, "imu_odom_yaw_rad": 1.2274266936174172e-08, "visual_yaw_rad": -0.012831393303229282, "fused_yaw_rad": -0.012663916364039648, "visual_innovation_deg": -0.009743495896767668, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012831405577496218}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 476, "median_shift_m": 0.0125732791493562}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 875, "output": 697, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0032364255681193075, "yaw_deg": 0.009740434974223309}, "first_fault": null, "visual_received_age_wall_s": 0.005832797003677115, "visual_input_age_ros_s": 0.04000000000000625, "map_stability": {"common_ids": 476, "median_shift_m": 0.0125732791493562, "rigid_yaw_deg": -0.039949500271866493, "ready": true, "stable_snapshots": 74, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796933040.500113895] [obstacle_mapping]: Camera floor: waiting for fresh metric landmarks
+[obstacle_mapping.py-11] [INFO] [1796933041.067957096] [obstacle_mapping]: Camera floor: ready
+[metric_alignment.py-19] [INFO] [1796933041.590164184] [metric_alignment]: Localization status: {"updated_unix_s": 1796933041.5867603, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.2260000000000133, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.3108340720064007, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 357, "odometry_messages": 2493, "visual_pose_messages": 289, "raw_points": 946, "filtered_points": 843, "metric_points": 669, "stella": {"state": "Tracking", "keypoints": 969, "processed_frames": 339, "pose_valid": true, "input_age_ros_s": 0.02}, "heading": {"enabled": true, "imu_odom_yaw_rad": 1.2417052719371213e-08, "visual_yaw_rad": -0.012057327700918965, "fused_yaw_rad": -0.01265135044988571, "visual_innovation_deg": 0.03425962742712736, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012057340117971684}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 459, "median_shift_m": 0.012263363050687932}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 843, "output": 669, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0037181382203037906, "yaw_deg": 0.03426227926346623}, "first_fault": null, "visual_received_age_wall_s": 0.31466969900066033, "visual_input_age_ros_s": 0.2260000000000133, "map_stability": {"common_ids": 459, "median_shift_m": 0.012263363050687932, "rigid_yaw_deg": -0.043953290988643236, "ready": true, "stable_snapshots": 79, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796933042.333784585] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[obstacle_mapping.py-11] [INFO] [1796933042.726506847] [obstacle_mapping]: Camera floor: ready
+[obstacle_mapping.py-11] [INFO] [1796933043.798743231] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[obstacle_mapping.py-11] [INFO] [1796933045.531798727] [obstacle_mapping]: Camera floor: ready
+[obstacle_mapping.py-11] [INFO] [1796933046.426597918] [obstacle_mapping]: Camera floor: metric depth residual too high
+[metric_alignment.py-19] [INFO] [1796933047.086488201] [metric_alignment]: Localization status: {"updated_unix_s": 1796933047.0849566, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.21600000000000819, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.24889398900268134, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 370, "odometry_messages": 2615, "visual_pose_messages": 304, "raw_points": 973, "filtered_points": 843, "metric_points": 690, "stella": {"state": "Tracking", "keypoints": 922, "processed_frames": 354, "pose_valid": true, "input_age_ros_s": 0.038}, "heading": {"enabled": true, "imu_odom_yaw_rad": 6.024850396357806e-09, "visual_yaw_rad": -0.012100423564790339, "fused_yaw_rad": -0.012598868610568243, "visual_innovation_deg": 0.028621626796652005, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012100429589640735}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 451, "median_shift_m": 0.014700978207006818}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 843, "output": 690, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.003617110195225293, "yaw_deg": 0.028623994310051207}, "first_fault": null, "visual_received_age_wall_s": 0.2499346889962908, "visual_input_age_ros_s": 0.21600000000000819, "map_stability": {"common_ids": 451, "median_shift_m": 0.014700978207006818, "rigid_yaw_deg": -0.08237798010394196, "ready": true, "stable_snapshots": 84, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796933048.608425678] [obstacle_mapping]: Camera floor: ready
+[metric_alignment.py-19] [INFO] [1796933052.091777423] [metric_alignment]: Localization status: {"updated_unix_s": 1796933052.0851104, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.11600000000001387, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.11917231199913658, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 386, "odometry_messages": 2727, "visual_pose_messages": 318, "raw_points": 994, "filtered_points": 848, "metric_points": 690, "stella": {"state": "Tracking", "keypoints": 925, "processed_frames": 368, "pose_valid": true, "input_age_ros_s": 0.026}, "heading": {"enabled": true, "imu_odom_yaw_rad": 5.923450174805112e-09, "visual_yaw_rad": -0.012331047352099844, "fused_yaw_rad": -0.012550308327498873, "visual_innovation_deg": 0.012645642510401211, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012331053275550018}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 443, "median_shift_m": 0.014999201800335631}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 848, "output": 690, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.004299062907370055, "yaw_deg": 0.012648668139588547}, "first_fault": null, "visual_received_age_wall_s": 0.12020817800657824, "visual_input_age_ros_s": 0.11600000000001387, "map_stability": {"common_ids": 443, "median_shift_m": 0.014999201800335631, "rigid_yaw_deg": -0.08245363904837455, "ready": true, "stable_snapshots": 90, "reason": "stable"}}
+[metric_alignment.py-19] [INFO] [1796933057.586852510] [metric_alignment]: Localization status: {"updated_unix_s": 1796933057.585004, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.11600000000001387, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.10772477799037006, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 406, "odometry_messages": 2850, "visual_pose_messages": 341, "raw_points": 994, "filtered_points": 848, "metric_points": 690, "stella": {"state": "Tracking", "keypoints": 1005, "processed_frames": 391, "pose_valid": true, "input_age_ros_s": 0.026}, "heading": {"enabled": true, "imu_odom_yaw_rad": 5.777190725808623e-09, "visual_yaw_rad": -0.012700351790097094, "fused_yaw_rad": -0.01253839068516483, "visual_innovation_deg": -0.009320518384028876, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012700357567287818}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 443, "median_shift_m": 0.014999201800335631}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 848, "output": 690, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.002085517430727759, "yaw_deg": 0.009318161761147307}, "first_fault": null, "visual_received_age_wall_s": 0.1087839649990201, "visual_input_age_ros_s": 0.11600000000001387, "map_stability": {"common_ids": 443, "median_shift_m": 0.014999201800335631, "rigid_yaw_deg": -0.08245363904837455, "ready": true, "stable_snapshots": 96, "reason": "stable"}}
+[metric_alignment.py-19] [INFO] [1796933062.593319193] [metric_alignment]: Localization status: {"updated_unix_s": 1796933062.5855556, "aligned": true, "usable": false, "accepted_visual_age_ros_s": 0.5220000000000056, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.6243634970014682, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "visual_unavailable", "hint": "Visual correction is stale or rejected; check reason", "rgb_messages": 422, "odometry_messages": 2961, "visual_pose_messages": 357, "raw_points": 994, "filtered_points": 848, "metric_points": 690, "stella": {"state": "Tracking", "keypoints": 1061, "processed_frames": 407, "pose_valid": true, "input_age_ros_s": 0.044}, "heading": {"enabled": true, "imu_odom_yaw_rad": 5.639674061086453e-09, "visual_yaw_rad": -0.012918127346819517, "fused_yaw_rad": -0.012558358425970615, "visual_innovation_deg": -0.020749288153664704, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012918132986493577}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 443, "median_shift_m": 0.014999201800335631}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 848, "output": 690, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0018865893956058449, "yaw_deg": 0.020746824061376984}, "first_fault": null, "visual_received_age_wall_s": 0.6253886949998559, "visual_input_age_ros_s": 0.5220000000000056, "map_stability": {"common_ids": 443, "median_shift_m": 0.014999201800335631, "rigid_yaw_deg": -0.08245363904837455, "ready": true, "stable_snapshots": 100, "reason": "stable"}}
+[obstacle_mapping.py-11] [INFO] [1796933063.951847993] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[obstacle_mapping.py-11] [INFO] [1796933064.474538856] [obstacle_mapping]: Camera floor: ready
+[metric_alignment.py-19] [INFO] [1796933068.087476110] [metric_alignment]: Localization status: {"updated_unix_s": 1796933068.0850253, "aligned": true, "usable": true, "accepted_visual_age_ros_s": 0.20199999999999818, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 0.21917091798968613, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "ready", "hint": "Metric cloud ready (wheel-anchored scale)", "rgb_messages": 438, "odometry_messages": 3084, "visual_pose_messages": 374, "raw_points": 994, "filtered_points": 848, "metric_points": 690, "stella": {"state": "Tracking", "keypoints": 1125, "processed_frames": 424, "pose_valid": true, "input_age_ros_s": 0.032}, "heading": {"enabled": true, "imu_odom_yaw_rad": 5.533658420375787e-09, "visual_yaw_rad": -0.012478325752833034, "fused_yaw_rad": -0.012548283685703283, "visual_innovation_deg": 0.004017112544377788, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012478331286491456}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 443, "median_shift_m": 0.014999201800335631}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 848, "output": 690, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.0006735562209944642, "yaw_deg": 0.004019995648844029}, "first_fault": null, "visual_received_age_wall_s": 0.2213347729993984, "visual_input_age_ros_s": 0.20199999999999818, "map_stability": {"common_ids": 443, "median_shift_m": 0.014999201800335631, "rigid_yaw_deg": -0.08245363904837455, "ready": true, "stable_snapshots": 105, "reason": "stable"}}
+[bt_navigator-9] [INFO] [1796933072.693575332] [bt_navigator]: Begin navigating from current location (-0.66, 0.12) to (-0.02, 0.33)
+[controller_server-6] [INFO] [1796933072.716489503] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-6] [WARN] [1796933072.717351681] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-6] [WARN] [1796933072.717371107] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[metric_alignment.py-19] [INFO] [1796933073.590437815] [metric_alignment]: Localization status: {"updated_unix_s": 1796933073.5849934, "aligned": true, "usable": false, "accepted_visual_age_ros_s": 0.7880000000000109, "reason": "Aligned; scale frozen except verified landmark gauge recovery", "pairs": 34, "calibration_source": "optimized_frame_trajectory", "optimized_trajectory_stamp_s": 23.694, "visual_age_wall_s": 1.0556380119960522, "scale_to_m": 1.663070411682108, "fit_rmse_m": 0.004026473928012794, "inliers": 34, "stage": "visual_unavailable", "hint": "Visual correction is stale or rejected; check reason", "rgb_messages": 452, "odometry_messages": 3207, "visual_pose_messages": 390, "raw_points": 994, "filtered_points": 848, "metric_points": 690, "stella": {"state": "Tracking", "keypoints": 1125, "processed_frames": 440, "pose_valid": true, "input_age_ros_s": 0.036}, "heading": {"enabled": true, "imu_odom_yaw_rad": 5.533658420375787e-09, "visual_yaw_rad": -0.012478325546414672, "fused_yaw_rad": -0.012540688751391296, "visual_innovation_deg": 0.0035810093686423202, "yaw_accepted": true, "rejected": 0, "raw_map_odom_yaw_rad": -0.012478331080073093}, "map_revision": 0, "map_anchors": {"state": "anchors consistent", "common_ids": 443, "median_shift_m": 0.014999201800335631}, "map_rebases": 0, "relocalization_requests": 0, "relocalization_status": "not requested", "metric_filter": {"input": 848, "output": 690, "min_observations": 3, "radius_m": 0.15, "min_neighbors": 3}, "pose_innovation": {"translation_m": 0.000694888719652319, "yaw_deg": 0.0035838906900613502}, "first_fault": null, "visual_received_age_wall_s": 1.0566806300048484, "visual_input_age_ros_s": 0.7880000000000109, "map_stability": {"common_ids": 443, "median_shift_m": 0.014999201800335631, "rigid_yaw_deg": -0.08245363904837455, "ready": true, "stable_snapshots": 111, "reason": "stable"}}
+[controller_server-6] [INFO] [1796933073.919840542] [controller_server]: Passing new path to controller.
+[obstacle_mapping.py-11] [INFO] [1796933074.800935464] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[controller_server-6] [INFO] [1796933074.917485874] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796933075.919197189] [controller_server]: Passing new path to controller.
+[obstacle_mapping.py-11] [INFO] [1796933075.989584771] [obstacle_mapping]: Camera floor: ready
+[controller_server-6] [INFO] [1796933076.919395192] [controller_server]: Passing new path to controller.
+[obstacle_mapping.py-11] [INFO] [1796933077.000518136] [obstacle_mapping]: Camera floor: camera/pose/IMU not synchronized
+[obstacle_mapping.py-11] [INFO] [1796933077.618016277] [obstacle_mapping]: Camera floor: ready
+[controller_server-6] [INFO] [1796933077.917855440] [controller_server]: Passing new path to controller.
+[controller_server-6] [INFO] [1796933078.118404856] [controller_server]: Reached the goal!
+[controller_server-6] [INFO] [1796933078.119486827] [controller_server]: Optimizer reset
+[bt_navigator-9] [INFO] [1796933078.146431175] [bt_navigator]: Goal succeeded
+[navigation_gateway.py-13] [INFO] [1796933078.178440407] [navigation_gateway]: Goal succeeded
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[rviz2-21] [INFO] [1796933078.523425014] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-9] [INFO] [1796933078.523476061] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[bt_navigator-9] [INFO] [1796933078.523523322] [bt_navigator]: Running Nav2 LifecycleNode rcl preshutdown (bt_navigator)
+[bt_navigator-9] [INFO] [1796933078.523568352] [bt_navigator]: Deactivating
+[bt_navigator-9] [INFO] [1796933078.523583619] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[controller_server-6] [INFO] [1796933078.523570663] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-6] [INFO] [1796933078.523605863] [controller_server]: Running Nav2 LifecycleNode rcl preshutdown (controller_server)
+[controller_server-6] [INFO] [1796933078.523638171] [controller_server]: Deactivating
+[controller_server-6] [INFO] [1796933078.523658775] [MPPIController]: Deactivated MPPI Controller: FollowPath
+[controller_server-6] [INFO] [1796933078.523875734] [local_costmap.local_costmap]: Deactivating
+[behavior_server-8] [INFO] [1796933078.524107095] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[behavior_server-8] [INFO] [1796933078.524169648] [behavior_server]: Running Nav2 LifecycleNode rcl preshutdown (behavior_server)
+[behavior_server-8] [INFO] [1796933078.524202012] [behavior_server]: Deactivating
+[behavior_server-8] [INFO] [1796933078.524214736] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[robot_state_publisher-3] [INFO] [1796933078.524506032] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[run_slam-16] [INFO] [1796933078.524558044] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-2] [INFO] [1796933078.524681805] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ekf_node-18] [INFO] [1796933078.525067218] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-10] [INFO] [1796933078.525751077] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lifecycle_manager-10] [INFO] [1796933078.525811196] [lifecycle_manager_sensor_navigation]: Running Nav2 LifecycleManager rcl preshutdown (lifecycle_manager_sensor_navigation)
+[lifecycle_manager-10] [INFO] [1796933078.525834327] [lifecycle_manager_sensor_navigation]: [34m[1mTerminating bond timer...[0m[0m
+[run_slam-16] [2026-12-10 23:04:38.527] [I] terminate mapping module
+[planner_server-7] [INFO] [1796933078.527644737] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-7] [INFO] [1796933078.527690418] [planner_server]: Running Nav2 LifecycleNode rcl preshutdown (planner_server)
+[planner_server-7] [INFO] [1796933078.527727564] [planner_server]: Deactivating
+[planner_server-7] [INFO] [1796933078.527746459] [global_costmap.global_costmap]: Deactivating
+[INFO] [rviz2-21]: sending signal 'SIGINT' to process[rviz2-21]
+[INFO] [metric_alignment.py-19]: sending signal 'SIGINT' to process[metric_alignment.py-19]
+[INFO] [ekf_node-18]: sending signal 'SIGINT' to process[ekf_node-18]
+[INFO] [localization_inputs.py-17]: sending signal 'SIGINT' to process[localization_inputs.py-17]
+[INFO] [run_slam-16]: sending signal 'SIGINT' to process[run_slam-16]
+[ERROR] [ekf_node-18]: process has died [pid 1803395, exit code -2, cmd '/opt/ros/jazzy/lib/robot_localization/ekf_node --ros-args -r __node:=ekf_local --params-file /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/local_ekf.yaml -r odometry/filtered:=/odom'].
+[INFO] [landmark_filter.py-15]: sending signal 'SIGINT' to process[landmark_filter.py-15]
+[ERROR] [localization_inputs.py-17]: process has died [pid 1803389, exit code -2, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/localization_inputs.py --ros-args --params-file /tmp/launch_params_f9eimoma'].
+[INFO] [python3-14]: sending signal 'SIGINT' to process[python3-14]
+[INFO] [navigation_gateway.py-13]: sending signal 'SIGINT' to process[navigation_gateway.py-13]
+[INFO] [navigation_guard.py-12]: sending signal 'SIGINT' to process[navigation_guard.py-12]
+[ERROR] [landmark_filter.py-15]: process has died [pid 1803380, exit code -2, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/landmark_filter.py --ros-args -r __node:=landmark_filter --params-file /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/landmark_filter.yaml'].
+[INFO] [obstacle_mapping.py-11]: sending signal 'SIGINT' to process[obstacle_mapping.py-11]
+[INFO] [lifecycle_manager-10]: sending signal 'SIGINT' to process[lifecycle_manager-10]
+[INFO] [bt_navigator-9]: sending signal 'SIGINT' to process[bt_navigator-9]
+[INFO] [behavior_server-8]: sending signal 'SIGINT' to process[behavior_server-8]
+[INFO] [parameter_bridge-2]: process has finished cleanly [pid 1803363]
+[INFO] [planner_server-7]: sending signal 'SIGINT' to process[planner_server-7]
+[ERROR] [lifecycle_manager-10]: process has died [pid 1803373, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args -r __node:=lifecycle_manager_sensor_navigation --params-file /tmp/launch_params_irgqc2pq'].
+[INFO] [controller_server-6]: sending signal 'SIGINT' to process[controller_server-6]
+[INFO] [sim_control.py-5]: sending signal 'SIGINT' to process[sim_control.py-5]
+[INFO] [tof_range.py-4]: sending signal 'SIGINT' to process[tof_range.py-4]
+[ERROR] [behavior_server-8]: process has died [pid 1803371, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_behaviors/behavior_server --ros-args -r __node:=behavior_server --params-file /tmp/tmpj3fny2jy --params-file /tmp/launch_params_z6bobj0d -r cmd_vel:=/navigation/cmd_vel'].
+[INFO] [robot_state_publisher-3]: sending signal 'SIGINT' to process[robot_state_publisher-3]
+[ERROR] [bt_navigator-9]: process has died [pid 1803372, exit code -2, cmd '/opt/ros/jazzy/lib/nav2_bt_navigator/bt_navigator --ros-args -r __node:=bt_navigator --params-file /tmp/tmp45ozwuec --params-file /tmp/launch_params_rc_h101t -r cmd_vel:=/navigation/cmd_vel -r navigate_to_pose:=/navigation/navigate_to_pose -r goal_pose:=/navigation/native_goal_pose_unused'].
+[ERROR] [navigation_gateway.py-13]: process has died [pid 1803378, exit code -2, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/navigation_gateway.py --ros-args --params-file /tmp/launch_params_52bi_wwu'].
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 1803364]
+[run_slam-16] [2026-12-10 23:04:38.529] [I] terminate global optimization module
+[run_slam-16] [2026-12-10 23:04:38.529] [I] shutdown SLAM system
+[ERROR] [navigation_guard.py-12]: process has died [pid 1803377, exit code -2, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/navigation_guard.py --ros-args --params-file /tmp/launch_params_agtoza1j'].
+[bt_navigator-9] [INFO] [1796933078.540431337] [bt_navigator]: Cleaning up
+[behavior_server-8] [INFO] [1796933078.543379251] [behavior_server]: Cleaning up
+[behavior_server-8] [INFO] [1796933078.560240574] [behavior_server]: Destroying bond (behavior_server) to lifecycle manager.
+[behavior_server-8] [INFO] [1796933078.569986403] [behavior_server]: Destroying
+[rviz2-21] [INFO] [1796933078.619294514] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[metric_alignment.py-19] Traceback (most recent call last):
+[metric_alignment.py-19]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/metric_alignment.py", line 733, in <module>
+[metric_alignment.py-19]     main()
+[metric_alignment.py-19]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/metric_alignment.py", line 727, in main
+[metric_alignment.py-19]     node.destroy_node()
+[metric_alignment.py-19]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1962, in destroy_node
+[metric_alignment.py-19]     self.destroy_service(self._services[0])
+[metric_alignment.py-19]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1886, in destroy_service
+[metric_alignment.py-19]     service.destroy()
+[metric_alignment.py-19]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/service.py", line 123, in destroy
+[metric_alignment.py-19]     self.__service.destroy_when_not_in_use()
+[metric_alignment.py-19] KeyboardInterrupt
+[lifecycle_manager-10] [INFO] [1796933078.649074198] [lifecycle_manager_sensor_navigation]: Destroying lifecycle_manager_sensor_navigation
+[run_slam-16] [INFO] [1796933078.674095927] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[sim_control.py-5] Traceback (most recent call last):
+[sim_control.py-5]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/sim_control.py", line 85, in <module>
+[sim_control.py-5]     main()
+[sim_control.py-5]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/sim_control.py", line 78, in main
+[sim_control.py-5]     node.cmd.publish(Twist())
+[sim_control.py-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+[sim_control.py-5]     self.__publisher.publish(msg)
+[sim_control.py-5] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[bt_navigator-9] [INFO] [1796933078.681502336] [bt_navigator]: Completed Cleaning up
+[bt_navigator-9] [INFO] [1796933078.681553103] [bt_navigator]: Destroying bond (bt_navigator) to lifecycle manager.
+[rviz2-21] Fatal glibc error: pthread_mutex_lock.c:450 (__pthread_mutex_lock_full): assertion failed: e != ESRCH || !robust
+[bt_navigator-9] [INFO] [1796933078.695619798] [bt_navigator]: Destroying
+[run_slam-16] [2026-12-10 23:04:38.701] [I] clear BoW database
+[run_slam-16] [2026-12-10 23:04:38.718] [I] clear map database
+[tof_range.py-4] Traceback (most recent call last):
+[tof_range.py-4]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/tof_range.py", line 48, in main
+[tof_range.py-4]     rclpy.spin(node)
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[tof_range.py-4]     executor.spin_once()
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[tof_range.py-4]     self._spin_once_impl(timeout_sec)
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[tof_range.py-4]     handler, entity, node = self.wait_for_ready_callbacks(
+[tof_range.py-4]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[tof_range.py-4]     return next(self._cb_iter)
+[tof_range.py-4]            ^^^^^^^^^^^^^^^^^^^
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 781, in _wait_for_ready_callbacks
+[tof_range.py-4]     wait_set.wait(timeout_nsec)
+[tof_range.py-4] KeyboardInterrupt
+[tof_range.py-4] 
+[tof_range.py-4] During handling of the above exception, another exception occurred:
+[tof_range.py-4] 
+[tof_range.py-4] Traceback (most recent call last):
+[tof_range.py-4]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/tof_range.py", line 55, in <module>
+[tof_range.py-4]     main()
+[tof_range.py-4]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/tof_range.py", line 51, in main
+[tof_range.py-4]     rclpy.shutdown()
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+[tof_range.py-4]     _shutdown(context=context)
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+[tof_range.py-4]     context.shutdown()
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+[tof_range.py-4]     self.__context.shutdown()
+[tof_range.py-4] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333
+[tof_range.py-4] Error in sys.excepthook:
+[tof_range.py-4] Traceback (most recent call last):
+[tof_range.py-4]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 228, in partial_apport_excepthook
+[tof_range.py-4]     return apport_excepthook(binary, exc_type, exc_obj, exc_tb)
+[tof_range.py-4]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[tof_range.py-4]   File "/usr/lib/python3/dist-packages/apport_python_hook.py", line 66, in apport_excepthook
+[tof_range.py-4]     import apport.report
+[tof_range.py-4]   File "/usr/lib/python3/dist-packages/apport/__init__.py", line 7, in <module>
+[tof_range.py-4]     from apport.packaging_impl import impl as packaging
+[tof_range.py-4]   File "/usr/lib/python3/dist-packages/apport/packaging_impl/__init__.py", line 33, in <module>
+[tof_range.py-4]     impl = load_packaging_implementation()
+[tof_range.py-4]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[tof_range.py-4]   File "/usr/lib/python3/dist-packages/apport/packaging_impl/__init__.py", line 27, in load_packaging_implementation
+[tof_range.py-4]     module = importlib.import_module(
+[tof_range.py-4]              ^^^^^^^^^^^^^^^^^^^^^^^^
+[tof_range.py-4]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+[tof_range.py-4]     return _bootstrap._gcd_import(name[level:], package, level)
+[tof_range.py-4]            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[tof_range.py-4]   File "/usr/lib/python3/dist-packages/apport/packaging_impl/apt_dpkg.py", line 49, in <module>
+[tof_range.py-4]     import apt
+[tof_range.py-4]   File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+[tof_range.py-4]   File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+[tof_range.py-4]   File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+[tof_range.py-4]   File "<frozen importlib._bootstrap_external>", line 991, in exec_module
+[tof_range.py-4]   File "<frozen importlib._bootstrap_external>", line 1112, in get_code
+[tof_range.py-4]   File "<frozen importlib._bootstrap_external>", line 723, in _validate_timestamp_pyc
+[tof_range.py-4]   File "<frozen importlib._bootstrap_external>", line 84, in _unpack_uint32
+[tof_range.py-4] KeyboardInterrupt
+[tof_range.py-4] 
+[tof_range.py-4] Original exception was:
+[tof_range.py-4] Traceback (most recent call last):
+[tof_range.py-4]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/tof_range.py", line 48, in main
+[tof_range.py-4]     rclpy.spin(node)
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[tof_range.py-4]     executor.spin_once()
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[tof_range.py-4]     self._spin_once_impl(timeout_sec)
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 907, in _spin_once_impl
+[tof_range.py-4]     handler, entity, node = self.wait_for_ready_callbacks(
+[tof_range.py-4]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 877, in wait_for_ready_callbacks
+[tof_range.py-4]     return next(self._cb_iter)
+[tof_range.py-4]            ^^^^^^^^^^^^^^^^^^^
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 781, in _wait_for_ready_callbacks
+[tof_range.py-4]     wait_set.wait(timeout_nsec)
+[tof_range.py-4] KeyboardInterrupt
+[tof_range.py-4] 
+[tof_range.py-4] During handling of the above exception, another exception occurred:
+[tof_range.py-4] 
+[tof_range.py-4] Traceback (most recent call last):
+[tof_range.py-4]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/tof_range.py", line 55, in <module>
+[tof_range.py-4]     main()
+[tof_range.py-4]   File "/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/tof_range.py", line 51, in main
+[tof_range.py-4]     rclpy.shutdown()
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 134, in shutdown
+[tof_range.py-4]     _shutdown(context=context)
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/utilities.py", line 82, in shutdown
+[tof_range.py-4]     context.shutdown()
+[tof_range.py-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/context.py", line 129, in shutdown
+[tof_range.py-4]     self.__context.shutdown()
+[tof_range.py-4] rclpy._rclpy_pybind11.RCLError: failed to shutdown: rcl_shutdown already called on the given context, at ./src/rcl/init.c:333
+[ERROR] [obstacle_mapping.py-11]: process has died [pid 1803376, exit code -2, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/obstacle_mapping.py --ros-args --params-file /tmp/launch_params_t2f03kj3 --params-file /tmp/launch_params_bomhpui3'].
+[ERROR] [sim_control.py-5]: process has died [pid 1803366, exit code -2, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/sim_control.py --ros-args --params-file /tmp/launch_params_kvsxcdt0'].
+[controller_server-6] [INFO] [1796933078.774442285] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-6] [INFO] [1796933078.784647429] [controller_server]: Cleaning up
+[controller_server-6] [INFO] [1796933078.785345555] [MPPIController]: Cleaned up MPPI Controller: FollowPath
+[controller_server-6] [INFO] [1796933078.785423162] [local_costmap.local_costmap]: Cleaning up
+[controller_server-6] [INFO] [1796933078.804558502] [controller_server]: Destroying bond (controller_server) to lifecycle manager.
+[controller_server-6] [INFO] [1796933078.806571349] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[controller_server-6] [INFO] [1796933078.808537982] [local_costmap.local_costmap]: Destroying
+[controller_server-6] [INFO] [1796933078.813312047] [controller_server]: Destroying
+[ERROR] [metric_alignment.py-19]: process has died [pid 1803396, exit code -2, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/metric_alignment.py --ros-args --params-file /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/heading_fusion.yaml'].
+[INFO] [run_slam-16]: process has finished cleanly [pid 1803387]
+[ERROR] [tof_range.py-4]: process has died [pid 1803365, exit code 1, cmd '/home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/lib/robomaster_sim/tof_range.py --ros-args --params-file /tmp/launch_params_hbvxbej6'].
+[ERROR] [python3-14]: process has died [pid 1803379, exit code -2, cmd '/usr/bin/python3 /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/lib/robomaster_navigation/relative_depth.py --ros-args --params-file /tmp/launch_params_sbnhy9tz'].
+[INFO] [controller_server-6]: process has finished cleanly [pid 1803367]
+[planner_server-7] [INFO] [1796933078.948271929] [planner_server]: Deactivating plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1796933078.948341361] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-7] [INFO] [1796933078.958635223] [planner_server]: Cleaning up
+[planner_server-7] [INFO] [1796933078.965834708] [global_costmap.global_costmap]: Cleaning up
+[planner_server-7] [INFO] [1796933078.967553102] [planner_server]: Cleaning up plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1796933078.967699349] [planner_server]: Destroying plugin GridBased of type NavfnPlanner
+[planner_server-7] [INFO] [1796933078.970934488] [planner_server]: Destroying bond (planner_server) to lifecycle manager.
+[planner_server-7] [INFO] [1796933078.971769820] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[planner_server-7] [INFO] [1796933078.972432254] [global_costmap.global_costmap]: Destroying
+[planner_server-7] [INFO] [1796933078.974890416] [planner_server]: Destroying
+[INFO] [planner_server-7]: process has finished cleanly [pid 1803370]
+[ERROR] [rviz2-21]: process has died [pid 1803401, exit code -6, cmd '/opt/ros/jazzy/lib/rviz2/rviz2 -d /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_navigation/share/robomaster_navigation/config/metric.rviz -f odom --ros-args --params-file /tmp/launch_params_ti5n7bkx'].
+[ERROR] [gz-1]: process has died [pid 1803362, exit code -11, cmd 'gz sim -r -s --render-engine ogre /home/nikifor/Projects/robomater-s1-vslam/ros2_ws/install/robomaster_sim/share/robomaster_sim/worlds/room.sdf'].
