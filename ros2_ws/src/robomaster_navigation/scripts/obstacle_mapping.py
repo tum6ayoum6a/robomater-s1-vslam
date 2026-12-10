@@ -9,6 +9,14 @@ from pathlib import Path
 
 import numpy as np
 import rclpy
+from floor_geometry import (
+    fit_inverse_depth,
+    floor_mask,
+    floor_plane_depth,
+    projected_floor_cells,
+    visible_floor_landmarks,
+)
+from geometry_msgs.msg import PoseWithCovarianceStamped
 from nav_msgs.msg import OccupancyGrid, Odometry
 from obstacle_grid import ObstacleGrid
 from rclpy.clock import Clock, ClockType
@@ -16,7 +24,8 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, qos_profile_sensor_data
 from rclpy.time import Time
-from sensor_msgs.msg import PointCloud2, Range
+from scipy.spatial.transform import Rotation
+from sensor_msgs.msg import CameraInfo, Image, Imu, PointCloud2, Range
 from sensor_msgs_py.point_cloud2 import read_points_numpy
 from std_msgs.msg import String
 from std_srvs.srv import Trigger
@@ -26,6 +35,17 @@ from tf2_ros import Buffer, TransformException, TransformListener
 class Mapping(Node):
     def __init__(self):
         super().__init__("obstacle_mapping")
+        self.camera_enabled = bool(self.declare_parameter("camera_map_enabled", False).value)
+        self.camera_range = float(self.declare_parameter("camera_max_range_m", 2.0).value)
+        self.mask_path = str(self.declare_parameter("camera_mask", "").value)
+        self.camera_info = None
+        self.raw_poses = deque(maxlen=500)
+        self.imu_samples = deque(maxlen=500)
+        self.pending_depth = deque(maxlen=2)
+        self.metric_xyz = None
+        self.metric_stamp = None
+        self.barrel_mask = None
+        self.last_floor_reason = None
         self.grid = ObstacleGrid()
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
@@ -39,6 +59,7 @@ class Mapping(Node):
         self.pending_range = deque(maxlen=100)
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.pub = self.create_publisher(OccupancyGrid, "/obstacles/map", qos)
+        self.navigation_map = self.create_publisher(OccupancyGrid, "/navigation/map", qos)
         self.create_subscription(String, "/localization/status", self.status, qos)
         self.create_subscription(
             Odometry, "/odom", lambda msg: self.pending_odom.append((time.monotonic(), msg)), 10
@@ -50,6 +71,36 @@ class Mapping(Node):
             qos_profile_sensor_data,
         )
         self.create_subscription(PointCloud2, "/localization/landmarks_metric", self.cloud, qos)
+        if self.camera_enabled:
+            self.create_subscription(
+                PointCloud2, "/localization/landmarks_metric_raw", self.raw_metric_cloud, qos
+            )
+        self.floor_status = self.create_publisher(String, "/perception/floor_status", 10)
+        self.floor_debug = self.create_publisher(
+            Image, "/perception/floor_mask", qos_profile_sensor_data
+        )
+        if self.camera_enabled:
+            self.create_subscription(
+                CameraInfo,
+                "/camera/camera_info",
+                lambda m: setattr(self, "camera_info", m),
+                qos_profile_sensor_data,
+            )
+            self.create_subscription(
+                PoseWithCovarianceStamped,
+                "/localization/visual_pose_raw_metric",
+                lambda m: self.raw_poses.append(m),
+                20,
+            )
+            self.create_subscription(
+                Imu, "/imu/data", lambda m: self.imu_samples.append(m), qos_profile_sensor_data
+            )
+            self.create_subscription(
+                Image,
+                "/perception/relative_depth",
+                lambda m: self.pending_depth.append((time.monotonic(), m)),
+                qos_profile_sensor_data,
+            )
         self.create_service(Trigger, "/obstacles/save_map", self.save)
         self.create_service(Trigger, "/obstacles/reset_map", self.reset)
         self.create_timer(1.0, self.publish, clock=Clock(clock_type=ClockType.STEADY_TIME))
@@ -73,6 +124,147 @@ class Mapping(Node):
                     break  # Visual map TF lags odom/ToF; retry without inventing timestamps.
                 queue.popleft()
                 handler(msg)
+        if getattr(self, "camera_enabled", False):
+            while self.pending_depth:
+                received, msg = self.pending_depth.popleft()
+                if time.monotonic() - received > 1.5:
+                    continue
+                try:
+                    self.process_depth(msg)
+                except TransformException:
+                    self.pending_depth.appendleft((received, msg))
+                    break
+                except (ValueError, OSError) as error:
+                    self.floor_report(state="waiting", reason=str(error))
+
+    def clear_camera_state(self):
+        self.pending_depth.clear()
+        self.raw_poses.clear()
+        self.metric_xyz = self.metric_stamp = None
+
+    @staticmethod
+    def seconds(stamp):
+        return stamp.sec + stamp.nanosec * 1e-9
+
+    @staticmethod
+    def transform_matrix(transform):
+        q, p = transform.rotation, transform.translation
+        result = np.eye(4)
+        result[:3, :3] = Rotation.from_quat([q.x, q.y, q.z, q.w]).as_matrix()
+        result[:3, 3] = [p.x, p.y, p.z]
+        return result
+
+    def floor_report(self, **data):
+        data["updated_unix_s"] = time.time()
+        self.floor_status.publish(String(data=json.dumps(data)))
+        reason = data.get("reason", data.get("state"))
+        if reason != self.last_floor_reason:
+            self.get_logger().info("Camera floor: " + str(reason))
+            self.last_floor_reason = reason
+
+    def process_depth(self, msg):
+        now = self.get_clock().now().nanoseconds * 1e-9
+        t = self.seconds(msg.header.stamp)
+        if not -0.1 <= now - t <= 0.5:
+            raise ValueError("relative depth timestamp stale")
+        info = self.camera_info
+        if info is None or info.width != msg.width or info.height != msg.height:
+            raise ValueError("waiting for matching CameraInfo")
+        if info.header.frame_id != msg.header.frame_id:
+            raise ValueError("CameraInfo optical frame mismatch")
+        if any(abs(d) > 1e-8 for d in info.d):
+            raise ValueError("camera input must be rectified (D=0)")
+        k = np.asarray(info.k, dtype=float).reshape(3, 3)
+        if not np.isfinite(k).all() or k[0, 0] <= 0 or k[1, 1] <= 0:
+            raise ValueError("invalid camera intrinsics")
+        if self.metric_xyz is None or abs(t - self.metric_stamp) > 1.0:
+            raise ValueError("waiting for fresh metric landmarks")
+        if not self.raw_poses or not self.imu_samples:
+            raise ValueError("waiting for visual pose and IMU")
+        pose = min(self.raw_poses, key=lambda m: abs(self.seconds(m.header.stamp) - t))
+        imu = min(self.imu_samples, key=lambda m: abs(self.seconds(m.header.stamp) - t))
+        if (
+            abs(self.seconds(pose.header.stamp) - t) > 0.08
+            or abs(self.seconds(imu.header.stamp) - t) > 0.1
+        ):
+            raise ValueError("camera/pose/IMU not synchronized")
+        acceleration = np.array(
+            [imu.linear_acceleration.x, imu.linear_acceleration.y, imu.linear_acceleration.z]
+        )
+        angular = np.array([imu.angular_velocity.x, imu.angular_velocity.y, imu.angular_velocity.z])
+        if imu.header.frame_id != "base_link":
+            base_imu = self.transform_matrix(
+                self.tf.lookup_transform(
+                    "base_link", imu.header.frame_id, Time.from_msg(imu.header.stamp)
+                ).transform
+            )
+            acceleration = base_imu[:3, :3] @ acceleration
+            angular = base_imu[:3, :3] @ angular
+        if not 8.0 < np.linalg.norm(acceleration) < 12.0 or np.linalg.norm(acceleration[:2]) > 1.2:
+            raise ValueError("flat-floor assumption invalid or acceleration too large")
+        if abs(angular[2]) > 0.6:
+            raise ValueError("turn too fast for reliable floor evidence")
+        base_opt = self.transform_matrix(
+            self.tf.lookup_transform(
+                "base_link", msg.header.frame_id, Time.from_msg(msg.header.stamp)
+            ).transform
+        )
+        fused_opt = self.transform_matrix(self.pose(msg.header.frame_id, msg.header.stamp))
+        base = self.transform_matrix(self.pose("base_link", msg.header.stamp))
+        q, p = pose.pose.pose.orientation, pose.pose.pose.position
+        raw_base = np.eye(4)
+        raw_base[:3, :3] = Rotation.from_quat([q.x, q.y, q.z, q.w]).as_matrix()
+        raw_base[:3, 3] = [p.x, p.y, p.z]
+        raw_opt = raw_base @ base_opt
+        if msg.encoding != "32FC1" or msg.is_bigendian:
+            raise ValueError("expected little-endian float relative depth")
+        relative = np.frombuffer(msg.data, dtype="<f4").reshape(msg.height, msg.step // 4)[
+            :, : msg.width
+        ]
+        if self.barrel_mask is None:
+            from PIL import Image as PillowImage
+
+            mask = np.array(PillowImage.open(self.mask_path).convert("L"))
+            if mask.shape != relative.shape:
+                raise ValueError("camera exclusion mask resolution mismatch")
+            self.barrel_mask = mask
+        floor_z = base[2, 3] - 0.115
+        camera_points = visible_floor_landmarks(
+            self.metric_xyz, raw_opt, k, relative.shape, floor_z
+        )
+        camera_points = floor_plane_depth(camera_points, fused_opt, floor_z)
+        fit = fit_inverse_depth(relative, camera_points, k)
+        fit["source"] = "slam_floor_rays_and_known_ground_plane"
+        mask = floor_mask(
+            relative, fit, k, fused_opt, floor_z, self.barrel_mask, max_range=self.camera_range
+        )
+        yy, xx, free = projected_floor_cells(
+            self.grid,
+            mask,
+            k,
+            fused_opt,
+            floor_z,
+            base[:2, 3],
+            self.camera_range,
+            visibility_mask=self.barrel_mask,
+        )
+        self.grid.camera_observation(yy, xx, free, fused_opt[:2, 3])
+        debug = Image()
+        debug.header = msg.header
+        debug.height, debug.width = msg.height, msg.width
+        debug.encoding = "mono8"
+        debug.step = msg.width
+        debug.data = (mask.astype(np.uint8) * 255).tobytes()
+        self.floor_debug.publish(debug)
+        self.floor_report(
+            state="ready",
+            fit=fit,
+            floor_pixels=int(mask.sum()),
+            visible_ground_cells=len(yy),
+            candidate_cells=int(free.sum()),
+            confirmed_camera_cells=int((self.grid.camera_votes >= 2).sum()),
+            camera_range_m=self.camera_range,
+        )
 
     def status(self, msg):
         data = json.loads(msg.data)
@@ -82,6 +274,8 @@ class Mapping(Node):
             self.floor_z = None
             self.pending_odom.clear()
             self.pending_range.clear()
+            if getattr(self, "camera_enabled", False):
+                self.clear_camera_state()
             self.get_logger().warning("Cleared obstacle grid after visual map revision")
         self.map_revision = revision
         self.usable = data.get("usable", False)
@@ -129,9 +323,15 @@ class Mapping(Node):
         yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
         self.grid.range_arc(t.translation.x, t.translation.y, yaw, msg.range, msg.field_of_view)
 
+    def raw_metric_cloud(self, msg):
+        if self.ready() and msg.header.frame_id == "map":
+            self.metric_xyz = read_points_numpy(msg, field_names=("x", "y", "z")).astype(float)
+            self.metric_stamp = self.seconds(msg.header.stamp)
+
     def cloud(self, msg):
         if self.ready() and self.floor_z is not None and msg.header.frame_id == "map":
-            self.grid.landmarks(read_points_numpy(msg, field_names=("x", "y", "z")), self.floor_z)
+            xyz = read_points_numpy(msg, field_names=("x", "y", "z"))
+            self.grid.landmarks(xyz, self.floor_z)
 
     def publish(self):
         if self.floor_z is None:
@@ -143,12 +343,20 @@ class Mapping(Node):
         msg.info.width = msg.info.height = self.grid.n
         msg.info.origin.position.x = msg.info.origin.position.y = self.grid.origin
         msg.info.origin.orientation.w = 1.0
-        msg.data = self.grid.data().ravel().tolist()
+        grid = self.grid.data()
+        msg.data = grid.ravel().tolist()
         self.pub.publish(msg)
+        # Nav2 MPPI may treat NO_INFORMATION as traversable when tracking unknown.
+        # Preserve the true tri-state map for RViz/export, but forbid unknown in
+        # both navigation costmaps instead of relying solely on the command gate.
+        msg.data = np.where(grid < 0, 100, grid).astype(np.int8).ravel().tolist()
+        self.navigation_map.publish(msg)
 
     def reset(self, request, response):
         self.grid = ObstacleGrid()
         self.floor_z = None
+        if self.camera_enabled:
+            self.clear_camera_state()
         response.success, response.message = (
             True,
             "Grid reset; reset after SLAM/alignment reset as well",

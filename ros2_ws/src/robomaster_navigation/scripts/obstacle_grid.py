@@ -13,6 +13,8 @@ class ObstacleGrid:
         self.n = int(round(size / resolution))
         self.origin = -self.n * resolution / 2
         self.free = np.zeros((self.n, self.n), dtype=bool)
+        self.camera_votes = np.zeros_like(self.free, dtype=np.uint8)
+        self.camera_last_xy = np.full((self.n, self.n, 2), np.nan, dtype=np.float32)
         self.tof = np.zeros_like(self.free)
         self.visual = np.zeros_like(self.free)
         self.yy, self.xx = np.mgrid[: self.n, : self.n]
@@ -55,8 +57,24 @@ class ObstacleGrid:
             cells = cells[((cells >= 0) & (cells < self.n)).all(axis=1)]
             self.visual[cells[:, 1], cells[:, 0]] = True
 
+    def camera_observation(self, yy, xx, floor, camera_xy, baseline=0.05):
+        # A repeated inference at the same pose does not corroborate free space.
+        if not len(yy):
+            return
+        reject = ~floor
+        self.camera_votes[yy[reject], xx[reject]] = 0
+        self.camera_last_xy[yy[reject], xx[reject]] = np.nan
+        y, x = yy[floor], xx[floor]
+        previous = self.camera_last_xy[y, x]
+        independent = ~np.isfinite(previous).all(axis=1) | (
+            np.linalg.norm(previous - camera_xy, axis=1) >= baseline
+        )
+        y, x = y[independent], x[independent]
+        self.camera_votes[y, x] = np.minimum(self.camera_votes[y, x] + 1, 3)
+        self.camera_last_xy[y, x] = camera_xy
+
     def data(self):
         result = np.full((self.n, self.n), -1, dtype=np.int8)
-        result[self.free] = 0
+        result[self.free | (self.camera_votes >= 2)] = 0
         result[self.tof | self.visual] = 100
         return result

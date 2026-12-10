@@ -201,3 +201,5 @@ smoke-test трекинга, не измерение точности или о�
 Аппаратный рендеринг и план переноса frontend SLAM на GPU: [GPU_ACCELERATION.md](GPU_ACCELERATION.md).
 
 Согласование курса с IMU, проверка смещения ориентиров и автоматическое ожидание стабильной карты: [IMU_MAP_STABILITY.md](IMU_MAP_STABILITY.md).
+
+Карта свободного пола впереди робота по RGB/stella и относительной глубине, запуск RViz и Nav2: [CAMERA_MAPPING.md](CAMERA_MAPPING.md).

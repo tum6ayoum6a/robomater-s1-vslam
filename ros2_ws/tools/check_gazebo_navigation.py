@@ -89,6 +89,7 @@ def main():
             "robomaster_navigation",
             "demo.launch.py",
             "navigation:=true",
+            "camera_map:=false",
             "vslam:=true",
             "metric:=true",
             "bootstrap:=true",

@@ -85,3 +85,7 @@ NVIDIA CUDA не переносится напрямую на NPU RK3588. Для
 Данные: `benchmarks/stella_vslam/2026-12-10/gpu-selection`. CUDA Driver API также проверена отдельно: `cuInit=0`, найден один CUDA device; CUDA-экстрактор SLAM этим не включается.
 
 Дополнительно камера Gazebo реально проверена на NVIDIA вместе со stella и Nav2: итоговый прогон NavigateToPose прошёл. Есть и сохранённый первый отказ следования; результаты не являются замером ускорения. Отчёты: `benchmarks/stella_vslam/2026-12-10/navigation-recovery`.
+
+## GPU для карты по камере
+
+Контур [CAMERA_MAPPING.md](CAMERA_MAPPING.md) добавляет Depth Anything V2 Small на PyTorch CUDA для относительной глубины. Это дополнительный узел карты, а не перенос stella на GPU. Он обрабатывает только последний RGB-кадр, максимум 2 Гц; TF, EKF и Nav2 остаются отдельными процессами. Выбор: `perception_device:=auto`, `cuda` или `cpu`. Рендеринг RViz/Gazebo по-прежнему выбирается независимо через `rendering:=auto`.
