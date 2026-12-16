@@ -33,7 +33,7 @@ config = ConnectionConfig(
 | `command_timeout` | `3.0` | Секунды до ACK команды |
 | `action_timeout` | `15.0` | Общий срок команды башни: ACK + terminal push |
 | `heartbeat_interval` | `1.0` | Пауза после успешного heartbeat ACK |
-| `prepare_on_connect` | `True` | Автоматический Chassis Lead и recenter |
+| `prepare_on_connect` | `True` | Автоматически FREE → recenter → Chassis Lead |
 
 `0.0.0.0` как `local_ip` не принимается: для callback-маршрута нужен реальный
 адрес адаптера. Для автовыбора оставляйте `None`. При проверке типов/диапазонов

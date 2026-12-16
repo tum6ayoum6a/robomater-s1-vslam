@@ -280,7 +280,7 @@ class Robot:
         )
 
     async def connect(self) -> None:
-        """Connect once. By default this moves the gimbal: CHASSIS_LEAD + recenter."""
+        """Connect once. By default this moves the gimbal: FREE, recenter, then CHASSIS_LEAD."""
         if self._used or self._closing:
             raise RuntimeError("Create a new Robot instance for each connection")
         self._used = True
@@ -354,12 +354,13 @@ class Robot:
             raise
 
     async def prepare(self) -> ActionResult:
-        """Set CHASSIS_LEAD, verify mode, and wait for successful gimbal centering."""
+        """Center independently in FREE, then enable and verify CHASSIS_LEAD."""
+        await self.set_mode(Mode.FREE)
+        result = await self.gimbal.recenter()
         await self.set_mode(Mode.CHASSIS_LEAD)
         if await self.get_mode() != Mode.CHASSIS_LEAD:
             raise ProtocolError("Robot did not switch to CHASSIS_LEAD")
-        result = await self.gimbal.recenter()
-        log.info("Startup complete: CHASSIS_LEAD, recenter succeeded")
+        log.info("Startup complete: recenter succeeded, then CHASSIS_LEAD enabled")
         return result
 
     async def set_mode(self, mode: Mode | str) -> None:

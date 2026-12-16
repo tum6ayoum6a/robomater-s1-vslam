@@ -60,7 +60,11 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(route.payload[4:8], b"\x7f\x00\x00\x01")
         commands = [p.cmdid for p in self.fake.commands]
         self.assertLess(commands.index(0xD1), commands.index(0x46))
-        self.assertLess(commands.index(0x46), commands.index(0xB2))
+        startup = [p for p in self.fake.commands if p.cmdid in (0x46, 0xB2)]
+        self.assertEqual(
+            [(p.cmdid, p.payload[0]) for p in startup[:4]],
+            [(0x46, 0), (0xB2, startup[1].payload[0]), (0x46, 0), (0x46, 2)],
+        )
         self.assertFalse(robot.is_connected)
 
     async def test_recenter_waits_for_terminal_push(self):
@@ -83,6 +87,20 @@ class IntegrationTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(ActionFailed):
             await robot.connect()
         self.assertFalse(robot.is_connected)
+        self.assertFalse(any(p.cmdid == 0x46 and p.payload == b"\x02" for p in self.fake.commands))
+
+    async def test_prepare_waits_for_centering_before_follow_mode(self):
+        self.fake.action_delay = 0.09
+        async with self.robot(prepare_on_connect=False) as robot:
+            task = asyncio.create_task(robot.prepare())
+            await asyncio.sleep(0.025)
+            self.assertFalse(task.done())
+            self.assertEqual(self.fake.mode, 0)
+            self.assertFalse(
+                any(p.cmdid == 0x46 and p.payload == b"\x02" for p in self.fake.commands)
+            )
+            await task
+            self.assertEqual(self.fake.mode, 2)
 
     async def test_action_timeout_marks_outcome_unknown(self):
         self.fake.omit_action_push = True
