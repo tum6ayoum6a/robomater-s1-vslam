@@ -163,6 +163,7 @@ class Alignment(Node):
         self.create_subscription(JointState, "/joint_states", self.on_joints, 10)
         self.create_service(Trigger, "/localization/reset_alignment", self.reset)
         self.create_service(Trigger, "/localization/save_metric_map", self.save_map)
+        self.create_timer(0.2, self.recover_lost, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.create_timer(0.5, self.report, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.create_timer(
             0.05, self.refresh_transform, clock=Clock(clock_type=ClockType.STEADY_TIME)
@@ -178,6 +179,26 @@ class Alignment(Node):
         ):
             self.reset(None, Trigger.Response())
 
+    def recover_lost(self):
+        """Recovery must also run when stella produces no pose at all."""
+        if self.solution is None or self.tracking.get("state") != "Lost" or not self.odom:
+            return
+        t, odom = self.odom[-1]
+        now = self.get_clock().now().nanoseconds * 1e-9
+        if not 0 <= now - t < 0.15 or not self.centered(t):
+            return
+        if not self.imu or min(abs(stamp - t) for stamp, _ in self.imu) > 0.08:
+            return
+        try:
+            transform = self.buffer.lookup_transform("base_link", "camera_link", rclpy.time.Time())
+            q, p = transform.transform.rotation, transform.transform.translation
+            base_camera = np.eye(4)
+            base_camera[:3, :3] = Rotation.from_quat([q.x, q.y, q.z, q.w]).as_matrix()
+            base_camera[:3, 3] = [p.x, p.y, p.z]
+            self.maybe_relocalize(matrix(odom.pose.pose), base_camera, odom.header.stamp, lost=True)
+        except (ValueError, TransformException):
+            return
+
     def reject_pose(self, reason):
         self.rejected_poses += 1
         self.reason = reason
@@ -189,13 +210,13 @@ class Alignment(Node):
             }
             self.report()
 
-    def maybe_relocalize(self, local_base, base_camera, stamp):
+    def maybe_relocalize(self, local_base, base_camera, stamp, lost=False):
         # This requests native feature matching; it never publishes an accepted
         # pose itself. Limit dead-reckoning priors to a short, bounded interval.
         t = stamp_seconds(stamp)
         anchors = self.map_anchors.diagnostics
         if (
-            self.rejected_poses < 3
+            (self.rejected_poses < 3 and not lost)
             or self.relocalization_requests >= 2
             or self.last_accepted_ros is None
             or not 0 < t - self.last_accepted_ros < 5.0
