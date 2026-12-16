@@ -30,6 +30,19 @@ class Check(Node):
         super().__init__("check_camera_navigation")
         self.output = output
         self.state = {}
+        self.video = None
+        if os.environ.get("ROBOMASTER_RECORD_VIDEO") == "true":
+            from ride_video import RideVideo
+
+            self.video = RideVideo(output)
+            from rclpy.clock import Clock, ClockType
+
+            self.create_timer(
+                0.2, lambda: self.video.frame(self), clock=Clock(clock_type=ClockType.STEADY_TIME)
+            )
+        self.inertial_samples = 0
+        self.inertial_motion_samples = 0
+        self.inertial_peak_acceleration = 0.0
         self.map = None
         self.odom = None
         self.trace = []
@@ -50,6 +63,7 @@ class Check(Node):
                 lambda m, k=key: self.state.update({k: json.loads(m.data)}),
                 qos if key == "localization" else 10,
             )
+        self.create_subscription(String, "/localization/inertial_status", self.inertial, 10)
         self.create_subscription(
             String,
             "/simulation/bootstrap_status",
@@ -86,6 +100,16 @@ class Check(Node):
         self.pub = self.create_publisher(Twist, "/cmd_vel", 10)
         self.client = ActionClient(self, NavigateToPose, "navigate_to_pose")
         self.create_timer(1.0, self.progress)
+
+    def inertial(self, msg):
+        value = json.loads(msg.data)
+        self.state["inertial"] = value
+        if value.get("acceleration_fused"):
+            self.inertial_samples += 1
+            acceleration = float(np.linalg.norm(value["linear_acceleration_m_s2"][:2]))
+            self.inertial_peak_acceleration = max(self.inertial_peak_acceleration, acceleration)
+            if not value.get("stationary"):
+                self.inertial_motion_samples += 1
 
     def progress(self):
         if os.environ.get("ROBOMASTER_TEST_RVIZ") == "true":
@@ -346,12 +370,20 @@ def main():
         node.wait(saved.done, 10)
         assert saved.result().success, "map export failed"
         report["map_file"] = saved.result().message
+        report["inertial"] = dict(
+            acceleration_samples=node.inertial_samples,
+            moving_acceleration_samples=node.inertial_motion_samples,
+            peak_planar_acceleration_m_s2=node.inertial_peak_acceleration,
+        )
+        assert node.inertial_motion_samples > 10, "accelerometer not used during motion"
+        assert node.inertial_peak_acceleration > 0.01, "no measured dynamic acceleration"
         report["passed"] = True
     except Exception as error:
         report["error"] = str(error)
         raise
     finally:
-        node.pub.publish(Twist())
+        if rclpy.ok():
+            node.pub.publish(Twist())
         node.dump("final")
         report["wall_s"] = time.monotonic() - start
         report["state"] = node.state
@@ -376,6 +408,8 @@ def main():
             os.killpg(process.pid, signal.SIGKILL)
             process.wait()
         log.close()
+        if node.video:
+            node.video.close()
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()

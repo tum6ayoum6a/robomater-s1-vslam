@@ -1,4 +1,4 @@
-"""Wheel/gyro local EKF plus experimental monocular Sim(3) alignment."""
+"""Wheel/gyro/accelerometer local EKF plus experimental monocular Sim(3) alignment."""
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
