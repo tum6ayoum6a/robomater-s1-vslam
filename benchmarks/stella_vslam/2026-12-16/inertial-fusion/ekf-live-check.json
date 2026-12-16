@@ -1,0 +1,7 @@
+{
+  "imu_input_samples": 604,
+  "ekf_acceleration_samples": 174,
+  "imu_peak_xy_m_s2": 1.4140787638052301,
+  "ekf_peak_xy_m_s2": 0.31641102661615605,
+  "odom_samples": 173
+}
