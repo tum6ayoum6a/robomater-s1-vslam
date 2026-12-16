@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Supply explicit, configurable simulation covariance assumptions to the local EKF."""
+"""Prepare wheel velocities and calibrated, gravity-compensated IMU for the local EKF."""
 
 import copy
+import json
 import math
 
+import numpy as np
 import rclpy
+from inertial import Inertial
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Imu
+from std_msgs.msg import String
 
 
 class Inputs(Node):
@@ -18,6 +22,14 @@ class Inputs(Node):
         self.gyro_variance = self.declare_parameter("gyro_variance", 0.0004).value
         if not all(math.isfinite(v) and v > 0 for v in (self.wheel_variance, self.gyro_variance)):
             raise ValueError("Covariance variances must be finite and positive")
+        self.accel_variance = self.declare_parameter("acceleration_variance", 0.04).value
+        if not math.isfinite(self.accel_variance) or self.accel_variance <= 0:
+            raise ValueError("Positive acceleration variance required")
+        self.inertial = Inertial()
+        self.wheel_stationary = False
+        self.wheel_stamp = -math.inf
+        self.last_status = -math.inf
+        self.status_pub = self.create_publisher(String, "/localization/inertial_status", 10)
         self.wheel_pub = self.create_publisher(Odometry, "/localization/wheel_input", 10)
         self.imu_pub = self.create_publisher(Imu, "/localization/imu_input", 10)
         self.create_subscription(Odometry, "/wheel/odometry", self.wheel, qos_profile_sensor_data)
@@ -26,6 +38,11 @@ class Inputs(Node):
     def wheel(self, msg):
         if not all(math.isfinite(v) for v in (msg.twist.twist.linear.x, msg.twist.twist.linear.y)):
             return
+        self.wheel_stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        self.wheel_stationary = (
+            math.hypot(msg.twist.twist.linear.x, msg.twist.twist.linear.y) < 0.01
+            and abs(msg.twist.twist.angular.z) < 0.015
+        )
         out = copy.deepcopy(msg)
         out.child_frame_id = "base_link"
         out.twist.covariance = [0.0] * 36
@@ -33,14 +50,54 @@ class Inputs(Node):
         self.wheel_pub.publish(out)
 
     def imu(self, msg):
-        if not math.isfinite(msg.angular_velocity.z):
+        # This adapter requires an IMU mounted at base_link, FLU, acceleration
+        # including gravity. A hardware bridge must transform axes/units first.
+        if msg.header.frame_id != "base_link":
             return
+        a = np.array(
+            [msg.linear_acceleration.x, msg.linear_acceleration.y, msg.linear_acceleration.z]
+        )
+        w = np.array([msg.angular_velocity.x, msg.angular_velocity.y, msg.angular_velocity.z])
+        if not np.isfinite(np.r_[a, w]).all():
+            return
+        t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        stationary = abs(t - self.wheel_stamp) < 0.1 and self.wheel_stationary
+        result = self.inertial.update(a, w, t, stationary)
         out = copy.deepcopy(msg)
         out.orientation_covariance[0] = -1.0
-        out.linear_acceleration_covariance[0] = -1.0
+        out.linear_acceleration_covariance = [-1.0] + [0.0] * 8
         out.angular_velocity_covariance = [0.0] * 9
-        out.angular_velocity_covariance[8] = self.gyro_variance
+        for i in (0, 4, 8):
+            out.angular_velocity_covariance[i] = self.gyro_variance
+        accepted = False
+        if result is not None:
+            linear, corrected = result
+            out.angular_velocity.x, out.angular_velocity.y, out.angular_velocity.z = map(
+                float, corrected
+            )
+            accepted = np.linalg.norm(linear) < 4.0
+            if accepted:
+                out.linear_acceleration.x, out.linear_acceleration.y, out.linear_acceleration.z = (
+                    map(float, linear)
+                )
+                out.linear_acceleration_covariance = [0.0] * 9
+                for i in (0, 4, 8):
+                    out.linear_acceleration_covariance[i] = self.accel_variance
         self.imu_pub.publish(out)
+        if t - self.last_status >= 0.5 or t < self.last_status:
+            self.last_status = t
+            status = String()
+            status.data = json.dumps(
+                dict(
+                    calibrated=self.inertial.ready,
+                    acceleration_fused=bool(accepted),
+                    gyro_bias_rad_s=self.inertial.bias.tolist(),
+                    linear_acceleration_m_s2=None if result is None else result[0].tolist(),
+                    stamp_ros_s=t,
+                    stationary=bool(stationary),
+                )
+            )
+            self.status_pub.publish(status)
 
 
 def main():

@@ -28,6 +28,13 @@ def main():
         String, "/localization/status", lambda m: state.update(localization=json.loads(m.data)), qos
     )
 
+    node.create_subscription(
+        String,
+        "/localization/inertial_status",
+        lambda m: state.update(inertial=json.loads(m.data)),
+        10,
+    )
+
     def announce(stage):
         status.publish(String(data=stage))
         node.get_logger().info("Simulation bootstrap: " + stage)
@@ -54,6 +61,13 @@ def main():
         if math.hypot(p.x, p.y) > 0.15 or abs(yaw) > 0.15:
             raise RuntimeError("Bootstrap only starts at the initial room pose; restart simulation")
         simulation_verified = True
+        announce("calibrating IMU: hold stationary")
+        deadline = time.monotonic() + 30
+        while not state.get("inertial", {}).get("calibrated", False):
+            pub.publish(Twist())
+            rclpy.spin_once(node, timeout_sec=0.05)
+            if time.monotonic() > deadline:
+                raise RuntimeError("IMU stationary calibration failed; inspect inertial_status")
         announce("moving: do not run teleop until bootstrap finishes")
         segments = [(-0.12, 0.0, 7), (0.0, 0.12, 5), (0.12, 0.0, 5)] + [
             (-0.12, 0.0, 4),
