@@ -61,14 +61,19 @@ def generate_launch_description():
             parameters=[
                 {
                     "use_sim_time": LaunchConfiguration("use_sim_time"),
-                    "autostart": True,
+                    "autostart": False,
                     "node_names": [name for _, name in servers],
                 }
             ],
             output="screen",
         )
     ]
-    for name in ("obstacle_mapping.py", "navigation_guard.py", "navigation_gateway.py"):
+    for name in (
+        "obstacle_mapping.py",
+        "navigation_guard.py",
+        "navigation_gateway.py",
+        "navigation_startup.py",
+    ):
         node = Node(
             package="robomaster_navigation",
             executable=name,
