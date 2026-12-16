@@ -29,8 +29,9 @@ Plaintext проще: отдельный TCP-канал и строки с `;`, 
 
 ```text
 command;
-robot mode chassis_lead;
+robot mode free;
 gimbal recenter;
+robot mode chassis_lead;
 stream on;
 ```
 
@@ -76,8 +77,9 @@ NumPy, PyAV или OpenCV до фактического запуска соот�
    ошибкой и требует явного правильного local_ip.
 6. Включить SDK (`3f/d1`), запустить heartbeat (`3f/d5`).
 7. Сбросить DDS-node и добавить node SDK host=201.
-8. По умолчанию установить Chassis Lead, прочитать режим, выполнить recenter и
-   дождаться terminal success.
+8. По умолчанию включить FREE, выполнить recenter и дождаться terminal success.
+   Затем включить Chassis Lead и проверить прочитанный режим. При ошибке
+   центрирования Chassis Lead не включается.
 
 Первый клиент не открывает FTP, не сканирует все модули EP и не включает vision,
 потому что это не требуется нашим базовым задачам. Эти отличия от полной

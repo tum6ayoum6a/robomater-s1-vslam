@@ -1,4 +1,4 @@
-"""Повернуть башню, затем вернуть Chassis Lead и центрирование."""
+"""Повернуть башню, центрировать, затем включить Chassis Lead."""
 
 import asyncio
 
@@ -12,7 +12,7 @@ async def main():
         await robot.set_mode(Mode.FREE)
         await robot.gimbal.moveto(pitch=5, yaw=10, speed=20)
         await asyncio.sleep(1)
-        await robot.prepare()  # Chassis Lead + возврат башни в ноль.
+        await robot.prepare()  # Возврат в ноль, затем Chassis Lead.
 
 
 if __name__ == "__main__":

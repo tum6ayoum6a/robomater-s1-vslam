@@ -27,7 +27,7 @@ DEBUG показывает payload сетевых пакетов. Перед п�
 | Robot selected другой PC IP | Неправильный адаптер/маршрут; задать реальный `--local-ip` и переподключиться |
 | Timeout `3f/d1` | Route настроился, но не приходит ответ SDK enable; UDP 20020 и обратный PC UDP-порт |
 | Timeout DDS `48/..` | SDK mode, поддержка firmware, активная сессия другого клиента; сохранить retcode/hex |
-| Chassis Lead прочитан, recenter timeout | Проверить ACK `3f/b2` и push `3f/b1`; не подменять успехом sleep |
+| FREE включён, recenter timeout | Проверить ACK `3f/b2` и push `3f/b1`; не подменять успехом sleep |
 | `Previous action outcome unknown` | После timeout/отмены нужна новая сессия Robot и визуальная проверка состояния |
 | Heartbeat failed | Потеря Wi-Fi/маршрута, робот выключен, сеть перегружена или event loop заблокирован |
 | IMU ACK есть, samples нет | UID/payload/частота конкретной прошивки; DEBUG-лог push; проверить официальный SDK |
