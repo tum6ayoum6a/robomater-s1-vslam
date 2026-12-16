@@ -70,3 +70,14 @@ class TestInertialAdapter(unittest.TestCase):
         m.header.frame_id = "untransformed_imu"
         self.node.imu(m)
         self.assertEqual(len(self.node.imu_pub.values), 1)
+
+    def test_unavailable_acceleration_preserves_gyro(self):
+        m = self.message(0)
+        m.linear_acceleration.x = float("nan")
+        m.linear_acceleration_covariance[0] = -1
+        m.angular_velocity.z = 0.1
+        self.node.imu(m)
+        out = self.node.imu_pub.values[-1]
+        self.assertEqual(out.linear_acceleration_covariance[0], -1)
+        self.assertEqual(out.angular_velocity.z, 0.1)
+        self.assertFalse(self.node.inertial.ready)

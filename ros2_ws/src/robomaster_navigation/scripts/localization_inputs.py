@@ -58,17 +58,22 @@ class Inputs(Node):
             [msg.linear_acceleration.x, msg.linear_acceleration.y, msg.linear_acceleration.z]
         )
         w = np.array([msg.angular_velocity.x, msg.angular_velocity.y, msg.angular_velocity.z])
-        if not np.isfinite(np.r_[a, w]).all():
+        if not np.isfinite(w).all() or msg.angular_velocity_covariance[0] < 0:
             return
         t = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
         stationary = abs(t - self.wheel_stamp) < 0.1 and self.wheel_stationary
-        result = self.inertial.update(a, w, t, stationary)
+        acceleration_available = np.isfinite(a).all() and msg.linear_acceleration_covariance[0] >= 0
+        result = self.inertial.update(a, w, t, stationary) if acceleration_available else None
         out = copy.deepcopy(msg)
         out.orientation_covariance[0] = -1.0
         out.linear_acceleration_covariance = [-1.0] + [0.0] * 8
         out.angular_velocity_covariance = [0.0] * 9
         for i in (0, 4, 8):
             out.angular_velocity_covariance[i] = self.gyro_variance
+        corrected = w - self.inertial.bias if self.inertial.ready else w
+        out.angular_velocity.x, out.angular_velocity.y, out.angular_velocity.z = map(
+            float, corrected
+        )
         accepted = False
         if result is not None:
             linear, corrected = result
