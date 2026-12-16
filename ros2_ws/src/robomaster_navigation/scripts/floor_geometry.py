@@ -9,27 +9,66 @@ import numpy as np
 from scipy.ndimage import binary_erosion
 
 
-def visible_floor_landmarks(points, camera_transform, k, shape, floor_z, tolerance=0.04):
+def visible_floor_landmarks(
+    points,
+    camera_transform,
+    k,
+    shape,
+    floor_z,
+    tolerance=0.04,
+    diagnostics=None,
+    visibility_mask=None,
+):
     """Select floor anchors after a sparse all-surface z-buffer, not before it.
 
     Relative-depth models have local surface bias: a wall-dominated fit need not
     describe the floor. The local fit still needs measured, metric SLAM anchors.
     """
     xyz = np.asarray(points, dtype=float).reshape(-1, 3)
+    if diagnostics is None:
+        diagnostics = {}
+    diagnostics["input_points"] = len(xyz)
     camera = (xyz - camera_transform[:3, 3]) @ camera_transform[:3, :3]
     good = np.isfinite(camera).all(axis=1) & (camera[:, 2] > 0.2) & (camera[:, 2] < 6.0)
     xyz, camera = xyz[good], camera[good]
+    diagnostics["in_depth_range"] = len(xyz)
     h, w = shape
     u = np.rint(k[0, 0] * camera[:, 0] / camera[:, 2] + k[0, 2]).astype(int)
     v = np.rint(k[1, 1] * camera[:, 1] / camera[:, 2] + k[1, 2]).astype(int)
     good = (u >= 0) & (u < w) & (v >= 0) & (v < h)
     xyz, camera, u, v = xyz[good], camera[good], u[good], v[good]
+    diagnostics["in_image"] = len(xyz)
+    if visibility_mask is not None:
+        keep = visibility_mask[v, u] > 0
+        xyz, camera, u, v = xyz[keep], camera[keep], u[keep], v[keep]
+    diagnostics["unmasked"] = len(xyz)
+    diagnostics["near_floor_in_image"] = int((np.abs(xyz[:, 2] - floor_z) <= tolerance).sum())
+    diagnostics["nearest_floor_height_error_m"] = (
+        float(np.min(np.abs(xyz[:, 2] - floor_z))) if len(xyz) else None
+    )
     bins = (v // 8) * (w // 8 + 1) + u // 8
     order = np.argsort(camera[:, 2])
     _, unique = np.unique(bins[order], return_index=True)
     indices = order[unique]
+    diagnostics["visible_surface_patches"] = len(indices)
     indices = indices[np.abs(xyz[indices, 2] - floor_z) <= tolerance]
+    diagnostics["visible_floor_patches"] = len(indices)
     return camera[indices]
+
+
+def propagate_visual_pose(raw_base, local_then, local_now, delta_s):
+    """Project a measured visual body pose to a nearby RGB timestamp using local motion.
+
+    The original visual timestamp remains intact; this is bounded interpolation/
+    propagation for projection, not a new camera localization measurement.
+    """
+    if not math.isfinite(delta_s) or abs(delta_s) > 0.25:
+        raise ValueError("no visual pose within 250 ms for motion compensation")
+    relative = np.linalg.inv(local_then) @ local_now
+    angle = math.acos(float(np.clip((np.trace(relative[:3, :3]) - 1) / 2, -1, 1)))
+    if not np.isfinite(relative).all() or np.linalg.norm(relative[:3, 3]) > 0.2 or angle > 0.25:
+        raise ValueError("local motion too large for camera synchronization")
+    return raw_base @ relative
 
 
 def fit_inverse_depth(relative, camera_points, k, min_points=25):

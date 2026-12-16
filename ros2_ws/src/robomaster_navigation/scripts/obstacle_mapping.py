@@ -15,6 +15,7 @@ from floor_geometry import (
     floor_plane_depth,
     obstruction_mask,
     projected_floor_cells,
+    propagate_visual_pose,
     visible_floor_landmarks,
 )
 from geometry_msgs.msg import PoseWithCovarianceStamped
@@ -47,6 +48,7 @@ class Mapping(Node):
         self.metric_stamp = None
         self.barrel_mask = None
         self.last_floor_reason = None
+        self.floor_geometry = {}
         self.grid = ObstacleGrid()
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
@@ -137,6 +139,12 @@ class Mapping(Node):
                     break
                 except (ValueError, OSError) as error:
                     self.floor_report(state="waiting", reason=str(error))
+                    debug = Image()
+                    debug.header = msg.header
+                    debug.height, debug.width = msg.height, msg.width
+                    debug.encoding, debug.step = "mono8", msg.width
+                    debug.data = bytes(msg.height * msg.width)
+                    self.floor_debug.publish(debug)
 
     def clear_camera_state(self):
         self.pending_depth.clear()
@@ -156,6 +164,7 @@ class Mapping(Node):
         return result
 
     def floor_report(self, **data):
+        data["geometry"] = self.floor_geometry.copy()
         data["updated_unix_s"] = time.time()
         data["map_revision"] = self.map_revision
         data.setdefault("confirmed_camera_cells", int((self.grid.camera_votes >= 2).sum()))
@@ -168,6 +177,7 @@ class Mapping(Node):
     def process_depth(self, msg):
         now = self.get_clock().now().nanoseconds * 1e-9
         t = self.seconds(msg.header.stamp)
+        self.floor_geometry = {"frame_stamp_ros_s": t}
         if not -0.1 <= now - t <= 0.5:
             raise ValueError("relative depth timestamp stale")
         info = self.camera_info
@@ -187,7 +197,7 @@ class Mapping(Node):
         pose = min(self.raw_poses, key=lambda m: abs(self.seconds(m.header.stamp) - t))
         imu = min(self.imu_samples, key=lambda m: abs(self.seconds(m.header.stamp) - t))
         if (
-            abs(self.seconds(pose.header.stamp) - t) > 0.08
+            abs(self.seconds(pose.header.stamp) - t) > 0.25
             or abs(self.seconds(imu.header.stamp) - t) > 0.1
         ):
             raise ValueError("camera/pose/IMU not synchronized")
@@ -218,6 +228,21 @@ class Mapping(Node):
         raw_base = np.eye(4)
         raw_base[:3, :3] = Rotation.from_quat([q.x, q.y, q.z, q.w]).as_matrix()
         raw_base[:3, 3] = [p.x, p.y, p.z]
+        delta_s = t - self.seconds(pose.header.stamp)
+        if abs(delta_s) > 1e-6:
+            local_then = self.transform_matrix(
+                self.tf.lookup_transform(
+                    "odom", "base_link", Time.from_msg(pose.header.stamp)
+                ).transform
+            )
+            local_now = self.transform_matrix(
+                self.tf.lookup_transform(
+                    "odom", "base_link", Time.from_msg(msg.header.stamp)
+                ).transform
+            )
+            raw_base = propagate_visual_pose(raw_base, local_then, local_now, delta_s)
+        self.floor_geometry["visual_pose_delta_s"] = delta_s
+        self.floor_geometry["motion_compensated"] = abs(delta_s) > 1e-6
         raw_opt = raw_base @ base_opt
         if msg.encoding != "32FC1" or msg.is_bigendian:
             raise ValueError("expected little-endian float relative depth")
@@ -233,8 +258,18 @@ class Mapping(Node):
             self.barrel_mask = mask
         floor_z = base[2, 3] - 0.115
         camera_points = visible_floor_landmarks(
-            self.metric_xyz, raw_opt, k, relative.shape, floor_z
+            self.metric_xyz,
+            raw_opt,
+            k,
+            relative.shape,
+            floor_z,
+            diagnostics=self.floor_geometry,
+            visibility_mask=self.barrel_mask,
         )
+        if not len(camera_points):
+            raise ValueError(
+                "no visible floor anchors; translate while viewing textured floor; free-space update paused"
+            )
         camera_points = floor_plane_depth(camera_points, fused_opt, floor_z)
         fit = fit_inverse_depth(relative, camera_points, k)
         fit["source"] = "slam_floor_rays_and_known_ground_plane"
