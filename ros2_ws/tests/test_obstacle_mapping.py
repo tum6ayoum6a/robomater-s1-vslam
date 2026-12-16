@@ -26,6 +26,7 @@ class TestPendingTransforms(unittest.TestCase):
             map_revision=3,
             floor_status=publisher,
             last_floor_reason="temporary rejection",
+            floor_geometry={},
             get_logger=lambda: Mock(),
         )
         Mapping.floor_report(state, state="waiting", reason="temporary rejection")

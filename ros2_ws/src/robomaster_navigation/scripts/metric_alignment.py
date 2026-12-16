@@ -97,6 +97,7 @@ class Alignment(Node):
         self.rgb_count = self.odom_count = self.visual_count = 0
         self.raw_count = self.filtered_count = 0
         self.tracking = {}
+        self.camera_floor = {}
         self.last_status_log = 0.0
         self.status_path = Path(
             self.declare_parameter("status_path", "artifacts/localization/latest.json").value
@@ -155,6 +156,12 @@ class Alignment(Node):
         self.create_subscription(PointCloud2, "/visual_slam/landmarks", self.on_raw, qos)
         self.create_subscription(Odometry, "/odom", self.local, 50)
         self.create_subscription(Imu, "/imu/data", self.on_imu, qos_profile_sensor_data)
+        self.create_subscription(
+            String,
+            "/perception/floor_status",
+            lambda m: setattr(self, "camera_floor", json.loads(m.data)),
+            10,
+        )
         # Keep the newest visual result; replaying an old pose backlog cannot
         # improve current TF and needlessly competes with wheel/IMU callbacks.
         self.create_subscription(Odometry, "/visual_slam/camera_pose", self.visual, 1)
@@ -672,6 +679,7 @@ class Alignment(Node):
             metric_points=metric_count,
         )
         report["stella"] = self.tracking.copy()
+        report["camera_floor"] = self.camera_floor.copy()
         report["heading"] = self.heading_diagnostics.copy()
         report["map_revision"] = self.map_epoch
         report["map_anchors"] = self.map_anchors.diagnostics.copy()
@@ -731,6 +739,15 @@ class Alignment(Node):
             f"points raw/filtered/metric: {self.raw_count}/{self.filtered_count}/{metric_count} | pairs {len(self.pairs)}/20\n"
             + "\n".join(textwrap.wrap(hint + "; " + self.reason, width=64))
         )
+        if self.camera_floor:
+            floor = self.camera_floor
+            marker.text += "\n" + "\n".join(
+                textwrap.wrap(
+                    f"camera map: {floor.get('state')} | free cells {floor.get('confirmed_camera_cells', 0)} | "
+                    + str(floor.get("reason", "floor evidence accepted")),
+                    width=64,
+                )
+            )
         self.marker.publish(marker)
         if time.monotonic() - self.last_status_log > 5:
             self.get_logger().info("Localization status: " + encoded)

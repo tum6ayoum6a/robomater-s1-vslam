@@ -1,0 +1,686 @@
+[
+  {
+    "wall_stamp_s": 1797416884.448503,
+    "reason": "relative depth timestamp stale",
+    "yaw_rad": -0.06698007607891299,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416888.096928,
+    "reason": "landmarks concentrated in too few image regions",
+    "yaw_rad": -0.06698007607891299,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416890.2567964,
+    "reason": "not enough visible landmark patches",
+    "yaw_rad": -0.0674107450794912,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416891.3535345,
+    "reason": "depth/SLAM consensus insufficient",
+    "yaw_rad": -0.0674107450794912,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416893.5225,
+    "reason": "relative depth timestamp stale",
+    "yaw_rad": -0.0674107450794912,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416894.118717,
+    "reason": "invalid inverse-depth fit",
+    "yaw_rad": -0.0674107450794912,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416895.22549,
+    "reason": "depth/SLAM consensus insufficient",
+    "yaw_rad": -0.06794115627200581,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416895.782665,
+    "reason": "ready",
+    "yaw_rad": -0.06794115627200581,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416899.8117688,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -0.06848633049531384,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416900.4147072,
+    "reason": "ready",
+    "yaw_rad": -0.06848633049531384,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416907.1376255,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -0.06885439492651013,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416908.718637,
+    "reason": "invalid inverse-depth fit",
+    "yaw_rad": -0.06885439492651013,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416909.7913504,
+    "reason": "ready",
+    "yaw_rad": -0.06885439492651013,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416913.104181,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -0.06925178665348232,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416914.1147768,
+    "reason": "invalid inverse-depth fit",
+    "yaw_rad": -0.06925178665348232,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416915.275973,
+    "reason": "metric depth residual too high",
+    "yaw_rad": -0.06925178665348232,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416916.3291562,
+    "reason": "ready",
+    "yaw_rad": -0.06962829239892931,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416925.3705595,
+    "reason": "invalid inverse-depth fit",
+    "yaw_rad": -0.06996365415458872,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416926.0726285,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -0.06996365415458872,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416926.4749756,
+    "reason": "ready",
+    "yaw_rad": -0.07033795693237234,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416926.9676716,
+    "reason": "invalid inverse-depth fit",
+    "yaw_rad": -0.07033795693237234,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416930.5362303,
+    "reason": "ready",
+    "yaw_rad": -0.07033795693237234,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416935.149229,
+    "reason": "invalid inverse-depth fit",
+    "yaw_rad": -0.45214203252866353,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416936.1627777,
+    "reason": "not enough visible landmark patches",
+    "yaw_rad": -0.45214203252866353,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416936.711048,
+    "reason": "landmarks concentrated in too few image regions",
+    "yaw_rad": -0.45214203252866353,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416937.2605653,
+    "reason": "not enough visible landmark patches",
+    "yaw_rad": -0.96472630157388,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416938.8643274,
+    "reason": "landmarks concentrated in too few image regions",
+    "yaw_rad": -0.96472630157388,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416941.100948,
+    "reason": "not enough visible landmark patches",
+    "yaw_rad": -0.96472630157388,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416943.2633932,
+    "reason": "landmarks concentrated in too few image regions",
+    "yaw_rad": -0.9650528777750461,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416943.8444567,
+    "reason": "not enough visible landmark patches",
+    "yaw_rad": -0.9650528777750461,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416945.4662414,
+    "reason": "landmarks concentrated in too few image regions",
+    "yaw_rad": -0.9650528777750461,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416949.1779644,
+    "reason": "ready",
+    "yaw_rad": -0.9653965075637411,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416949.7109919,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -0.9653965075637411,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416951.9506469,
+    "reason": "not enough visible landmark patches",
+    "yaw_rad": -0.9653965075637411,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416955.216848,
+    "reason": "invalid inverse-depth fit",
+    "yaw_rad": -0.7779014974738931,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416958.7399697,
+    "reason": "ready",
+    "yaw_rad": -1.0912237536456315,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416960.3622336,
+    "reason": "landmarks concentrated in too few image regions",
+    "yaw_rad": -1.0912237536456315,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416960.913066,
+    "reason": "not enough visible landmark patches",
+    "yaw_rad": -1.0912237536456315,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416964.6625757,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.3639047538919964,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416965.8108408,
+    "reason": "not enough visible landmark patches",
+    "yaw_rad": -1.3639047538919964,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416973.8112383,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.364531824560435,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416976.088268,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.3651637347134427,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416987.4926753,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.366313712303386,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416988.0128074,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.366313712303386,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416994.6427758,
+    "reason": "flat-floor assumption invalid or acceleration too large",
+    "yaw_rad": -1.366832104153646,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797416996.2879624,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.366832104153646,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417009.5397186,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7281671443636815,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417010.2159932,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7281671443636815,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417018.4631484,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7286083041325782,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417021.7169883,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7286083041325782,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417023.6616871,
+    "reason": "waiting for fresh metric landmarks",
+    "yaw_rad": -1.728782159246582,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417024.7122493,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.728782159246582,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417026.9504461,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.728782159246582,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417030.4142907,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7289026944280845,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417039.6612282,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.72904964288176,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417040.2171683,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.72904964288176,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417045.8117158,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7290892456824307,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417047.4622705,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7290892456824307,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417052.1562295,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291113125244355,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417052.5157282,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291113125244355,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417069.1624515,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291547052508056,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417069.742255,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291547052508056,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417071.197645,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.729160307452838,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417071.4887965,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.729160307452838,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417094.7128727,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291695840154744,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417098.011172,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291704306279567,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417107.1872184,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291709597340115,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417107.5124552,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291709597340115,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417109.6504414,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291713043042622,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417110.8461387,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291713043042622,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417114.1180532,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291715657492752,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417115.716798,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291715657492752,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417119.6180844,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291717309158967,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417120.7447324,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291717309158967,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417134.235922,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.729171900019323,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417135.711488,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291719553642357,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417141.7169847,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291719903954907,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417142.2127512,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291719903954907,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417150.5113137,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720291834132,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417151.086582,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720291834132,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417169.9621508,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720547763856,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417171.0849185,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720547763856,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417189.9111464,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720644290578,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417190.4617102,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720644290578,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417195.1518912,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.729172065183398,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417195.5141878,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.729172065183398,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417197.713249,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.729172065183398,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417198.8194299,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720656607437,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417234.0082777,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720667811923,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417234.513687,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720667811923,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417235.6103275,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720667811923,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417236.2117598,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720667811923,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417258.793935,
+    "reason": "waiting for fresh metric landmarks",
+    "yaw_rad": -1.7291720669187447,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417259.862618,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720669187447,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417265.4617546,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.729172066927081,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417266.0156882,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.729172066927081,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417268.1604006,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.729172066927081,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417268.7134178,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720669328094,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417272.2720373,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720669328094,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417272.5611632,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720669328094,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417275.8612332,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720669365465,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417277.0173872,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720669365465,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417277.599989,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720669365465,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417278.2821004,
+    "reason": "relative depth timestamp stale",
+    "yaw_rad": -1.7291720669365465,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417278.7870896,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720669365465,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417287.4111962,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720669411488,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417287.967176,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720669411488,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417290.293099,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720669425448,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417291.8186626,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720669425448,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417304.2598884,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.729172066943902,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417305.6671977,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.729172066943902,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417313.4143353,
+    "reason": "camera/pose/IMU not synchronized",
+    "yaw_rad": -1.7291720669445174,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417315.640682,
+    "reason": "relative depth timestamp stale",
+    "yaw_rad": -1.7291720669445174,
+    "tracking": "Tracking"
+  },
+  {
+    "wall_stamp_s": 1797417317.2622104,
+    "reason": "no projected landmarks",
+    "yaw_rad": -1.7291720669445174,
+    "tracking": "Tracking"
+  }
+]

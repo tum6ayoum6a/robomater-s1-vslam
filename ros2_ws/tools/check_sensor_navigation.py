@@ -14,6 +14,7 @@ from pathlib import Path
 
 import rclpy
 from geometry_msgs.msg import TransformStamped, Twist
+from lifecycle_msgs.srv import GetState
 from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import OccupancyGrid, Odometry
 from rclpy.action import ActionClient
@@ -50,11 +51,30 @@ class Fixture(Node):
             tf.transform.translation.x, tf.transform.translation.z = x, z
             tf.transform.rotation.w = 1.0
             transforms.append(tf)
-        self.static.sendTransform(transforms)
+        self.map_transform = transforms[0]
+        self.initialization_delay = float(os.environ.get("ROBOMASTER_TEST_INIT_DELAY_S", "0"))
+        self.static.sendTransform(transforms[1:] if self.initialization_delay else transforms)
         self.client = ActionClient(self, NavigateToPose, "navigate_to_pose")
         self.x = self.y = self.yaw = 0.0
         self.distance = 3.0
         self.usable = True
+
+    def lifecycle_states(self):
+        clients = [
+            self.create_client(GetState, "/" + name + "/get_state")
+            for name in ("controller_server", "planner_server", "behavior_server", "bt_navigator")
+        ]
+        pending = [c.call_async(GetState.Request()) for c in clients]
+        end = time.monotonic() + 5
+        while not all(f.done() for f in pending) and time.monotonic() < end:
+            self.tick()
+        states = [
+            f.result().current_state.label if f.done() and f.result() else "no response"
+            for f in pending
+        ]
+        for c in clients:
+            self.destroy_client(c)
+        return states
 
     def receive(self, msg):
         self.command, self.last_command = msg, time.monotonic()
@@ -66,6 +86,8 @@ class Fixture(Node):
         self.guard = msg.data
 
     def tick(self, integrate=False):
+        if getattr(self, "process", None) is not None and self.process.poll() is not None:
+            raise RuntimeError("navigation launch exited; inspect launch.log")
         if integrate and time.monotonic() - self.last_command < 0.3:
             self.x += 0.05 * (
                 math.cos(self.yaw) * self.command.linear.x
@@ -130,8 +152,19 @@ def main():
         stderr=subprocess.STDOUT,
         start_new_session=True,
     )
+    node.process = process
     report = {"fixture": "synthetic sensors; no Gazebo/real robot", "passed": False}
     try:
+        if node.initialization_delay:
+            node.usable = False
+            start = time.monotonic()
+            while time.monotonic() - start < node.initialization_delay:
+                node.tick()
+            report["initialization_delay_s"] = node.initialization_delay
+            report["states_before_localization"] = node.lifecycle_states()
+            assert report["states_before_localization"] == ["unconfigured"] * 4
+            node.static.sendTransform(node.map_transform)
+            node.usable = True
         start = time.monotonic()
         while time.monotonic() - start < 10:
             node.tick()
@@ -144,6 +177,8 @@ def main():
         node.x = node.y = 0.0
         for _ in range(60):
             node.tick()
+        report["states_after_localization"] = node.lifecycle_states()
+        assert report["states_after_localization"] == ["active"] * 4
         assert node.grid is not None, "no occupancy map"
         report["free_cells"] = sum(v == 0 for v in node.grid.data)
         report["occupied_cells"] = sum(v == 100 for v in node.grid.data)
