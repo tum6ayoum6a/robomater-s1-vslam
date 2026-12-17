@@ -1,0 +1,5733 @@
+{
+  "stages": [
+    {
+      "name": "initial",
+      "floor": {
+        "state": "ready",
+        "fit": {
+          "a": 0.24141465164727766,
+          "b": 0.16136236038510016,
+          "inliers": 36,
+          "candidates": 41,
+          "rmse_m": 0.11107528145213995,
+          "relative_error": 0.0572343294622403,
+          "image_regions": 5,
+          "source": "slam_floor_rays_and_known_ground_plane"
+        },
+        "floor_pixels": 46688,
+        "visible_ground_cells": 690,
+        "candidate_cells": 267,
+        "obstructed_cells": 183,
+        "confirmed_camera_cells": 0,
+        "camera_range_m": 2.0,
+        "geometry": {
+          "frame_stamp_ros_s": 21.12,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 668,
+          "in_depth_range": 667,
+          "in_image": 543,
+          "unmasked": 541,
+          "near_floor_in_image": 68,
+          "nearest_floor_height_error_m": 4.14496660232494e-05,
+          "visible_surface_patches": 296,
+          "visible_floor_patches": 41
+        },
+        "updated_unix_s": 1797519143.7024581,
+        "map_revision": 0
+      },
+      "localization": {
+        "updated_unix_s": 1797519145.8053796,
+        "aligned": true,
+        "usable": true,
+        "accepted_visual_age_ros_s": 0.028000000000002245,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 0.003438466999796219,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "ready",
+        "hint": "Metric cloud ready (wheel-anchored scale)",
+        "rgb_messages": 241,
+        "odometry_messages": 695,
+        "visual_pose_messages": 157,
+        "raw_points": 746,
+        "filtered_points": 668,
+        "metric_points": 549,
+        "stella": {
+          "state": "Tracking",
+          "keypoints": 964,
+          "processed_frames": 236,
+          "pose_valid": true,
+          "input_age_ros_s": 0.024
+        },
+        "camera_floor": {
+          "state": "ready",
+          "fit": {
+            "a": 0.24141465164727766,
+            "b": 0.16136236038510016,
+            "inliers": 36,
+            "candidates": 41,
+            "rmse_m": 0.11107528145213995,
+            "relative_error": 0.0572343294622403,
+            "image_regions": 5,
+            "source": "slam_floor_rays_and_known_ground_plane"
+          },
+          "floor_pixels": 46688,
+          "visible_ground_cells": 690,
+          "candidate_cells": 267,
+          "obstructed_cells": 183,
+          "confirmed_camera_cells": 0,
+          "camera_range_m": 2.0,
+          "geometry": {
+            "frame_stamp_ros_s": 21.12,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 668,
+            "in_depth_range": 667,
+            "in_image": 543,
+            "unmasked": 541,
+            "near_floor_in_image": 68,
+            "nearest_floor_height_error_m": 4.14496660232494e-05,
+            "visible_surface_patches": 296,
+            "visible_floor_patches": 41
+          },
+          "updated_unix_s": 1797519143.7024581,
+          "map_revision": 0
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": -1.4507940626629077e-08,
+          "visual_yaw_rad": -0.003546886172971345,
+          "fused_yaw_rad": -0.0007443428944143957,
+          "visual_innovation_deg": -0.16128042693183176,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": -0.0035468716650307185
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 668,
+          "median_shift_m": 0.0
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 0,
+        "relocalization_status": "not requested",
+        "metric_filter": {
+          "input": 668,
+          "output": 549,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.003005243601009017,
+          "yaw_deg": 0.16128052432651566
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 0.004392826998810051,
+        "visual_input_age_ros_s": 0.028000000000002245,
+        "map_stability": {
+          "common_ids": 668,
+          "median_shift_m": 0.0,
+          "rigid_yaw_deg": -2.9313781774441477e-15,
+          "ready": true,
+          "stable_snapshots": 11,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": -1.4507940626629079e-08
+    },
+    {
+      "name": "new-view-after-translation",
+      "floor": {
+        "state": "ready",
+        "fit": {
+          "a": 0.2567953681899548,
+          "b": 0.10168530906501583,
+          "inliers": 55,
+          "candidates": 62,
+          "rmse_m": 0.1003829762190539,
+          "relative_error": 0.024306928073738385,
+          "image_regions": 6,
+          "source": "slam_floor_rays_and_known_ground_plane"
+        },
+        "floor_pixels": 63616,
+        "visible_ground_cells": 698,
+        "candidate_cells": 422,
+        "obstructed_cells": 65,
+        "confirmed_camera_cells": 391,
+        "camera_range_m": 2.0,
+        "geometry": {
+          "frame_stamp_ros_s": 33.396,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 827,
+          "in_depth_range": 827,
+          "in_image": 445,
+          "unmasked": 445,
+          "near_floor_in_image": 94,
+          "nearest_floor_height_error_m": 7.362872362136341e-05,
+          "visible_surface_patches": 247,
+          "visible_floor_patches": 62
+        },
+        "updated_unix_s": 1797519157.7051878,
+        "map_revision": 0
+      },
+      "localization": {
+        "updated_unix_s": 1797519157.3049,
+        "aligned": true,
+        "usable": true,
+        "accepted_visual_age_ros_s": 0.06199999999999761,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 0.032842900000105146,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "ready",
+        "hint": "Metric cloud ready (wheel-anchored scale)",
+        "rgb_messages": 342,
+        "odometry_messages": 993,
+        "visual_pose_messages": 259,
+        "raw_points": 946,
+        "filtered_points": 827,
+        "metric_points": 699,
+        "stella": {
+          "state": "Tracking",
+          "keypoints": 652,
+          "processed_frames": 338,
+          "pose_valid": true,
+          "input_age_ros_s": 0.028
+        },
+        "camera_floor": {
+          "state": "ready",
+          "fit": {
+            "a": 0.2567990353490265,
+            "b": 0.1016741318366125,
+            "inliers": 55,
+            "candidates": 62,
+            "rmse_m": 0.1003877946801608,
+            "relative_error": 0.02430668891488011,
+            "image_regions": 6,
+            "source": "slam_floor_rays_and_known_ground_plane"
+          },
+          "floor_pixels": 63616,
+          "visible_ground_cells": 697,
+          "candidate_cells": 422,
+          "obstructed_cells": 64,
+          "confirmed_camera_cells": 391,
+          "camera_range_m": 2.0,
+          "geometry": {
+            "frame_stamp_ros_s": 32.406,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 827,
+            "in_depth_range": 827,
+            "in_image": 445,
+            "unmasked": 445,
+            "near_floor_in_image": 94,
+            "nearest_floor_height_error_m": 7.362872362136341e-05,
+            "visible_surface_patches": 247,
+            "visible_floor_patches": 62
+          },
+          "updated_unix_s": 1797519156.649034,
+          "map_revision": 0
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": -3.27014713086271e-08,
+          "visual_yaw_rad": -0.0036733636102494363,
+          "fused_yaw_rad": -0.0015132092961688156,
+          "visual_innovation_deg": -0.12458459228073587,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": -0.0036733309087781277
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 609,
+          "median_shift_m": 0.02198327261253779
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 0,
+        "relocalization_status": "not requested",
+        "metric_filter": {
+          "input": 827,
+          "output": 699,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.0026671852430232164,
+          "yaw_deg": 0.12458469416875899
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 0.03417139600060182,
+        "visual_input_age_ros_s": 0.06199999999999761,
+        "map_stability": {
+          "common_ids": 609,
+          "median_shift_m": 0.02198327261253779,
+          "rigid_yaw_deg": 0.02006957978408054,
+          "ready": true,
+          "stable_snapshots": 30,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": -3.2701471308627106e-08
+    },
+    {
+      "name": "stress-1",
+      "floor": {
+        "state": "ready",
+        "fit": {
+          "a": 0.2565922478771224,
+          "b": 0.08425057840233918,
+          "inliers": 77,
+          "candidates": 79,
+          "rmse_m": 0.08478010188286075,
+          "relative_error": 0.021588510342483366,
+          "image_regions": 6,
+          "source": "slam_floor_rays_and_known_ground_plane"
+        },
+        "floor_pixels": 69808,
+        "visible_ground_cells": 685,
+        "candidate_cells": 481,
+        "obstructed_cells": 0,
+        "confirmed_camera_cells": 658,
+        "camera_range_m": 2.0,
+        "geometry": {
+          "frame_stamp_ros_s": 52.734,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 936,
+          "in_depth_range": 933,
+          "in_image": 436,
+          "unmasked": 436,
+          "near_floor_in_image": 144,
+          "nearest_floor_height_error_m": 2.793014049530529e-05,
+          "visible_surface_patches": 230,
+          "visible_floor_patches": 79
+        },
+        "updated_unix_s": 1797519179.7017431,
+        "map_revision": 0
+      },
+      "localization": {
+        "updated_unix_s": 1797519179.8045607,
+        "aligned": true,
+        "usable": true,
+        "accepted_visual_age_ros_s": 0.030000000000001137,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 0.005169886000658153,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "ready",
+        "hint": "Metric cloud ready (wheel-anchored scale)",
+        "rgb_messages": 549,
+        "odometry_messages": 1588,
+        "visual_pose_messages": 468,
+        "raw_points": 1063,
+        "filtered_points": 936,
+        "metric_points": 775,
+        "stella": {
+          "state": "Tracking",
+          "keypoints": 689,
+          "processed_frames": 547,
+          "pose_valid": true,
+          "input_age_ros_s": 0.022
+        },
+        "camera_floor": {
+          "state": "ready",
+          "fit": {
+            "a": 0.2565922478771224,
+            "b": 0.08425057840233918,
+            "inliers": 77,
+            "candidates": 79,
+            "rmse_m": 0.08478010188286075,
+            "relative_error": 0.021588510342483366,
+            "image_regions": 6,
+            "source": "slam_floor_rays_and_known_ground_plane"
+          },
+          "floor_pixels": 69808,
+          "visible_ground_cells": 685,
+          "candidate_cells": 481,
+          "obstructed_cells": 0,
+          "confirmed_camera_cells": 658,
+          "camera_range_m": 2.0,
+          "geometry": {
+            "frame_stamp_ros_s": 52.734,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 936,
+            "in_depth_range": 933,
+            "in_image": 436,
+            "unmasked": 436,
+            "near_floor_in_image": 144,
+            "nearest_floor_height_error_m": 2.793014049530529e-05,
+            "visible_surface_patches": 230,
+            "visible_floor_patches": 79
+          },
+          "updated_unix_s": 1797519179.7017431,
+          "map_revision": 0
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": -4.712658530081626e-08,
+          "visual_yaw_rad": 0.00027365431004762534,
+          "fused_yaw_rad": -0.0012256000099495192,
+          "visual_innovation_deg": 0.08608992703148825,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": 0.00027370143663292616
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 590,
+          "median_shift_m": 0.019947891185004764
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 0,
+        "relocalization_status": "not requested",
+        "metric_filter": {
+          "input": 936,
+          "output": 775,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.0023808133639962514,
+          "yaw_deg": 0.08608974977198593
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 0.006568676999449963,
+        "visual_input_age_ros_s": 0.030000000000001137,
+        "map_stability": {
+          "common_ids": 590,
+          "median_shift_m": 0.019947891185004764,
+          "rigid_yaw_deg": -0.0021603622078008805,
+          "ready": true,
+          "stable_snapshots": 65,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": -4.712658530081626e-08
+    },
+    {
+      "name": "stress-2",
+      "floor": {
+        "state": "waiting",
+        "reason": "not enough visible landmark patches",
+        "geometry": {
+          "frame_stamp_ros_s": 60.72,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 909,
+          "in_depth_range": 402,
+          "in_image": 35,
+          "unmasked": 35,
+          "near_floor_in_image": 18,
+          "nearest_floor_height_error_m": 0.0008671826124191234,
+          "visible_surface_patches": 18,
+          "visible_floor_patches": 10
+        },
+        "updated_unix_s": 1797519188.8372982,
+        "map_revision": 0,
+        "confirmed_camera_cells": 667
+      },
+      "localization": {
+        "updated_unix_s": 1797519201.304744,
+        "aligned": true,
+        "usable": false,
+        "accepted_visual_age_ros_s": 11.14,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 12.152152193000802,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "visual_unavailable",
+        "hint": "Visual correction is stale or rejected; check reason",
+        "rgb_messages": 746,
+        "odometry_messages": 2167,
+        "visual_pose_messages": 544,
+        "raw_points": 1051,
+        "filtered_points": 904,
+        "metric_points": 748,
+        "stella": {
+          "state": "Lost",
+          "keypoints": 362,
+          "processed_frames": 743,
+          "pose_valid": false,
+          "input_age_ros_s": 0.012
+        },
+        "camera_floor": {
+          "state": "waiting",
+          "reason": "not enough visible landmark patches",
+          "geometry": {
+            "frame_stamp_ros_s": 60.72,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 909,
+            "in_depth_range": 402,
+            "in_image": 35,
+            "unmasked": 35,
+            "near_floor_in_image": 18,
+            "nearest_floor_height_error_m": 0.0008671826124191234,
+            "visible_surface_patches": 18,
+            "visible_floor_patches": 10
+          },
+          "updated_unix_s": 1797519188.8372982,
+          "map_revision": 0,
+          "confirmed_camera_cells": 667
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 0.9542119455109032,
+          "visual_yaw_rad": 0.9532657459131904,
+          "fused_yaw_rad": 0.9529094569581524,
+          "visual_innovation_deg": 0.020503674365807027,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": -0.0009461995977128046
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 582,
+          "median_shift_m": 0.02952751153422858
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 2,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 904,
+          "output": 748,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.013531335027290333,
+          "yaw_deg": 0.021522404157738262
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 12.153423870000552,
+        "visual_input_age_ros_s": 11.14,
+        "map_stability": {
+          "common_ids": 582,
+          "median_shift_m": 0.02952751153422858,
+          "rigid_yaw_deg": 0.004679798805031773,
+          "ready": true,
+          "stable_snapshots": 100,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 1.7906263712843247
+    },
+    {
+      "name": "stress-3",
+      "floor": {
+        "state": "waiting",
+        "reason": "not enough visible landmark patches",
+        "geometry": {
+          "frame_stamp_ros_s": 60.72,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 909,
+          "in_depth_range": 402,
+          "in_image": 35,
+          "unmasked": 35,
+          "near_floor_in_image": 18,
+          "nearest_floor_height_error_m": 0.0008671826124191234,
+          "visible_surface_patches": 18,
+          "visible_floor_patches": 10
+        },
+        "updated_unix_s": 1797519188.8372982,
+        "map_revision": 0,
+        "confirmed_camera_cells": 667
+      },
+      "localization": {
+        "updated_unix_s": 1797519222.8057208,
+        "aligned": true,
+        "usable": false,
+        "accepted_visual_age_ros_s": 30.67200000000001,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 33.65313068099931,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "visual_unavailable",
+        "hint": "Visual correction is stale or rejected; check reason",
+        "rgb_messages": 958,
+        "odometry_messages": 2753,
+        "visual_pose_messages": 544,
+        "raw_points": 1051,
+        "filtered_points": 904,
+        "metric_points": 748,
+        "stella": {
+          "state": "Lost",
+          "keypoints": 324,
+          "processed_frames": 955,
+          "pose_valid": false,
+          "input_age_ros_s": 0.012
+        },
+        "camera_floor": {
+          "state": "waiting",
+          "reason": "not enough visible landmark patches",
+          "geometry": {
+            "frame_stamp_ros_s": 60.72,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 909,
+            "in_depth_range": 402,
+            "in_image": 35,
+            "unmasked": 35,
+            "near_floor_in_image": 18,
+            "nearest_floor_height_error_m": 0.0008671826124191234,
+            "visible_surface_patches": 18,
+            "visible_floor_patches": 10
+          },
+          "updated_unix_s": 1797519188.8372982,
+          "map_revision": 0,
+          "confirmed_camera_cells": 667
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 0.9542119455109032,
+          "visual_yaw_rad": 0.9532657459131904,
+          "fused_yaw_rad": 0.9529094569581524,
+          "visual_innovation_deg": 0.020503674365807027,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": -0.0009461995977128046
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 582,
+          "median_shift_m": 0.02952751153422858
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 2,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 904,
+          "output": 748,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.013531335027290333,
+          "yaw_deg": 0.021522404157738262
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 33.654401588002656,
+        "visual_input_age_ros_s": 30.67200000000001,
+        "map_stability": {
+          "common_ids": 582,
+          "median_shift_m": 0.02952751153422858,
+          "rigid_yaw_deg": 0.004679798805031773,
+          "ready": true,
+          "stable_snapshots": 135,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 1.790280985234812
+    },
+    {
+      "name": "stress-4",
+      "floor": {
+        "state": "ready",
+        "fit": {
+          "a": 0.250047500359463,
+          "b": 0.10524222136986394,
+          "inliers": 62,
+          "candidates": 70,
+          "rmse_m": 0.05414730150038607,
+          "relative_error": 0.009582535246879749,
+          "image_regions": 6,
+          "source": "slam_floor_rays_and_known_ground_plane"
+        },
+        "floor_pixels": 68608,
+        "visible_ground_cells": 678,
+        "candidate_cells": 452,
+        "obstructed_cells": 0,
+        "confirmed_camera_cells": 774,
+        "camera_range_m": 2.0,
+        "geometry": {
+          "frame_stamp_ros_s": 111.144,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 928,
+          "in_depth_range": 924,
+          "in_image": 392,
+          "unmasked": 390,
+          "near_floor_in_image": 111,
+          "nearest_floor_height_error_m": 7.787555456161e-05,
+          "visible_surface_patches": 213,
+          "visible_floor_patches": 70
+        },
+        "updated_unix_s": 1797519244.7057173,
+        "map_revision": 0
+      },
+      "localization": {
+        "updated_unix_s": 1797519244.8044298,
+        "aligned": true,
+        "usable": true,
+        "accepted_visual_age_ros_s": 0.04399999999999693,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 0.018221522001113044,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "ready",
+        "hint": "Metric cloud ready (wheel-anchored scale)",
+        "rgb_messages": 1176,
+        "odometry_messages": 3347,
+        "visual_pose_messages": 640,
+        "raw_points": 1088,
+        "filtered_points": 928,
+        "metric_points": 774,
+        "stella": {
+          "state": "Tracking",
+          "keypoints": 672,
+          "processed_frames": 1169,
+          "pose_valid": true,
+          "input_age_ros_s": 0.024
+        },
+        "camera_floor": {
+          "state": "ready",
+          "fit": {
+            "a": 0.250047500359463,
+            "b": 0.10524222136986394,
+            "inliers": 62,
+            "candidates": 70,
+            "rmse_m": 0.05414730150038607,
+            "relative_error": 0.009582535246879749,
+            "image_regions": 6,
+            "source": "slam_floor_rays_and_known_ground_plane"
+          },
+          "floor_pixels": 68608,
+          "visible_ground_cells": 678,
+          "candidate_cells": 452,
+          "obstructed_cells": 0,
+          "confirmed_camera_cells": 774,
+          "camera_range_m": 2.0,
+          "geometry": {
+            "frame_stamp_ros_s": 111.144,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 928,
+            "in_depth_range": 924,
+            "in_image": 392,
+            "unmasked": 390,
+            "near_floor_in_image": 111,
+            "nearest_floor_height_error_m": 7.787555456161e-05,
+            "visible_surface_patches": 213,
+            "visible_floor_patches": 70
+          },
+          "updated_unix_s": 1797519244.7057173,
+          "map_revision": 0
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 0.0026877832103053834,
+          "visual_yaw_rad": -0.0015282467714725556,
+          "fused_yaw_rad": 0.00034711137798898407,
+          "visual_innovation_deg": -0.1076864972750976,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": -0.004216029981777939
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 580,
+          "median_shift_m": 0.024093521297534826
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 0,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 928,
+          "output": 774,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.0028060896818562016,
+          "yaw_deg": 0.107686409422296
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 0.019418724998104153,
+        "visual_input_age_ros_s": 0.04399999999999693,
+        "map_stability": {
+          "common_ids": 580,
+          "median_shift_m": 0.024093521297534826,
+          "rigid_yaw_deg": -0.002679809774499034,
+          "ready": true,
+          "stable_snapshots": 171,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 0.0026903567200613483
+    },
+    {
+      "name": "stress-5",
+      "floor": {
+        "state": "ready",
+        "fit": {
+          "a": 0.2393719570841364,
+          "b": 0.15367365009510148,
+          "inliers": 55,
+          "candidates": 66,
+          "rmse_m": 0.08144098237919382,
+          "relative_error": 0.018103810359635368,
+          "image_regions": 6,
+          "source": "slam_floor_rays_and_known_ground_plane"
+        },
+        "floor_pixels": 69248,
+        "visible_ground_cells": 683,
+        "candidate_cells": 466,
+        "obstructed_cells": 0,
+        "confirmed_camera_cells": 1020,
+        "camera_range_m": 2.0,
+        "geometry": {
+          "frame_stamp_ros_s": 130.548,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 987,
+          "in_depth_range": 986,
+          "in_image": 432,
+          "unmasked": 432,
+          "near_floor_in_image": 109,
+          "nearest_floor_height_error_m": 6.767213344568979e-06,
+          "visible_surface_patches": 247,
+          "visible_floor_patches": 66
+        },
+        "updated_unix_s": 1797519266.805687,
+        "map_revision": 0
+      },
+      "localization": {
+        "updated_unix_s": 1797519266.8046348,
+        "aligned": true,
+        "usable": true,
+        "accepted_visual_age_ros_s": 0.056000000000011596,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 0.02624192799703451,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "ready",
+        "hint": "Metric cloud ready (wheel-anchored scale)",
+        "rgb_messages": 1378,
+        "odometry_messages": 3919,
+        "visual_pose_messages": 843,
+        "raw_points": 1192,
+        "filtered_points": 987,
+        "metric_points": 818,
+        "stella": {
+          "state": "Tracking",
+          "keypoints": 599,
+          "processed_frames": 1372,
+          "pose_valid": true,
+          "input_age_ros_s": 0.028
+        },
+        "camera_floor": {
+          "state": "ready",
+          "fit": {
+            "a": 0.23937195708401485,
+            "b": 0.153673650095137,
+            "inliers": 55,
+            "candidates": 66,
+            "rmse_m": 0.08144098237928615,
+            "relative_error": 0.01810381035966076,
+            "image_regions": 6,
+            "source": "slam_floor_rays_and_known_ground_plane"
+          },
+          "floor_pixels": 69248,
+          "visible_ground_cells": 683,
+          "candidate_cells": 466,
+          "obstructed_cells": 0,
+          "confirmed_camera_cells": 1020,
+          "camera_range_m": 2.0,
+          "geometry": {
+            "frame_stamp_ros_s": 129.096,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 987,
+            "in_depth_range": 986,
+            "in_image": 432,
+            "unmasked": 432,
+            "near_floor_in_image": 109,
+            "nearest_floor_height_error_m": 6.767213344568979e-06,
+            "visible_surface_patches": 247,
+            "visible_floor_patches": 66
+          },
+          "updated_unix_s": 1797519265.1539938,
+          "map_revision": 0
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 0.003159663522854572,
+          "visual_yaw_rad": 0.005848031069508852,
+          "fused_yaw_rad": 0.006488589189958139,
+          "visual_innovation_deg": -0.036782019643612884,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": 0.0026883675466542797
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 575,
+          "median_shift_m": 0.02238530391527844
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 0,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 987,
+          "output": 818,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.002628713987201566,
+          "yaw_deg": 0.03678115841913596
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 0.027226240999880247,
+        "visual_input_age_ros_s": 0.056000000000011596,
+        "map_stability": {
+          "common_ids": 575,
+          "median_shift_m": 0.02238530391527844,
+          "rigid_yaw_deg": -0.0018228000443808096,
+          "ready": true,
+          "stable_snapshots": 206,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 0.0031681763583644167
+    },
+    {
+      "name": "stress-6",
+      "floor": {
+        "state": "waiting",
+        "reason": "not enough visible landmark patches",
+        "geometry": {
+          "frame_stamp_ros_s": 137.808,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 924,
+          "in_depth_range": 374,
+          "in_image": 48,
+          "unmasked": 48,
+          "near_floor_in_image": 9,
+          "nearest_floor_height_error_m": 0.001198129951953883,
+          "visible_surface_patches": 27,
+          "visible_floor_patches": 4
+        },
+        "updated_unix_s": 1797519275.3875246,
+        "map_revision": 0,
+        "confirmed_camera_cells": 1069
+      },
+      "localization": {
+        "updated_unix_s": 1797519289.3044982,
+        "aligned": true,
+        "usable": false,
+        "accepted_visual_age_ros_s": 12.086000000000013,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 13.248699834002764,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "visual_unavailable",
+        "hint": "Visual correction is stale or rejected; check reason",
+        "rgb_messages": 1596,
+        "odometry_messages": 4516,
+        "visual_pose_messages": 930,
+        "raw_points": 1142,
+        "filtered_points": 921,
+        "metric_points": 764,
+        "stella": {
+          "state": "Lost",
+          "keypoints": 212,
+          "processed_frames": 1588,
+          "pose_valid": false,
+          "input_age_ros_s": 0.022
+        },
+        "camera_floor": {
+          "state": "waiting",
+          "reason": "not enough visible landmark patches",
+          "geometry": {
+            "frame_stamp_ros_s": 137.808,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 924,
+            "in_depth_range": 374,
+            "in_image": 48,
+            "unmasked": 48,
+            "near_floor_in_image": 9,
+            "nearest_floor_height_error_m": 0.001198129951953883,
+            "visible_surface_patches": 27,
+            "visible_floor_patches": 4
+          },
+          "updated_unix_s": 1797519275.3875246,
+          "map_revision": 0,
+          "confirmed_camera_cells": 1069
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 0.8663704676044972,
+          "visual_yaw_rad": 0.886817670833511,
+          "fused_yaw_rad": 0.8694883750830311,
+          "visual_innovation_deg": 0.9950798785550518,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": 0.020447203229013833
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 574,
+          "median_shift_m": 0.021255941915535075
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 2,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 921,
+          "output": 764,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.02836733436745623,
+          "yaw_deg": 0.9990445165051537
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 13.250330151997332,
+        "visual_input_age_ros_s": 12.086000000000013,
+        "map_stability": {
+          "common_ids": 574,
+          "median_shift_m": 0.021255941915535075,
+          "rigid_yaw_deg": -0.0013001756098861429,
+          "ready": true,
+          "stable_snapshots": 242,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 1.7887699067233704
+    },
+    {
+      "name": "stress-7",
+      "floor": {
+        "state": "waiting",
+        "reason": "not enough visible landmark patches",
+        "geometry": {
+          "frame_stamp_ros_s": 137.808,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 924,
+          "in_depth_range": 374,
+          "in_image": 48,
+          "unmasked": 48,
+          "near_floor_in_image": 9,
+          "nearest_floor_height_error_m": 0.001198129951953883,
+          "visible_surface_patches": 27,
+          "visible_floor_patches": 4
+        },
+        "updated_unix_s": 1797519275.3875246,
+        "map_revision": 0,
+        "confirmed_camera_cells": 1069
+      },
+      "localization": {
+        "updated_unix_s": 1797519310.8057442,
+        "aligned": true,
+        "usable": false,
+        "accepted_visual_age_ros_s": 31.31000000000003,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 34.74994313600109,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "visual_unavailable",
+        "hint": "Visual correction is stale or rejected; check reason",
+        "rgb_messages": 1801,
+        "odometry_messages": 5093,
+        "visual_pose_messages": 930,
+        "raw_points": 1142,
+        "filtered_points": 921,
+        "metric_points": 764,
+        "stella": {
+          "state": "Lost",
+          "keypoints": 176,
+          "processed_frames": 1793,
+          "pose_valid": false,
+          "input_age_ros_s": 0.012
+        },
+        "camera_floor": {
+          "state": "waiting",
+          "reason": "not enough visible landmark patches",
+          "geometry": {
+            "frame_stamp_ros_s": 137.808,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 924,
+            "in_depth_range": 374,
+            "in_image": 48,
+            "unmasked": 48,
+            "near_floor_in_image": 9,
+            "nearest_floor_height_error_m": 0.001198129951953883,
+            "visible_surface_patches": 27,
+            "visible_floor_patches": 4
+          },
+          "updated_unix_s": 1797519275.3875246,
+          "map_revision": 0,
+          "confirmed_camera_cells": 1069
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 0.8663704676044972,
+          "visual_yaw_rad": 0.886817670833511,
+          "fused_yaw_rad": 0.8694883750830311,
+          "visual_innovation_deg": 0.9950798785550518,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": 0.020447203229013833
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 574,
+          "median_shift_m": 0.021255941915535075
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 2,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 921,
+          "output": 764,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.02836733436745623,
+          "yaw_deg": 0.9990445165051537
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 34.75157179500093,
+        "visual_input_age_ros_s": 31.31000000000003,
+        "map_stability": {
+          "common_ids": 574,
+          "median_shift_m": 0.021255941915535075,
+          "rigid_yaw_deg": -0.0013001756098861429,
+          "ready": true,
+          "stable_snapshots": 276,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 1.7873995065984243
+    },
+    {
+      "name": "stress-8",
+      "floor": {
+        "state": "ready",
+        "fit": {
+          "a": 0.2568241070130466,
+          "b": 0.2836591253577454,
+          "inliers": 35,
+          "candidates": 50,
+          "rmse_m": 0.09081001375180904,
+          "relative_error": 0.01964302835566176,
+          "image_regions": 7,
+          "source": "slam_floor_rays_and_known_ground_plane"
+        },
+        "floor_pixels": 62144,
+        "visible_ground_cells": 690,
+        "candidate_cells": 342,
+        "obstructed_cells": 95,
+        "confirmed_camera_cells": 1092,
+        "camera_range_m": 2.0,
+        "geometry": {
+          "frame_stamp_ros_s": 188.628,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 991,
+          "in_depth_range": 981,
+          "in_image": 379,
+          "unmasked": 376,
+          "near_floor_in_image": 71,
+          "nearest_floor_height_error_m": 6.012082099914051e-05,
+          "visible_surface_patches": 224,
+          "visible_floor_patches": 50
+        },
+        "updated_unix_s": 1797519332.3128839,
+        "map_revision": 0
+      },
+      "localization": {
+        "updated_unix_s": 1797519332.8047855,
+        "aligned": true,
+        "usable": true,
+        "accepted_visual_age_ros_s": 0.12600000000000477,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 0.11066639799901168,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "ready",
+        "hint": "Metric cloud ready (wheel-anchored scale)",
+        "rgb_messages": 2018,
+        "odometry_messages": 5674,
+        "visual_pose_messages": 1029,
+        "raw_points": 1202,
+        "filtered_points": 991,
+        "metric_points": 812,
+        "stella": {
+          "state": "Tracking",
+          "keypoints": 530,
+          "processed_frames": 2007,
+          "pose_valid": true,
+          "input_age_ros_s": 0.022
+        },
+        "camera_floor": {
+          "state": "ready",
+          "fit": {
+            "a": 0.2568241070130466,
+            "b": 0.2836591253577454,
+            "inliers": 35,
+            "candidates": 50,
+            "rmse_m": 0.09081001375180904,
+            "relative_error": 0.01964302835566176,
+            "image_regions": 7,
+            "source": "slam_floor_rays_and_known_ground_plane"
+          },
+          "floor_pixels": 62144,
+          "visible_ground_cells": 690,
+          "candidate_cells": 342,
+          "obstructed_cells": 95,
+          "confirmed_camera_cells": 1092,
+          "camera_range_m": 2.0,
+          "geometry": {
+            "frame_stamp_ros_s": 188.628,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 991,
+            "in_depth_range": 981,
+            "in_image": 379,
+            "unmasked": 376,
+            "near_floor_in_image": 71,
+            "nearest_floor_height_error_m": 6.012082099914051e-05,
+            "visible_surface_patches": 224,
+            "visible_floor_patches": 50
+          },
+          "updated_unix_s": 1797519332.3128839,
+          "map_revision": 0
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 0.0004384807247137523,
+          "visual_yaw_rad": -0.003385403371016761,
+          "fused_yaw_rad": 0.0017890371605180572,
+          "visual_innovation_deg": -0.2971258457267319,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": -0.0038238840957305134
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 571,
+          "median_shift_m": 0.021794417393706574
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 0,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 991,
+          "output": 812,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.0037088495998048856,
+          "yaw_deg": 0.2971253760731168
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 0.11187593800059403,
+        "visual_input_age_ros_s": 0.12600000000000477,
+        "map_stability": {
+          "common_ids": 571,
+          "median_shift_m": 0.021794417393706574,
+          "rigid_yaw_deg": -0.013732471404656204,
+          "ready": true,
+          "stable_snapshots": 311,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 0.00046461447754042595
+    },
+    {
+      "name": "stress-9",
+      "floor": {
+        "state": "ready",
+        "fit": {
+          "a": 0.28295888285199755,
+          "b": 0.2750778762572278,
+          "inliers": 29,
+          "candidates": 45,
+          "rmse_m": 0.07447966799979863,
+          "relative_error": 0.02383203830505618,
+          "image_regions": 7,
+          "source": "slam_floor_rays_and_known_ground_plane"
+        },
+        "floor_pixels": 57920,
+        "visible_ground_cells": 675,
+        "candidate_cells": 319,
+        "obstructed_cells": 38,
+        "confirmed_camera_cells": 1264,
+        "camera_range_m": 2.0,
+        "geometry": {
+          "frame_stamp_ros_s": 207.834,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 982,
+          "in_depth_range": 975,
+          "in_image": 347,
+          "unmasked": 347,
+          "near_floor_in_image": 58,
+          "nearest_floor_height_error_m": 0.0002631598711013844,
+          "visible_surface_patches": 208,
+          "visible_floor_patches": 45
+        },
+        "updated_unix_s": 1797519355.0310543,
+        "map_revision": 0
+      },
+      "localization": {
+        "updated_unix_s": 1797519355.8053787,
+        "aligned": true,
+        "usable": true,
+        "accepted_visual_age_ros_s": 0.14000000000001478,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 0.13297782500012545,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "ready",
+        "hint": "Metric cloud ready (wheel-anchored scale)",
+        "rgb_messages": 2227,
+        "odometry_messages": 6262,
+        "visual_pose_messages": 1230,
+        "raw_points": 1221,
+        "filtered_points": 982,
+        "metric_points": 819,
+        "stella": {
+          "state": "Tracking",
+          "keypoints": 424,
+          "processed_frames": 2208,
+          "pose_valid": true,
+          "input_age_ros_s": 0.016
+        },
+        "camera_floor": {
+          "state": "ready",
+          "fit": {
+            "a": 0.28295888285199755,
+            "b": 0.2750778762572278,
+            "inliers": 29,
+            "candidates": 45,
+            "rmse_m": 0.07447966799979863,
+            "relative_error": 0.02383203830505618,
+            "image_regions": 7,
+            "source": "slam_floor_rays_and_known_ground_plane"
+          },
+          "floor_pixels": 57920,
+          "visible_ground_cells": 675,
+          "candidate_cells": 319,
+          "obstructed_cells": 38,
+          "confirmed_camera_cells": 1264,
+          "camera_range_m": 2.0,
+          "geometry": {
+            "frame_stamp_ros_s": 207.834,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 982,
+            "in_depth_range": 975,
+            "in_image": 347,
+            "unmasked": 347,
+            "near_floor_in_image": 58,
+            "nearest_floor_height_error_m": 0.0002631598711013844,
+            "visible_surface_patches": 208,
+            "visible_floor_patches": 45
+          },
+          "updated_unix_s": 1797519355.0310543,
+          "map_revision": 0
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 0.00140276113441562,
+          "visual_yaw_rad": 0.01929347063752003,
+          "fused_yaw_rad": 0.009009089309019995,
+          "visual_innovation_deg": 0.5905479986452564,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": 0.01789070950310441
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 565,
+          "median_shift_m": 0.02695827763655113
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 0,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 982,
+          "output": 819,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.0018851908844626972,
+          "yaw_deg": 0.5905519177262829
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 0.13437586600048235,
+        "visual_input_age_ros_s": 0.14000000000001478,
+        "map_stability": {
+          "common_ids": 565,
+          "median_shift_m": 0.02695827763655113,
+          "rigid_yaw_deg": -0.030984462131251035,
+          "ready": true,
+          "stable_snapshots": 347,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 0.0014137459267677954
+    },
+    {
+      "name": "stress-10",
+      "floor": {
+        "state": "waiting",
+        "reason": "not enough visible landmark patches",
+        "geometry": {
+          "frame_stamp_ros_s": 217.668,
+          "visual_pose_delta_s": 0.0660000000000025,
+          "motion_compensated": true,
+          "input_points": 997,
+          "in_depth_range": 277,
+          "in_image": 52,
+          "unmasked": 52,
+          "near_floor_in_image": 9,
+          "nearest_floor_height_error_m": 0.0031407272815704296,
+          "visible_surface_patches": 29,
+          "visible_floor_patches": 8
+        },
+        "updated_unix_s": 1797519367.438134,
+        "map_revision": 0,
+        "confirmed_camera_cells": 1267
+      },
+      "localization": {
+        "updated_unix_s": 1797519378.8072639,
+        "aligned": true,
+        "usable": false,
+        "accepted_visual_age_ros_s": 9.77600000000001,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 11.05844594500013,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "visual_unavailable",
+        "hint": "Visual correction is stale or rejected; check reason",
+        "rgb_messages": 2425,
+        "odometry_messages": 6842,
+        "visual_pose_messages": 1326,
+        "raw_points": 1247,
+        "filtered_points": 995,
+        "metric_points": 845,
+        "stella": {
+          "state": "Lost",
+          "keypoints": 121,
+          "processed_frames": 2403,
+          "pose_valid": false,
+          "input_age_ros_s": 0.016
+        },
+        "camera_floor": {
+          "state": "waiting",
+          "reason": "not enough visible landmark patches",
+          "geometry": {
+            "frame_stamp_ros_s": 217.668,
+            "visual_pose_delta_s": 0.0660000000000025,
+            "motion_compensated": true,
+            "input_points": 997,
+            "in_depth_range": 277,
+            "in_image": 52,
+            "unmasked": 52,
+            "near_floor_in_image": 9,
+            "nearest_floor_height_error_m": 0.0031407272815704296,
+            "visible_surface_patches": 29,
+            "visible_floor_patches": 8
+          },
+          "updated_unix_s": 1797519367.438134,
+          "map_revision": 0,
+          "confirmed_camera_cells": 1267
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 1.1097807147137324,
+          "visual_yaw_rad": 1.1106863998213057,
+          "fused_yaw_rad": 1.1170341642551544,
+          "visual_innovation_deg": -0.36530039189295965,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": 0.000905685107573273
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 563,
+          "median_shift_m": 0.0246305007751457
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 2,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 995,
+          "output": 845,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.005526670735516288,
+          "yaw_deg": 0.36467254476055566
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 11.059950047001621,
+        "visual_input_age_ros_s": 9.77600000000001,
+        "map_stability": {
+          "common_ids": 563,
+          "median_shift_m": 0.0246305007751457,
+          "rigid_yaw_deg": -0.009911349477793424,
+          "ready": true,
+          "stable_snapshots": 381,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 1.7941827113863658
+    },
+    {
+      "name": "stress-11",
+      "floor": {
+        "state": "waiting",
+        "reason": "not enough visible landmark patches",
+        "geometry": {
+          "frame_stamp_ros_s": 217.668,
+          "visual_pose_delta_s": 0.0660000000000025,
+          "motion_compensated": true,
+          "input_points": 997,
+          "in_depth_range": 277,
+          "in_image": 52,
+          "unmasked": 52,
+          "near_floor_in_image": 9,
+          "nearest_floor_height_error_m": 0.0031407272815704296,
+          "visible_surface_patches": 29,
+          "visible_floor_patches": 8
+        },
+        "updated_unix_s": 1797519367.438134,
+        "map_revision": 0,
+        "confirmed_camera_cells": 1267
+      },
+      "localization": {
+        "updated_unix_s": 1797519400.8054314,
+        "aligned": true,
+        "usable": false,
+        "accepted_visual_age_ros_s": 29.322000000000003,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 33.056605658999615,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "visual_unavailable",
+        "hint": "Visual correction is stale or rejected; check reason",
+        "rgb_messages": 2619,
+        "odometry_messages": 7429,
+        "visual_pose_messages": 1326,
+        "raw_points": 1247,
+        "filtered_points": 995,
+        "metric_points": 845,
+        "stella": {
+          "state": "Lost",
+          "keypoints": 20,
+          "processed_frames": 2595,
+          "pose_valid": false,
+          "input_age_ros_s": 0.008
+        },
+        "camera_floor": {
+          "state": "waiting",
+          "reason": "not enough visible landmark patches",
+          "geometry": {
+            "frame_stamp_ros_s": 217.668,
+            "visual_pose_delta_s": 0.0660000000000025,
+            "motion_compensated": true,
+            "input_points": 997,
+            "in_depth_range": 277,
+            "in_image": 52,
+            "unmasked": 52,
+            "near_floor_in_image": 9,
+            "nearest_floor_height_error_m": 0.0031407272815704296,
+            "visible_surface_patches": 29,
+            "visible_floor_patches": 8
+          },
+          "updated_unix_s": 1797519367.438134,
+          "map_revision": 0,
+          "confirmed_camera_cells": 1267
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 1.1097807147137324,
+          "visual_yaw_rad": 1.1106863998213057,
+          "fused_yaw_rad": 1.1170341642551544,
+          "visual_innovation_deg": -0.36530039189295965,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": 0.000905685107573273
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 563,
+          "median_shift_m": 0.0246305007751457
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 2,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 995,
+          "output": 845,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.005526670735516288,
+          "yaw_deg": 0.36467254476055566
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 33.058109220000915,
+        "visual_input_age_ros_s": 29.322000000000003,
+        "map_stability": {
+          "common_ids": 563,
+          "median_shift_m": 0.0246305007751457,
+          "rigid_yaw_deg": -0.009911349477793424,
+          "ready": true,
+          "stable_snapshots": 415,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 1.7936394999095409
+    },
+    {
+      "name": "stress-12",
+      "floor": {
+        "state": "waiting",
+        "reason": "invalid inverse-depth fit",
+        "geometry": {
+          "frame_stamp_ros_s": 266.64,
+          "visual_pose_delta_s": 0.0,
+          "motion_compensated": false,
+          "input_points": 1032,
+          "in_depth_range": 575,
+          "in_image": 277,
+          "unmasked": 277,
+          "near_floor_in_image": 47,
+          "nearest_floor_height_error_m": 0.00029933661222457386,
+          "visible_surface_patches": 177,
+          "visible_floor_patches": 36
+        },
+        "updated_unix_s": 1797519422.9421475,
+        "map_revision": 0,
+        "confirmed_camera_cells": 1267
+      },
+      "localization": {
+        "updated_unix_s": 1797519423.3049588,
+        "aligned": true,
+        "usable": true,
+        "accepted_visual_age_ros_s": 0.038000000000010914,
+        "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+        "pairs": 26,
+        "calibration_source": "optimized_frame_trajectory",
+        "optimized_trajectory_stamp_s": 16.17,
+        "visual_age_wall_s": 0.020098425000469433,
+        "scale_to_m": 1.7196243309769423,
+        "fit_rmse_m": 0.002677633051453115,
+        "inliers": 26,
+        "stage": "ready",
+        "hint": "Metric cloud ready (wheel-anchored scale)",
+        "rgb_messages": 2815,
+        "odometry_messages": 8012,
+        "visual_pose_messages": 1413,
+        "raw_points": 1291,
+        "filtered_points": 1032,
+        "metric_points": 854,
+        "stella": {
+          "state": "Tracking",
+          "keypoints": 413,
+          "processed_frames": 2791,
+          "pose_valid": true,
+          "input_age_ros_s": 0.016
+        },
+        "camera_floor": {
+          "state": "waiting",
+          "reason": "invalid inverse-depth fit",
+          "geometry": {
+            "frame_stamp_ros_s": 266.64,
+            "visual_pose_delta_s": 0.0,
+            "motion_compensated": false,
+            "input_points": 1032,
+            "in_depth_range": 575,
+            "in_image": 277,
+            "unmasked": 277,
+            "near_floor_in_image": 47,
+            "nearest_floor_height_error_m": 0.00029933661222457386,
+            "visible_surface_patches": 177,
+            "visible_floor_patches": 36
+          },
+          "updated_unix_s": 1797519422.9421475,
+          "map_revision": 0,
+          "confirmed_camera_cells": 1267
+        },
+        "heading": {
+          "enabled": true,
+          "imu_odom_yaw_rad": 0.005301935232141286,
+          "visual_yaw_rad": -0.0034060172023913406,
+          "fused_yaw_rad": 0.008875481077545688,
+          "visual_innovation_deg": -0.7052261091761538,
+          "yaw_accepted": true,
+          "rejected": 0,
+          "raw_map_odom_yaw_rad": -0.008707952434532627
+        },
+        "map_revision": 0,
+        "map_anchors": {
+          "state": "anchors consistent",
+          "common_ids": 559,
+          "median_shift_m": 0.023227471622078364
+        },
+        "map_rebases": 0,
+        "relocalization_requests": 0,
+        "relocalization_status": "queued: visual matching required",
+        "metric_filter": {
+          "input": 1032,
+          "output": 854,
+          "min_observations": 3,
+          "radius_m": 0.15,
+          "min_neighbors": 3
+        },
+        "pose_innovation": {
+          "translation_m": 0.00039493436189577517,
+          "yaw_deg": 0.7052204277906094
+        },
+        "first_fault": null,
+        "visual_received_age_wall_s": 0.021206109999184264,
+        "visual_input_age_ros_s": 0.038000000000010914,
+        "map_stability": {
+          "common_ids": 559,
+          "median_shift_m": 0.023227471622078364,
+          "rigid_yaw_deg": -0.011872515144098313,
+          "ready": true,
+          "stable_snapshots": 450,
+          "reason": "stable"
+        }
+      },
+      "odom_yaw": 0.005304278416410123
+    }
+  ],
+  "passed": true,
+  "stress": {
+    "wall_s": 265.6673207799977,
+    "simulated_s": 233.6,
+    "samples": [
+      {
+        "sim_s": 33.57,
+        "occupied": 81,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 81,
+          "occupied_tof": 0,
+          "occupied_visual": 81,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 81,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 391,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519157.0066578
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 33.7,
+        "occupied": 81,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 81,
+          "occupied_tof": 0,
+          "occupied_visual": 81,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 81,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 391,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519157.0066578
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 34.59,
+        "occupied": 81,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 81,
+          "occupied_tof": 0,
+          "occupied_visual": 81,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 81,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 391,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519158.004129
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 35.5,
+        "occupied": 74,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 81,
+          "occupied_tof": 0,
+          "occupied_visual": 81,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 81,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 393,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519159.0044386
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 36.37,
+        "occupied": 74,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 74,
+          "occupied_tof": 0,
+          "occupied_visual": 74,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 74,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 398,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519160.0134723
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 37.23,
+        "occupied": 70,
+        "largest_component_cells": 42,
+        "sources": {
+          "occupied_total": 74,
+          "occupied_tof": 0,
+          "occupied_visual": 74,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 74,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 398,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519161.006984
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 38.13,
+        "occupied": 77,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 70,
+          "occupied_tof": 0,
+          "occupied_visual": 70,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 70,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 398,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519162.0048933
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 39.0,
+        "occupied": 76,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 77,
+          "occupied_tof": 0,
+          "occupied_visual": 77,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 77,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 549,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519163.0097911
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 39.86,
+        "occupied": 76,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 76,
+          "occupied_tof": 0,
+          "occupied_visual": 76,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 76,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 549,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519164.0083365
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 40.732,
+        "occupied": 78,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 76,
+          "occupied_tof": 0,
+          "occupied_visual": 76,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 76,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 549,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519165.0101485
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 41.6,
+        "occupied": 78,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 78,
+          "occupied_tof": 0,
+          "occupied_visual": 78,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 78,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 549,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519166.0052378
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 42.5,
+        "occupied": 76,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 78,
+          "occupied_tof": 0,
+          "occupied_visual": 78,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 78,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 549,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519167.0023162
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 43.33,
+        "occupied": 80,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 76,
+          "occupied_tof": 0,
+          "occupied_visual": 76,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 76,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 573,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519168.0091553
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 44.234,
+        "occupied": 80,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 573,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519169.005233
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 45.13,
+        "occupied": 80,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 574,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519170.006006
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 46.002,
+        "occupied": 80,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 574,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519171.0035925
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 46.86,
+        "occupied": 82,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 624,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519172.0041373
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 47.76,
+        "occupied": 82,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 82,
+          "occupied_tof": 0,
+          "occupied_visual": 82,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 82,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 626,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519173.005133
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 52.97,
+        "occupied": 82,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 82,
+          "occupied_tof": 0,
+          "occupied_visual": 82,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 82,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 658,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519179.012584
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 53.1,
+        "occupied": 82,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 82,
+          "occupied_tof": 0,
+          "occupied_visual": 82,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 82,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 658,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519179.012584
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 53.97,
+        "occupied": 93,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 82,
+          "occupied_tof": 0,
+          "occupied_visual": 82,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 82,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 658,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519180.0106258
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 54.83,
+        "occupied": 90,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 93,
+          "occupied_tof": 0,
+          "occupied_visual": 93,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 93,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 660,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519181.0075052
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 55.73,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 90,
+          "occupied_tof": 0,
+          "occupied_visual": 90,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 90,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519182.007027
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 56.6,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519183.0085115
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 57.47,
+        "occupied": 83,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519184.006988
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 58.36,
+        "occupied": 80,
+        "largest_component_cells": 42,
+        "sources": {
+          "occupied_total": 83,
+          "occupied_tof": 0,
+          "occupied_visual": 83,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 83,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519185.0112748
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 59.23,
+        "occupied": 81,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519186.007256
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 60.13,
+        "occupied": 82,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 81,
+          "occupied_tof": 0,
+          "occupied_visual": 81,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 81,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519187.005681
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 60.962,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 82,
+          "occupied_tof": 0,
+          "occupied_visual": 82,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 82,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519188.0101063
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 61.9,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519189.0021877
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 62.8,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519190.0107937
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 63.73,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519191.007155
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 64.6,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519192.012598
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 65.5,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519193.0049596
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 66.436,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519194.007958
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 67.37,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519195.0113347
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 72.6,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519201.0067384
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 72.862,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519201.0067384
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 73.8,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519202.005008
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 74.7,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519203.0055842
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 75.6,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519204.006633
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 76.5,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519205.0068693
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 77.43,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519206.0089276
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 78.36,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519207.0034103
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 79.2,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519208.0124683
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 80.07,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519209.012401
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 80.96,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519210.0032496
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 81.83,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519211.0201669
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 82.76,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519212.007778
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 83.66,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519213.0081153
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 84.57,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519214.0045621
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 85.5,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519215.0047016
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 86.43,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519216.0036201
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 87.33,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519217.0105145
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 92.23,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519223.0092988
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 92.86,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519223.0092988
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 93.76,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519224.0120194
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 94.66,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519225.0057933
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 95.6,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519226.01096
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 96.53,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519227.0049412
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 97.47,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519228.0055847
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 98.362,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519229.0080514
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 99.26,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519230.0059097
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 100.2,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519231.0103211
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 101.1,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519232.0061805
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 102.034,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519233.0047278
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 102.87,
+        "occupied": 80,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519234.0067008
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 103.768,
+        "occupied": 81,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 80,
+          "occupied_tof": 0,
+          "occupied_visual": 80,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 80,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519235.0059257
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 104.67,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 81,
+          "occupied_tof": 0,
+          "occupied_visual": 81,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 81,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 667,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519236.006326
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 105.53,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 769,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519237.0111241
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 106.4,
+        "occupied": 93,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 769,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519238.0066552
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 111.66,
+        "occupied": 90,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 90,
+          "occupied_tof": 0,
+          "occupied_visual": 90,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 90,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 774,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519244.0063722
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 111.73,
+        "occupied": 90,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 90,
+          "occupied_tof": 0,
+          "occupied_visual": 90,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 90,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 774,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519244.0063722
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 112.6,
+        "occupied": 90,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 90,
+          "occupied_tof": 0,
+          "occupied_visual": 90,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 90,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 774,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519245.007067
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 113.46,
+        "occupied": 90,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 90,
+          "occupied_tof": 0,
+          "occupied_visual": 90,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 90,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 774,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519246.0093653
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 114.33,
+        "occupied": 85,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 90,
+          "occupied_tof": 0,
+          "occupied_visual": 90,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 90,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 774,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519247.0104437
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 115.23,
+        "occupied": 85,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 85,
+          "occupied_tof": 0,
+          "occupied_visual": 85,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 85,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 774,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519248.0055583
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 116.1,
+        "occupied": 85,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 85,
+          "occupied_tof": 0,
+          "occupied_visual": 85,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 85,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 774,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519249.0068321
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 116.9,
+        "occupied": 90,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 85,
+          "occupied_tof": 0,
+          "occupied_visual": 85,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 85,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 964,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519250.0149353
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 117.73,
+        "occupied": 90,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 90,
+          "occupied_tof": 0,
+          "occupied_visual": 90,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 90,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 976,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519251.007981
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 118.6,
+        "occupied": 107,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 90,
+          "occupied_tof": 0,
+          "occupied_visual": 90,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 90,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 978,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519252.005058
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 119.46,
+        "occupied": 102,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 107,
+          "occupied_tof": 0,
+          "occupied_visual": 107,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 107,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 983,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519253.0115511
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 120.33,
+        "occupied": 103,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 102,
+          "occupied_tof": 0,
+          "occupied_visual": 102,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 102,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 983,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519254.0280066
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 121.2,
+        "occupied": 102,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 103,
+          "occupied_tof": 0,
+          "occupied_visual": 103,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 103,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 984,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519255.0067148
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 122.06,
+        "occupied": 99,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 102,
+          "occupied_tof": 0,
+          "occupied_visual": 102,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 102,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 984,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519256.0104322
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 122.93,
+        "occupied": 98,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 99,
+          "occupied_tof": 0,
+          "occupied_visual": 99,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 99,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 989,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519257.0052116
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 123.83,
+        "occupied": 98,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 98,
+          "occupied_tof": 0,
+          "occupied_visual": 98,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 98,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 996,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519258.008766
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 124.7,
+        "occupied": 100,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 98,
+          "occupied_tof": 0,
+          "occupied_visual": 98,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 98,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1000,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519259.0121174
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 125.53,
+        "occupied": 100,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 100,
+          "occupied_tof": 0,
+          "occupied_visual": 100,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 100,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1003,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519260.0068564
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 126.4,
+        "occupied": 93,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 100,
+          "occupied_tof": 0,
+          "occupied_visual": 100,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 100,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1004,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519261.0112908
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 131.06,
+        "occupied": 100,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 100,
+          "occupied_tof": 0,
+          "occupied_visual": 100,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 100,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1020,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519267.0053635
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 131.7,
+        "occupied": 95,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 100,
+          "occupied_tof": 0,
+          "occupied_visual": 100,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 100,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1020,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519267.0053635
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 132.532,
+        "occupied": 95,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 95,
+          "occupied_tof": 0,
+          "occupied_visual": 95,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 95,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1020,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519268.0043507
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 133.4,
+        "occupied": 99,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 95,
+          "occupied_tof": 0,
+          "occupied_visual": 95,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 95,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1044,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519269.006831
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 134.266,
+        "occupied": 96,
+        "largest_component_cells": 43,
+        "sources": {
+          "occupied_total": 99,
+          "occupied_tof": 0,
+          "occupied_visual": 99,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 99,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1044,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519270.0077343
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 135.06,
+        "occupied": 97,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 96,
+          "occupied_tof": 0,
+          "occupied_visual": 96,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 96,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519271.0193677
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 135.87,
+        "occupied": 97,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 97,
+          "occupied_tof": 0,
+          "occupied_visual": 97,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 97,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519272.0134666
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 136.7,
+        "occupied": 97,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 97,
+          "occupied_tof": 0,
+          "occupied_visual": 97,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 97,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519273.0155993
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 137.564,
+        "occupied": 89,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 97,
+          "occupied_tof": 0,
+          "occupied_visual": 97,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 97,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519274.0071654
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 138.4,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 89,
+          "occupied_tof": 0,
+          "occupied_visual": 89,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 89,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519275.0097656
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 139.3,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519276.0111632
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 140.23,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519277.011399
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 141.168,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519278.0061655
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 142.1,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519279.0081625
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 142.96,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519280.0042434
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 143.9,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519281.0082612
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 144.8,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519282.0056863
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 145.7,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519283.0057383
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 150.63,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519289.0095503
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 151.13,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519289.0095503
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 152.06,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519290.0048735
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 152.966,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519291.0041554
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 153.86,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519292.00939
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 154.768,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519293.007489
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 155.63,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519294.0142362
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 156.53,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519295.008277
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 157.4,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519296.0113287
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 158.3,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519297.0072556
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 159.2,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519298.0067239
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 160.06,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519299.0102904
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 160.86,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519300.0134273
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 161.8,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519301.0047724
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 162.7,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519302.0081396
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 163.53,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519303.007732
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 164.43,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519304.00651
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 165.36,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519305.0099692
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 170.2,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519311.0051908
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 170.83,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519311.0051908
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 171.734,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519312.0069118
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 172.63,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519313.0056956
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 173.57,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519314.0121543
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 174.5,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519315.0036898
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 175.4,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519316.008452
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 176.33,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519317.0100377
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 177.16,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519318.0079844
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 177.96,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519319.0094273
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 178.83,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519320.0068183
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 179.73,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519321.007385
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 180.6,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519322.0142608
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 181.46,
+        "occupied": 88,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519323.0118065
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 182.33,
+        "occupied": 91,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 88,
+          "occupied_tof": 0,
+          "occupied_visual": 88,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 88,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519324.0081892
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 183.2,
+        "occupied": 94,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 91,
+          "occupied_tof": 0,
+          "occupied_visual": 91,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 91,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519325.0123982
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 184.07,
+        "occupied": 94,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 94,
+          "occupied_tof": 0,
+          "occupied_visual": 94,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 94,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519326.0139062
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 184.93,
+        "occupied": 93,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 94,
+          "occupied_tof": 0,
+          "occupied_visual": 94,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 94,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1069,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519327.0097797
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 189.53,
+        "occupied": 95,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 95,
+          "occupied_tof": 0,
+          "occupied_visual": 95,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 95,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1092,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519333.0134463
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 190.162,
+        "occupied": 95,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 95,
+          "occupied_tof": 0,
+          "occupied_visual": 95,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 95,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1092,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519333.0134463
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 191.0,
+        "occupied": 95,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 95,
+          "occupied_tof": 0,
+          "occupied_visual": 95,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 95,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1092,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519334.0083869
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 191.9,
+        "occupied": 95,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 95,
+          "occupied_tof": 0,
+          "occupied_visual": 95,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 95,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1095,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519335.0064807
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 192.66,
+        "occupied": 100,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 95,
+          "occupied_tof": 0,
+          "occupied_visual": 95,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 95,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1095,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519336.0110438
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 193.53,
+        "occupied": 100,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 100,
+          "occupied_tof": 0,
+          "occupied_visual": 100,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 100,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1238,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519337.0069172
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 194.36,
+        "occupied": 105,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 100,
+          "occupied_tof": 0,
+          "occupied_visual": 100,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 100,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1241,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519338.0095732
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 195.2,
+        "occupied": 102,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 105,
+          "occupied_tof": 0,
+          "occupied_visual": 105,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 105,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1241,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519339.0186074
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 196.03,
+        "occupied": 101,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 102,
+          "occupied_tof": 0,
+          "occupied_visual": 102,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 102,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1241,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519340.0056067
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 196.86,
+        "occupied": 102,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 101,
+          "occupied_tof": 0,
+          "occupied_visual": 101,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 101,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1251,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519341.0076015
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 197.73,
+        "occupied": 95,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 102,
+          "occupied_tof": 0,
+          "occupied_visual": 102,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 102,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1252,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519342.0085104
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 198.56,
+        "occupied": 96,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 95,
+          "occupied_tof": 0,
+          "occupied_visual": 95,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 95,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1254,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519343.010048
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 199.43,
+        "occupied": 96,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 96,
+          "occupied_tof": 0,
+          "occupied_visual": 96,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 96,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1254,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519344.0107388
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 200.26,
+        "occupied": 98,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 96,
+          "occupied_tof": 0,
+          "occupied_visual": 96,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 96,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1254,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519345.0100427
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 201.13,
+        "occupied": 96,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 98,
+          "occupied_tof": 0,
+          "occupied_visual": 98,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 98,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1257,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519346.0099833
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 202.0,
+        "occupied": 99,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 96,
+          "occupied_tof": 0,
+          "occupied_visual": 96,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 96,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1257,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519347.013122
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 202.76,
+        "occupied": 99,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 99,
+          "occupied_tof": 0,
+          "occupied_visual": 99,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 99,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1257,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519348.0130405
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 203.63,
+        "occupied": 100,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 99,
+          "occupied_tof": 0,
+          "occupied_visual": 99,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 99,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1257,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519349.0120392
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 204.5,
+        "occupied": 104,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 100,
+          "occupied_tof": 0,
+          "occupied_visual": 100,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 100,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1257,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519350.0122144
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 208.93,
+        "occupied": 97,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 97,
+          "occupied_tof": 0,
+          "occupied_visual": 97,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 97,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1263,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519355.008135
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 209.73,
+        "occupied": 96,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 97,
+          "occupied_tof": 0,
+          "occupied_visual": 97,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 97,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1264,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519356.0078282
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 210.53,
+        "occupied": 96,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 96,
+          "occupied_tof": 0,
+          "occupied_visual": 96,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 96,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1264,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519357.010905
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 211.33,
+        "occupied": 97,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 96,
+          "occupied_tof": 0,
+          "occupied_visual": 96,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 96,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519358.0225735
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 212.13,
+        "occupied": 99,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 97,
+          "occupied_tof": 0,
+          "occupied_visual": 97,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 97,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519359.01323
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 212.93,
+        "occupied": 99,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 99,
+          "occupied_tof": 0,
+          "occupied_visual": 99,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 99,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519360.0090785
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 213.73,
+        "occupied": 106,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 99,
+          "occupied_tof": 0,
+          "occupied_visual": 99,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 99,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519361.0051785
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 214.53,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 106,
+          "occupied_tof": 0,
+          "occupied_visual": 106,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 106,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519362.0070472
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 215.33,
+        "occupied": 104,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519363.013708
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 216.06,
+        "occupied": 106,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 104,
+          "occupied_tof": 0,
+          "occupied_visual": 104,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 104,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519364.0293055
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 216.89,
+        "occupied": 104,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 106,
+          "occupied_tof": 0,
+          "occupied_visual": 106,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 106,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519365.0137534
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 217.7,
+        "occupied": 107,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 104,
+          "occupied_tof": 0,
+          "occupied_visual": 104,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 104,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519366.0146916
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 218.53,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 107,
+          "occupied_tof": 0,
+          "occupied_visual": 107,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 107,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519367.012111
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 219.4,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519368.0051885
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 220.26,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519369.0082126
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 221.136,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519370.0089743
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 222.0,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519371.0102525
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 222.86,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519372.0070431
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 223.76,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519373.005148
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 228.4,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519379.0068798
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 229.13,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519379.0068798
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 230.0,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519380.0078433
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 230.9,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519381.0056863
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 231.79,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519382.0128994
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 232.662,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519383.0131197
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 233.53,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519384.0114188
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 234.43,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519385.0061247
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 235.33,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519386.0083818
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 236.2,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519387.0058048
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 237.06,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519388.0048695
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 237.966,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519389.0136185
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 238.86,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519390.009464
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 239.768,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519391.008566
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 240.63,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519392.0062976
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 241.53,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519393.0077586
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 242.43,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519394.0057135
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 243.33,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519395.00681
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 247.86,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519401.0108948
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 248.63,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519401.0108948
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 249.5,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519402.0074463
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 250.4,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519403.0092478
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 251.26,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519404.0087774
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 252.16,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519405.0123227
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 253.03,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519406.0044534
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 253.93,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519407.0087497
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 254.8,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519408.0061808
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 255.66,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519409.0060232
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 256.53,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519410.0098238
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 257.4,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519411.0067463
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 258.3,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519412.012831
+        },
+        "usable": false
+      },
+      {
+        "sim_s": 259.1,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519413.0074832
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 259.964,
+        "occupied": 108,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519414.0087044
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 260.8,
+        "occupied": 112,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 108,
+          "occupied_tof": 0,
+          "occupied_visual": 108,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 108,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519415.0083485
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 261.664,
+        "occupied": 106,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 112,
+          "occupied_tof": 0,
+          "occupied_visual": 112,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 112,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519416.012764
+        },
+        "usable": true
+      },
+      {
+        "sim_s": 262.5,
+        "occupied": 106,
+        "largest_component_cells": 44,
+        "sources": {
+          "occupied_total": 106,
+          "occupied_tof": 0,
+          "occupied_visual": 106,
+          "occupied_tof_only": 0,
+          "occupied_visual_only": 106,
+          "occupied_overlap": 0,
+          "camera_confirmed_cells": 1267,
+          "tof_mapping_enabled": false,
+          "map_revision": 0,
+          "updated_unix_s": 1797519417.0134215
+        },
+        "usable": true
+      }
+    ],
+    "max_occupied": 112,
+    "max_component_cells": 44,
+    "tof_always_excluded": true
+  },
+  "navigation_startup": "Nav2 active after localization readiness",
+  "completed": true,
+  "camera_confirmed_cells": 1267
+}
