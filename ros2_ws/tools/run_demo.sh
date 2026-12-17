@@ -2,8 +2,28 @@
 set -e
 cd -- "$(dirname -- "$0")/.."
 source tools/env.sh
-# Bound task/thread count on large development CPUs without increasing memory/CPU quota.
-read -r demo_cpu < <(python3 -c 'import os; print(",".join(map(str, sorted(os.sched_getaffinity(0))[:4])))')
+# Prefer different physical cores before adding SMT siblings; cap at seven CPU threads.
+read -r demo_cpu < <(python3 - <<'PYCPU'
+import os
+from pathlib import Path
+
+allowed = sorted(os.sched_getaffinity(0))
+first, siblings, seen = [], [], set()
+for cpu in allowed:
+    topology = Path(f"/sys/devices/system/cpu/cpu{cpu}/topology")
+    try:
+        core = (int((topology / "physical_package_id").read_text()),
+                int((topology / "core_id").read_text()))
+    except (OSError, ValueError):
+        core = (0, cpu)
+    if core in seen:
+        siblings.append(cpu)
+    else:
+        seen.add(core)
+        first.append(cpu)
+print(",".join(map(str, (first + siblings)[:7])))
+PYCPU
+)
 demo_rendering=auto
 demo_args=()
 demo_vslam=false
