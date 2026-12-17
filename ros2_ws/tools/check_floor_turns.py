@@ -26,9 +26,12 @@ def main():
         raise SystemExit("Requires isolated ROS_DOMAIN_ID=66; never use on hardware")
     root = Path(__file__).resolve().parents[2]
     switch_check = os.environ.get("ROBOMASTER_TEST_TOF_SWITCH") == "true"
-    front_only = switch_check or os.environ.get("ROBOMASTER_FLOOR_FRONT_ONLY") == "true"
+    stress = os.environ.get("ROBOMASTER_MAP_STRESS") == "true"
+    front_only = stress or switch_check or os.environ.get("ROBOMASTER_FLOOR_FRONT_ONLY") == "true"
     output = root / (
-        "artifacts/check-tof-switch"
+        "artifacts/check-map-stress"
+        if stress
+        else "artifacts/check-tof-switch"
         if switch_check
         else "artifacts/check-floor-front"
         if front_only
@@ -87,6 +90,7 @@ def main():
             "metric:=true",
             "vslam:=true",
             "bootstrap:=true",
+            *(["tof_mapping:=true"] if switch_check else []),
             "gui:=false",
             "rviz:=false",
             "vocab:=" + str(root / "ros2_ws/assets/orb_vocab.fbow"),
@@ -174,6 +178,74 @@ def main():
                 40,
             )
         snapshot("new-view-after-translation")
+        if stress:
+            from scipy.ndimage import label
+
+            samples = []
+            seen_stamp = None
+            start_wall = time.monotonic()
+            start_sim = node.odom.header.stamp.sec + node.odom.header.stamp.nanosec * 1e-9
+            # Closed, low-speed local excursions; alternating turns and strafing.
+            # 12 segments x 15 simulated seconds = three minutes after warm-up.
+            for segment in range(12):
+                segment_start = node.odom.header.stamp.sec + node.odom.header.stamp.nanosec * 1e-9
+                deadline = time.monotonic() + 100
+                while (
+                    node.odom.header.stamp.sec
+                    + node.odom.header.stamp.nanosec * 1e-9
+                    - segment_start
+                    < 15
+                ):
+                    cmd = Twist()
+                    phase = segment % 4
+                    if phase == 0:
+                        cmd.linear.y = 0.025
+                    elif phase == 1:
+                        cmd.angular.z = 0.12
+                    elif phase == 2:
+                        cmd.linear.y = -0.025
+                    else:
+                        cmd.angular.z = -0.12
+                    node.pub.publish(cmd)
+                    node.spin()
+                    if time.monotonic() > deadline:
+                        raise RuntimeError("stress segment timeout")
+                    if node.map is not None:
+                        stamp = (node.map.header.stamp.sec, node.map.header.stamp.nanosec)
+                        if stamp != seen_stamp:
+                            seen_stamp = stamp
+                            grid = np.array(node.map.data, np.int8).reshape(
+                                node.map.info.height, node.map.info.width
+                            )
+                            components, count = label(grid == 100)
+                            largest = int(np.bincount(components.ravel())[1:].max()) if count else 0
+                            samples.append(
+                                dict(
+                                    sim_s=node.odom.header.stamp.sec
+                                    + node.odom.header.stamp.nanosec * 1e-9,
+                                    occupied=int((grid == 100).sum()),
+                                    largest_component_cells=largest,
+                                    sources=node.state.get("obstacle_sources", {}).copy(),
+                                    usable=node.state.get("localization", {}).get("usable", False),
+                                )
+                            )
+                snapshot("stress-" + str(segment + 1))
+            report["stress"] = dict(
+                wall_s=time.monotonic() - start_wall,
+                simulated_s=node.odom.header.stamp.sec
+                + node.odom.header.stamp.nanosec * 1e-9
+                - start_sim,
+                samples=samples,
+                max_occupied=max(s["occupied"] for s in samples),
+                max_component_cells=max(s["largest_component_cells"] for s in samples),
+                tof_always_excluded=all(
+                    s["sources"].get("occupied_tof") == 0
+                    and not s["sources"].get("tof_mapping_enabled", True)
+                    for s in samples
+                ),
+            )
+            assert report["stress"]["tof_always_excluded"]
+
         if switch_check:
             coast(3)
             report["sources_before"] = node.state["obstacle_sources"].copy()

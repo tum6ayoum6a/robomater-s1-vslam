@@ -1,0 +1,87 @@
+{
+  "snapshot_metrics": [
+    {
+      "stage": "new-view-after-translation",
+      "occupied_cells": 81,
+      "free_cells": 527,
+      "largest_8_connected_cells": 44
+    },
+    {
+      "stage": "stress-1",
+      "occupied_cells": 82,
+      "free_cells": 865,
+      "largest_8_connected_cells": 45
+    },
+    {
+      "stage": "stress-2",
+      "occupied_cells": 80,
+      "free_cells": 888,
+      "largest_8_connected_cells": 44
+    },
+    {
+      "stage": "stress-3",
+      "occupied_cells": 80,
+      "free_cells": 888,
+      "largest_8_connected_cells": 44
+    },
+    {
+      "stage": "stress-4",
+      "occupied_cells": 90,
+      "free_cells": 1052,
+      "largest_8_connected_cells": 44
+    },
+    {
+      "stage": "stress-5",
+      "occupied_cells": 100,
+      "free_cells": 1357,
+      "largest_8_connected_cells": 45
+    },
+    {
+      "stage": "stress-6",
+      "occupied_cells": 88,
+      "free_cells": 1420,
+      "largest_8_connected_cells": 45
+    },
+    {
+      "stage": "stress-7",
+      "occupied_cells": 88,
+      "free_cells": 1420,
+      "largest_8_connected_cells": 45
+    },
+    {
+      "stage": "stress-8",
+      "occupied_cells": 95,
+      "free_cells": 1501,
+      "largest_8_connected_cells": 45
+    },
+    {
+      "stage": "stress-9",
+      "occupied_cells": 97,
+      "free_cells": 1726,
+      "largest_8_connected_cells": 44
+    },
+    {
+      "stage": "stress-10",
+      "occupied_cells": 108,
+      "free_cells": 1752,
+      "largest_8_connected_cells": 44
+    },
+    {
+      "stage": "stress-11",
+      "occupied_cells": 108,
+      "free_cells": 1752,
+      "largest_8_connected_cells": 44
+    },
+    {
+      "stage": "stress-12",
+      "occupied_cells": 106,
+      "free_cells": 1766,
+      "largest_8_connected_cells": 44
+    }
+  ],
+  "usable_samples": 105,
+  "total_samples": 218,
+  "max_occupied_area_m2": 0.28,
+  "max_4_connected_area_m2": 0.11,
+  "runtime_tf_extrapolation_errors": 333
+}
