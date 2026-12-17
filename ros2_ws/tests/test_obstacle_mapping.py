@@ -45,6 +45,11 @@ class TestPendingTransforms(unittest.TestCase):
             get_clock=lambda: NS(now=lambda: NS(to_msg=lambda: TimeMessage())),
             pub=NS(publish=lambda msg: raw.extend(msg.data)),
             navigation_map=NS(publish=lambda msg: navigation.extend(msg.data)),
+            tof_map=Mock(),
+            visual_map=Mock(),
+            source_status=Mock(),
+            tof_mapping_enabled=True,
+            map_revision=0,
         )
         Mapping.publish(state)
         self.assertIn(-1, raw)
@@ -106,6 +111,33 @@ class TestPendingTransforms(unittest.TestCase):
         )
         Mapping.drain(state)
         self.assertFalse(state.pending_odom)
+
+
+class TestToFMappingSwitch(unittest.TestCase):
+    def test_disabling_clears_only_tof_without_fabricating_free_space(self):
+        grid = ObstacleGrid(size=2.0)
+        grid.tof[1, 1] = True
+        grid.visual[2, 2] = True
+        grid.camera_votes[3, 3] = 2
+        state = NS(grid=grid, tof_mapping_enabled=True, pending_range=deque([object()]))
+        result = Mapping.configure_tof_mapping(state, [NS(name="tof_mapping_enabled", value=False)])
+        self.assertTrue(result.successful)
+        self.assertFalse(grid.tof.any())
+        self.assertEqual(grid.data()[1, 1], -1)
+        self.assertEqual(grid.data()[2, 2], 100)
+        self.assertEqual(grid.data()[3, 3], 0)
+        self.assertFalse(state.pending_range)
+        Mapping.range(state, None)  # disabled path must not process or add any reading
+
+    def test_source_counts_attribute_overlapping_cells(self):
+        grid = ObstacleGrid(size=2.0)
+        grid.tof[1, 1] = grid.tof[2, 2] = True
+        grid.visual[2, 2] = grid.visual[3, 3] = True
+        counts = grid.source_counts()
+        self.assertEqual(counts["occupied_total"], 3)
+        self.assertEqual(counts["occupied_tof_only"], 1)
+        self.assertEqual(counts["occupied_visual_only"], 1)
+        self.assertEqual(counts["occupied_overlap"], 1)
 
 
 if __name__ == "__main__":

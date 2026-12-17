@@ -21,6 +21,7 @@ from floor_geometry import (
 from geometry_msgs.msg import PoseWithCovarianceStamped
 from nav_msgs.msg import OccupancyGrid, Odometry
 from obstacle_grid import ObstacleGrid
+from rcl_interfaces.msg import SetParametersResult
 from rclpy.clock import Clock, ClockType
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
@@ -50,6 +51,8 @@ class Mapping(Node):
         self.last_floor_reason = None
         self.floor_geometry = {}
         self.grid = ObstacleGrid()
+        self.tof_mapping_enabled = bool(self.declare_parameter("tof_mapping_enabled", True).value)
+        self.add_on_set_parameters_callback(self.configure_tof_mapping)
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
         self.map_revision = None
@@ -63,6 +66,9 @@ class Mapping(Node):
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.pub = self.create_publisher(OccupancyGrid, "/obstacles/map", qos)
         self.navigation_map = self.create_publisher(OccupancyGrid, "/navigation/map", qos)
+        self.tof_map = self.create_publisher(OccupancyGrid, "/obstacles/tof_map", qos)
+        self.visual_map = self.create_publisher(OccupancyGrid, "/obstacles/visual_map", qos)
+        self.source_status = self.create_publisher(String, "/obstacles/source_status", qos)
         self.create_subscription(String, "/localization/status", self.status, qos)
         self.create_subscription(
             Odometry, "/odom", lambda msg: self.pending_odom.append((time.monotonic(), msg)), 10
@@ -342,7 +348,20 @@ class Mapping(Node):
         self.floor_z = t.translation.z - 0.115
         self.grid.footprint(t.translation.x, t.translation.y, yaw)
 
+    def configure_tof_mapping(self, parameters):
+        values = [p.value for p in parameters if p.name == "tof_mapping_enabled"]
+        if any(type(value) is not bool for value in values):
+            return SetParametersResult(successful=False, reason="tof_mapping_enabled must be bool")
+        if values:
+            self.tof_mapping_enabled = values[-1]
+            if not self.tof_mapping_enabled:
+                self.grid.tof[:] = False
+                self.pending_range.clear()
+        return SetParametersResult(successful=True)
+
     def range(self, msg):
+        if not self.tof_mapping_enabled:
+            return
         if time.monotonic() - self.last_range_wall < 0.2:
             return
         self.last_range_wall = time.monotonic()
@@ -392,6 +411,19 @@ class Mapping(Node):
         # both navigation costmaps instead of relying solely on the command gate.
         msg.data = np.where(grid < 0, 100, grid).astype(np.int8).ravel().tolist()
         self.navigation_map.publish(msg)
+        for publisher, source in (
+            (self.tof_map, self.grid.tof),
+            (self.visual_map, self.grid.visual),
+        ):
+            msg.data = np.where(source, 100, -1).astype(np.int8).ravel().tolist()
+            publisher.publish(msg)
+        counts = self.grid.source_counts()
+        counts.update(
+            tof_mapping_enabled=self.tof_mapping_enabled,
+            map_revision=self.map_revision,
+            updated_unix_s=time.time(),
+        )
+        self.source_status.publish(String(data=json.dumps(counts)))
 
     def reset(self, request, response):
         self.grid = ObstacleGrid()
