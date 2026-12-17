@@ -144,7 +144,7 @@ ros2 launch robomaster_navigation stella.launch.py vocab:="$PWD/ros2_ws/assets/o
 
 Круговой виртуальный лидар удалён из модели и ROS bridge. Вместо него над камерой установлен направленный ToF, возвращающий одну дальность `/tof/range`. Его данные не участвуют в stella. Подробности и ограничения: [TOF.md](TOF.md).
 
-Lidar-навигация удалена. Экспериментальный `navigation:=true` подключает RGB/ToF occupancy grid и Nav2 для ранее обследованной области. Автономное исследование неизвестной комнаты не реализовано. См. [SENSOR_NAVIGATION.md](SENSOR_NAVIGATION.md).
+Lidar-навигация удалена. Экспериментальный `navigation:=true` подключает occupancy grid по камере, защитную остановку по ToF и Nav2 для ранее обследованной области. Автономное исследование неизвестной комнаты не реализовано. См. [SENSOR_NAVIGATION.md](SENSOR_NAVIGATION.md).
 
 ## Интерфейсы
 

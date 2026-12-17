@@ -126,7 +126,7 @@ def generate_launch_description():
         [
             DeclareLaunchArgument("use_sim_time", default_value="true"),
             DeclareLaunchArgument("camera_map", default_value="false"),
-            DeclareLaunchArgument("tof_mapping", default_value="true"),
+            DeclareLaunchArgument("tof_mapping", default_value="false"),
             DeclareLaunchArgument(
                 "floor_model",
                 default_value=os.environ.get(

@@ -51,7 +51,7 @@ class Mapping(Node):
         self.last_floor_reason = None
         self.floor_geometry = {}
         self.grid = ObstacleGrid()
-        self.tof_mapping_enabled = bool(self.declare_parameter("tof_mapping_enabled", True).value)
+        self.tof_mapping_enabled = bool(self.declare_parameter("tof_mapping_enabled", False).value)
         self.add_on_set_parameters_callback(self.configure_tof_mapping)
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
