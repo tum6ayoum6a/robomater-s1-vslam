@@ -25,8 +25,15 @@ def main():
     if os.environ.get("ROS_DOMAIN_ID") != "66":
         raise SystemExit("Requires isolated ROS_DOMAIN_ID=66; never use on hardware")
     root = Path(__file__).resolve().parents[2]
-    front_only = os.environ.get("ROBOMASTER_FLOOR_FRONT_ONLY") == "true"
-    output = root / ("artifacts/check-floor-front" if front_only else "artifacts/check-floor-turns")
+    switch_check = os.environ.get("ROBOMASTER_TEST_TOF_SWITCH") == "true"
+    front_only = switch_check or os.environ.get("ROBOMASTER_FLOOR_FRONT_ONLY") == "true"
+    output = root / (
+        "artifacts/check-tof-switch"
+        if switch_check
+        else "artifacts/check-floor-front"
+        if front_only
+        else "artifacts/check-floor-turns"
+    )
     output.mkdir(parents=True, exist_ok=True)
     os.environ["GZ_PARTITION"] = "floor_turns_" + str(os.getpid())
     rclpy.init()
@@ -38,6 +45,28 @@ def main():
         String,
         "/navigation/startup_status",
         lambda m: node.state.update(navigation_startup=m.data),
+        QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
+    )
+    from nav_msgs.msg import OccupancyGrid
+    from rclpy.parameter import Parameter
+    from rclpy.parameter_client import AsyncParameterClient
+
+    source_maps = {}
+
+    def receive_map(msg, key):
+        source_maps[key] = msg
+
+    for key, topic in [("tof", "/obstacles/tof_map"), ("visual", "/obstacles/visual_map")]:
+        node.create_subscription(
+            OccupancyGrid,
+            topic,
+            lambda m, k=key: receive_map(m, k),
+            QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
+        )
+    node.create_subscription(
+        String,
+        "/obstacles/source_status",
+        lambda m: node.state.update(obstacle_sources=json.loads(m.data)),
         QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
     )
     poses = []
@@ -145,6 +174,42 @@ def main():
                 40,
             )
         snapshot("new-view-after-translation")
+        if switch_check:
+            coast(3)
+            report["sources_before"] = node.state["obstacle_sources"].copy()
+            before = np.array(node.map.data, np.int8).reshape(
+                node.map.info.height, node.map.info.width
+            )
+            before_tof = np.array(source_maps["tof"].data, np.int8).reshape(before.shape)
+            before_visual = np.array(source_maps["visual"].data, np.int8).reshape(before.shape)
+            assert report["sources_before"]["occupied_tof_only"] > 0, "No ToF-only cells to test"
+            client = AsyncParameterClient(node, "/obstacle_mapping")
+            assert client.wait_for_services(timeout_sec=5)
+            future = client.set_parameters([Parameter("tof_mapping_enabled", value=False)])
+            node.wait(future.done, 5)
+            assert future.result().results[0].successful
+            node.wait(
+                lambda: (
+                    not node.state.get("obstacle_sources", {}).get("tof_mapping_enabled", True)
+                    and node.state["obstacle_sources"]["occupied_tof"] == 0
+                ),
+                5,
+            )
+            coast(3)
+            snapshot("tof-excluded")
+            report["sources_after"] = node.state["obstacle_sources"].copy()
+            after = np.array(node.map.data, np.int8).reshape(before.shape)
+            report["occupied_cells_removed"] = int(((before == 100) & (after != 100)).sum())
+            assert report["occupied_cells_removed"] > 0
+            assert report["sources_after"]["occupied_tof"] == 0
+            np.savez_compressed(
+                output / "source-comparison.npz",
+                before=before,
+                before_tof=before_tof,
+                before_visual=before_visual,
+                after=after,
+                resolution=node.map.info.resolution,
+            )
         report["navigation_startup"] = node.state.get("navigation_startup")
         report["completed"] = True
         report["passed"] = front_only

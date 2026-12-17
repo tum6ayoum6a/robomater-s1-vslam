@@ -87,6 +87,24 @@ Visualization Manager:
       Durability Policy: Transient Local
       Depth: 1
     Alpha: 0.7
+  - Class: rviz_default_plugins/Map
+    Name: ToF obstacles only (diagnostic)
+    Enabled: false
+    Topic:
+      Value: /obstacles/tof_map
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      Depth: 1
+    Alpha: 0.8
+  - Class: rviz_default_plugins/Map
+    Name: Visual obstacles only (diagnostic)
+    Enabled: false
+    Topic:
+      Value: /obstacles/visual_map
+      Reliability Policy: Reliable
+      Durability Policy: Transient Local
+      Depth: 1
+    Alpha: 0.8
   - Class: rviz_default_plugins/Path
     Name: Navigation plan
     Enabled: true

@@ -74,6 +74,18 @@ class ObstacleGrid:
         self.camera_votes[y, x] = np.minimum(self.camera_votes[y, x] + 1, 3)
         self.camera_last_xy[y, x] = camera_xy
 
+    def source_counts(self):
+        occupied = self.tof | self.visual
+        return {
+            "occupied_total": int(occupied.sum()),
+            "occupied_tof": int(self.tof.sum()),
+            "occupied_visual": int(self.visual.sum()),
+            "occupied_tof_only": int((self.tof & ~self.visual).sum()),
+            "occupied_visual_only": int((self.visual & ~self.tof).sum()),
+            "occupied_overlap": int((self.tof & self.visual).sum()),
+            "camera_confirmed_cells": int((self.camera_votes >= 2).sum()),
+        }
+
     def data(self):
         result = np.full((self.n, self.n), -1, dtype=np.int8)
         result[self.free | (self.camera_votes >= 2)] = 0

@@ -82,6 +82,7 @@ def generate_launch_description():
                 [
                     {
                         "camera_map_enabled": LaunchConfiguration("camera_map"),
+                        "tof_mapping_enabled": LaunchConfiguration("tof_mapping"),
                         "camera_mask": share + "/config/camera_mask.png",
                     }
                 ]
@@ -125,6 +126,7 @@ def generate_launch_description():
         [
             DeclareLaunchArgument("use_sim_time", default_value="true"),
             DeclareLaunchArgument("camera_map", default_value="false"),
+            DeclareLaunchArgument("tof_mapping", default_value="true"),
             DeclareLaunchArgument(
                 "floor_model",
                 default_value=os.environ.get(

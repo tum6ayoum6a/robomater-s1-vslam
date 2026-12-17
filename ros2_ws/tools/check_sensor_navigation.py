@@ -147,6 +147,7 @@ def main():
             "robomaster_navigation",
             "sensor_navigation.launch.py",
             "use_sim_time:=false",
+            "tof_mapping:=" + os.environ.get("ROBOMASTER_TEST_TOF_MAPPING", "true"),
         ],
         stdout=log,
         stderr=subprocess.STDOUT,
