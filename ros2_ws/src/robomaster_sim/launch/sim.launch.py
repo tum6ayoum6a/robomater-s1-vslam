@@ -23,12 +23,13 @@ def generate_launch_description():
     description = get_package_share_directory("robomaster_description")
     gui = LaunchConfiguration("gui")
     server = ExecuteProcess(
-        cmd=["gz", "sim", "-r", "-s", "--render-engine", "ogre", sim + "/worlds/room.sdf"],
+        cmd=["gz", "sim", "-r", "-s", "--render-engine", "ogre", LaunchConfiguration("world")],
         output="screen",
     )
     return LaunchDescription(
         [
             DeclareLaunchArgument("gui", default_value="false"),
+            DeclareLaunchArgument("world", default_value=sim + "/worlds/room.sdf"),
             DeclareLaunchArgument("metric", default_value="false"),
             DeclareLaunchArgument("software_rendering", default_value="false"),
             SetEnvironmentVariable(
