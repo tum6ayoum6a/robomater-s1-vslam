@@ -21,6 +21,8 @@ def main():
     root = Path(__file__).resolve().parents[2]
     output = root / "artifacts/robotics-lab-preview"
     output.mkdir(parents=True, exist_ok=True)
+    # Keep Gazebo extension spelling when embedding the robot model.
+    E.register_namespace("gz", "http://gazebosim.org/schema")
     tree = E.parse(root / "ros2_ws/src/robomaster_sim/worlds/robotics_lab.sdf")
     world = tree.getroot().find("world")
     # Only fixed preview cameras run; the production world keeps all robot sensors.
