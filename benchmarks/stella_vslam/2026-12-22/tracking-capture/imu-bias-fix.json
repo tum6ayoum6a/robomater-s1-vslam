@@ -1,0 +1,25 @@
+{
+  "metrics": {
+    "raw": {
+      "samples": 48995,
+      "final_yaw_error_deg": 0.0069472564191184515,
+      "p95_yaw_error_deg": 0.00707328376910331
+    },
+    "recorded_processed": {
+      "samples": 48994,
+      "final_yaw_error_deg": -4.903945676180876,
+      "p95_yaw_error_deg": 4.854246918639747
+    },
+    "fixed_processed": {
+      "samples": 48995,
+      "final_yaw_error_deg": 0.0069472564192456735,
+      "p95_yaw_error_deg": 0.007073283769230532
+    }
+  },
+  "method": "integrate body wz against ground-truth yaw; small-tilt planar approximation, not a full EKF replay",
+  "fixed_bias_rad_s": [
+    5.260376517623208e-17,
+    8.117174270191438e-09,
+    -6.144339670735115e-18
+  ]
+}

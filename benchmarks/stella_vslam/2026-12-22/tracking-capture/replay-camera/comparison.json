@@ -1,0 +1,38 @@
+{
+  "poses": 3395,
+  "max_yaw_error_deg": 22.666119359711978,
+  "p95_yaw_error_deg": 18.236069516016276,
+  "states": {
+    "Initializing": 35,
+    "Tracking": 3395
+  },
+  "transitions": [
+    {
+      "t": 0.764,
+      "state": "Initializing"
+    },
+    {
+      "t": 4.884,
+      "state": "Tracking"
+    }
+  ],
+  "at_faults": [
+    {
+      "t": 147.972,
+      "dt": 0.0,
+      "yaw_error_deg": 1.9193671658867215
+    },
+    {
+      "t": 176.88,
+      "dt": 0.0,
+      "yaw_error_deg": -0.03216745378680838
+    },
+    {
+      "t": 395.076,
+      "dt": 0.0,
+      "yaw_error_deg": -17.63105685912471
+    }
+  ],
+  "live_pose_samples_in_window": 4102,
+  "same_processed_frame_sequence_verified": false
+}

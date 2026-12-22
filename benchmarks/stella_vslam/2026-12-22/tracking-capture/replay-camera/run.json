@@ -1,0 +1,12 @@
+{
+  "wall_s": 433.696550916,
+  "seconds": 430.0,
+  "rate": 1.0,
+  "poses": 3395,
+  "statuses": 3430,
+  "gazebo": false,
+  "replayed_topics": [
+    "/clock",
+    "/camera/image_raw"
+  ]
+}

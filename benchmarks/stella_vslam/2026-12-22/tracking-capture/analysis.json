@@ -1,0 +1,397 @@
+{
+  "native_tracking": {
+    "states": {
+      "Initializing": 47,
+      "Tracking": 4674,
+      "Lost": 95
+    },
+    "transitions": [
+      {
+        "recorded_ros_s": 0.168,
+        "state": "Initializing"
+      },
+      {
+        "recorded_ros_s": 4.812,
+        "state": "Tracking"
+      },
+      {
+        "recorded_ros_s": 395.40000000000003,
+        "state": "Lost"
+      },
+      {
+        "recorded_ros_s": 405.28200000000004,
+        "state": "Tracking"
+      }
+    ],
+    "input_age_p95_s": 0.044,
+    "input_age_max_s": 0.066
+  },
+  "ground_truth_translation_to_odom_m": [
+    2.399999999531789,
+    1.1,
+    -0.10977276398725953
+  ],
+  "metrics": {
+    "/ground_truth/odom": {
+      "samples": 14409,
+      "yaw_error_p95_deg": 0.0,
+      "yaw_error_max_deg": 0.0,
+      "last_yaw_error_deg": 0.0
+    },
+    "/odom": {
+      "samples": 14698,
+      "yaw_error_p95_deg": 4.854118166672502,
+      "yaw_error_max_deg": 4.9058001418233586,
+      "last_yaw_error_deg": -4.9058001418233586,
+      "position_error_p95_m": 0.025191475927200026,
+      "position_error_max_m": 0.02888573126469356
+    },
+    "/wheel/odometry": {
+      "samples": 14412,
+      "yaw_error_p95_deg": 6.0017183552791874e-05,
+      "yaw_error_max_deg": 0.00016507631109015714,
+      "last_yaw_error_deg": 5.301755539556721e-05,
+      "position_error_p95_m": 5.795405248098435e-06,
+      "position_error_max_m": 1.321356751026233e-05
+    },
+    "/visual_slam/camera_pose": {
+      "samples": 4728,
+      "yaw_error_p95_deg": 54.11771709739148,
+      "yaw_error_max_deg": 89.26140834309888,
+      "last_yaw_error_deg": -54.37115831012652
+    },
+    "/localization/visual_pose_raw_metric": {
+      "samples": 4414,
+      "yaw_error_p95_deg": 54.37526697779885,
+      "yaw_error_max_deg": 89.25537197272168,
+      "last_yaw_error_deg": -54.38076149377247
+    }
+  },
+  "gyro_integral": {
+    "last_error_deg": -4.903945676180876,
+    "p95_error_deg": 4.854246918639747
+  },
+  "first_usable_ros_s": 38.848,
+  "events": [
+    {
+      "recorded_ros_s": 0.48000000000000004,
+      "state": null,
+      "usable": false,
+      "reason": "Waiting for camera translation in two directions",
+      "map_revision": 0,
+      "innovation": {}
+    },
+    {
+      "recorded_ros_s": 1.306,
+      "state": "Initializing",
+      "usable": false,
+      "reason": "Waiting for camera translation in two directions",
+      "map_revision": 0,
+      "innovation": {}
+    },
+    {
+      "recorded_ros_s": 4.83,
+      "state": "Tracking",
+      "usable": false,
+      "reason": "Need >=20 synchronized 3D correspondences",
+      "map_revision": 0,
+      "innovation": {}
+    },
+    {
+      "recorded_ros_s": 18.02,
+      "state": "Tracking",
+      "usable": false,
+      "reason": "Need translation in two directions; rotate-only/straight paths are insufficient",
+      "map_revision": 0,
+      "innovation": {}
+    },
+    {
+      "recorded_ros_s": 36.638000000000005,
+      "state": "Tracking",
+      "usable": false,
+      "reason": "Waiting for stable landmark geometry",
+      "map_revision": 0,
+      "innovation": {
+        "translation_m": 0.0015011160165964094,
+        "yaw_deg": 0.0071792721609429755
+      }
+    },
+    {
+      "recorded_ros_s": 38.848,
+      "state": "Tracking",
+      "usable": true,
+      "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+      "map_revision": 0,
+      "innovation": {
+        "translation_m": 0.001092943143189906,
+        "yaw_deg": 0.029964280162493435
+      }
+    },
+    {
+      "recorded_ros_s": 69.73,
+      "state": "Tracking",
+      "usable": false,
+      "reason": "Waiting for stable landmark geometry",
+      "map_revision": 1,
+      "innovation": {
+        "translation_m": 0.0025526978157292355,
+        "yaw_deg": 0.06759375270446655
+      }
+    },
+    {
+      "recorded_ros_s": 71.42800000000001,
+      "state": "Tracking",
+      "usable": true,
+      "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+      "map_revision": 1,
+      "innovation": {
+        "translation_m": 0.0022677424462063155,
+        "yaw_deg": 0.052690168083727194
+      }
+    },
+    {
+      "recorded_ros_s": 93.432,
+      "state": "Tracking",
+      "usable": false,
+      "reason": "Waiting for stable landmark geometry",
+      "map_revision": 2,
+      "innovation": {
+        "translation_m": 0.01022670717273941,
+        "yaw_deg": 0.10801009733527821
+      }
+    },
+    {
+      "recorded_ros_s": 95.10600000000001,
+      "state": "Tracking",
+      "usable": true,
+      "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+      "map_revision": 2,
+      "innovation": {
+        "translation_m": 0.0081400288047454,
+        "yaw_deg": 0.05510875509477874
+      }
+    },
+    {
+      "recorded_ros_s": 148.006,
+      "state": "Tracking",
+      "usable": false,
+      "reason": "Visual yaw inconsistent with IMU; localization paused",
+      "map_revision": 2,
+      "innovation": {
+        "translation_m": 0.020428047559144704,
+        "yaw_deg": 8.070757985059167
+      }
+    },
+    {
+      "recorded_ros_s": 154.472,
+      "state": "Tracking",
+      "usable": true,
+      "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+      "map_revision": 2,
+      "innovation": {
+        "translation_m": 0.019114318795913146,
+        "yaw_deg": 7.941259920556367
+      }
+    },
+    {
+      "recorded_ros_s": 176.918,
+      "state": "Tracking",
+      "usable": false,
+      "reason": "Visual yaw inconsistent with IMU; localization paused",
+      "map_revision": 2,
+      "innovation": {
+        "translation_m": 0.022740948192068153,
+        "yaw_deg": 8.338717409036676
+      }
+    },
+    {
+      "recorded_ros_s": 183.508,
+      "state": "Tracking",
+      "usable": true,
+      "reason": "Aligned; scale frozen except verified landmark gauge recovery",
+      "map_revision": 2,
+      "innovation": {
+        "translation_m": 0.016077378775525265,
+        "yaw_deg": 7.823310077901849
+      }
+    },
+    {
+      "recorded_ros_s": 395.112,
+      "state": "Tracking",
+      "usable": false,
+      "reason": "Visual jump >0.75 m from last accepted correction; waiting for landmark consensus",
+      "map_revision": 2,
+      "innovation": {
+        "translation_m": 0.7933507240684831,
+        "yaw_deg": 88.63702220132792
+      }
+    },
+    {
+      "recorded_ros_s": 395.55600000000004,
+      "state": "Lost",
+      "usable": false,
+      "reason": "Visual heading jump >0.5 rad; waiting for landmark consensus",
+      "map_revision": 2,
+      "innovation": {
+        "translation_m": 0.6547540203390689,
+        "yaw_deg": 75.9868728838884
+      }
+    },
+    {
+      "recorded_ros_s": 395.588,
+      "state": "Lost",
+      "usable": false,
+      "reason": "Visual heading jump >0.5 rad; waiting for landmark consensus",
+      "map_revision": 3,
+      "innovation": {
+        "translation_m": 0.6547540203390689,
+        "yaw_deg": 75.9868728838884
+      }
+    },
+    {
+      "recorded_ros_s": 405.536,
+      "state": "Tracking",
+      "usable": false,
+      "reason": "Visual heading jump >0.5 rad; waiting for landmark consensus",
+      "map_revision": 3,
+      "innovation": {
+        "translation_m": 0.5233941451253232,
+        "yaw_deg": 56.95845142595358
+      }
+    },
+    {
+      "recorded_ros_s": 406.67400000000004,
+      "state": "Tracking",
+      "usable": false,
+      "reason": "Visual jump >0.75 m from last accepted correction; waiting for landmark consensus",
+      "map_revision": 3,
+      "innovation": {
+        "translation_m": 1.6066965362569425,
+        "yaw_deg": 43.16280719859594
+      }
+    }
+  ],
+  "faults": [
+    {
+      "fault": {
+        "reason": "Visual yaw inconsistent with IMU; localization paused",
+        "stamp_ros_s": 147.972,
+        "innovation": {
+          "translation_m": 0.020428047559144704,
+          "yaw_deg": 8.070757985059167
+        }
+      },
+      "poses": {
+        "/ground_truth/odom": {
+          "stamp_delta_s": -0.004000000000019099,
+          "yaw_error_deg": 0.0,
+          "position_error_m": null
+        },
+        "/odom": {
+          "stamp_delta_s": -0.0020000000000095497,
+          "yaw_error_deg": 2.6865753205114866e-08,
+          "position_error_m": 4.932418690695361e-05
+        },
+        "/wheel/odometry": {
+          "stamp_delta_s": -0.004000000000019099,
+          "yaw_error_deg": 1.6370714459382474e-06,
+          "position_error_m": 3.4814935768633346e-06
+        },
+        "/visual_slam/camera_pose": {
+          "stamp_delta_s": 0.0,
+          "yaw_error_deg": 9.230330225342664,
+          "position_error_m": null
+        },
+        "/localization/visual_pose_raw_metric": {
+          "stamp_delta_s": 0.0,
+          "yaw_error_deg": 9.236729322306898,
+          "position_error_m": null
+        }
+      }
+    },
+    {
+      "fault": {
+        "reason": "Visual yaw inconsistent with IMU; localization paused",
+        "stamp_ros_s": 176.88,
+        "innovation": {
+          "translation_m": 0.022740948192068153,
+          "yaw_deg": 8.338717409036676
+        }
+      },
+      "poses": {
+        "/ground_truth/odom": {
+          "stamp_delta_s": -0.012000000000000455,
+          "yaw_error_deg": 0.0,
+          "position_error_m": null
+        },
+        "/odom": {
+          "stamp_delta_s": -0.009999999999990905,
+          "yaw_error_deg": 3.3832301072096475e-08,
+          "position_error_m": 5.486587860352922e-05
+        },
+        "/wheel/odometry": {
+          "stamp_delta_s": -0.012000000000000455,
+          "yaw_error_deg": 1.8571954839546207e-06,
+          "position_error_m": 3.4719453759638775e-06
+        },
+        "/visual_slam/camera_pose": {
+          "stamp_delta_s": 0.0,
+          "yaw_error_deg": 10.408078113749925,
+          "position_error_m": null
+        },
+        "/localization/visual_pose_raw_metric": {
+          "stamp_delta_s": 0.0,
+          "yaw_error_deg": 10.413375379036477,
+          "position_error_m": null
+        }
+      }
+    },
+    {
+      "fault": {
+        "reason": "Visual jump >0.75 m from last accepted correction; waiting for landmark consensus",
+        "stamp_ros_s": 395.076,
+        "innovation": {
+          "translation_m": 0.7933507240684831,
+          "yaw_deg": 88.63702220132792
+        }
+      },
+      "poses": {
+        "/ground_truth/odom": {
+          "stamp_delta_s": 0.003999999999962256,
+          "yaw_error_deg": 0.0,
+          "position_error_m": null
+        },
+        "/odom": {
+          "stamp_delta_s": -0.016000000000019554,
+          "yaw_error_deg": -4.074630313548318,
+          "position_error_m": 0.02851243980920607
+        },
+        "/wheel/odometry": {
+          "stamp_delta_s": 0.003999999999962256,
+          "yaw_error_deg": 6.0197264001690375e-05,
+          "position_error_m": 2.7494478974331577e-06
+        },
+        "/visual_slam/camera_pose": {
+          "stamp_delta_s": 0.0,
+          "yaw_error_deg": -89.26140834309888,
+          "position_error_m": null
+        },
+        "/localization/visual_pose_raw_metric": {
+          "stamp_delta_s": 0.0,
+          "yaw_error_deg": -89.25537197272168,
+          "position_error_m": null
+        }
+      }
+    }
+  ],
+  "wheel_slip_status_samples": 0,
+  "gimbal_max_abs_rad": [
+    0.000541157854023212,
+    0.003292897239406476
+  ],
+  "recorded_camera": {
+    "frames": 4826,
+    "mean_hz": 9.852609052556778,
+    "max_gap_s": 0.6600000000000037
+  }
+}

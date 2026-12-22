@@ -1,0 +1,160 @@
+/camera/camera_info:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/camera/image_raw:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/clock:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/cmd_vel:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/ground_truth/odom:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/imu/data:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/joint_states:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/localization/imu_input:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/localization/inertial_status:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/localization/landmarks_metric_raw:
+  depth: 5
+  durability: transient_local
+  history: keep_last
+  reliability: best_effort
+/localization/status:
+  depth: 5
+  durability: transient_local
+  history: keep_last
+  reliability: best_effort
+/localization/visual_pose_metric:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/localization/visual_pose_raw_metric:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/localization/wheel_input:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/localization/wheel_status:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/navigation/goal_status:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/navigation/guard_status:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/obstacles/map:
+  depth: 5
+  durability: transient_local
+  history: keep_last
+  reliability: best_effort
+/obstacles/source_status:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/odom:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/sim/cmd_vel:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/tf:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/tf_static:
+  depth: 20
+  durability: transient_local
+  history: keep_last
+  reliability: reliable
+/visual_slam/camera_pose:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/visual_slam/debug_image:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/visual_slam/landmarks:
+  depth: 5
+  durability: transient_local
+  history: keep_last
+  reliability: best_effort
+/visual_slam/landmarks_filtered:
+  depth: 5
+  durability: transient_local
+  history: keep_last
+  reliability: best_effort
+/visual_slam/optimized_trajectory:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/visual_slam/relocalization_status:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/visual_slam/relocalize_camera_pose:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/visual_slam/tracking_status:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
+/wheel/odometry:
+  depth: 5
+  durability: volatile
+  history: keep_last
+  reliability: best_effort
