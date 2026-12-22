@@ -44,6 +44,16 @@ class TestInertial(unittest.TestCase):
         self.assertFalse(f.ready)
         self.assertIsNone(f.update([0, 0, 9.8], [0, 0, 0], 0.5, True))
 
+    def test_slow_turn_during_stale_wheel_stop_does_not_relearn_bias(self):
+        f = self.calibrated(bias=(0, 0, 0))
+        # A long measured stop, then IMU sees the turn before 30Hz wheel telemetry.
+        for i in range(61, 261):
+            f.update([0, 0, 9.80665], [0, 0, 0], i * 0.01, True)
+        for i in range(261, 265):
+            _, w = f.update([0, 0, 9.80665], [0, 0, 0.055], i * 0.01, True)
+            self.assertAlmostEqual(w[2], 0.055)
+        np.testing.assert_allclose(f.bias, 0, atol=1e-12)
+
     def test_gap_requires_calibration(self):
         f = self.calibrated()
         self.assertIsNone(f.update([0, 0, 9.8], [0, 0, 0], 1.0, False))

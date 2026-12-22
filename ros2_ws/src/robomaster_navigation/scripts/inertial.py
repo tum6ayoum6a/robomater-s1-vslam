@@ -58,7 +58,9 @@ class Inertial:
         )
         if self.stationary_time > 1.0:
             alpha = dt / (10.0 + dt)
-            self.bias += alpha * (w - self.bias)
+            # Keep the startup gyro bias fixed. A stale wheel "stationary" flag
+            # can overlap the start of a slow turn and teach real rotation as bias.
+            # Online gyro bias learning needs an independently validated rest detector.
             direction = self.gravity + alpha * (a - self.gravity)
             self.gravity = direction / np.linalg.norm(direction) * 9.80665
             linear = a - self.gravity
