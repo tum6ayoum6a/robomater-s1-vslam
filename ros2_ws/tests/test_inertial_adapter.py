@@ -11,7 +11,9 @@ ROS = importlib.util.find_spec("rclpy") is not None
 if ROS:
     from inertial import Inertial
     from localization_inputs import Inputs
+    from nav_msgs.msg import Odometry
     from sensor_msgs.msg import Imu
+    from wheel_slip import WheelSlipMonitor
 
 
 class Capture:
@@ -29,6 +31,14 @@ class TestInertialAdapter(unittest.TestCase):
         self.node = Inputs.__new__(Inputs)
         for key, value in dict(
             inertial=Inertial(),
+            slip=WheelSlipMonitor(),
+            slip_enabled=True,
+            last_gyro_stamp=-math.inf,
+            last_gyro=0.0,
+            last_wheel_status=-math.inf,
+            wheel_variance=0.0025,
+            wheel_pub=Capture(),
+            wheel_status_pub=Capture(),
             wheel_stamp=0.0,
             wheel_stationary=True,
             gyro_variance=0.0004,
@@ -62,6 +72,32 @@ class TestInertialAdapter(unittest.TestCase):
         self.assertAlmostEqual(out.linear_acceleration.z, 0)
         self.assertEqual(out.linear_acceleration_covariance[0], 0.04)
         self.assertEqual(out.orientation_covariance[0], -1)
+
+    def test_wheel_slip_reports_fault_without_switching_to_blind_imu(self):
+        for i in range(15):
+            t = i * 0.034
+            self.node.last_gyro_stamp, self.node.last_gyro = t, 0.2
+            m = Odometry()
+            m.header.stamp.sec = int(t)
+            m.header.stamp.nanosec = round((t - int(t)) * 1e9)
+            m.twist.twist.linear.x = 0.06
+            self.node.wheel(m)
+        self.assertTrue(self.node.slip.slipping)
+        count = len(self.node.wheel_pub.values)
+        self.node.wheel(m)
+        self.assertEqual(len(self.node.wheel_pub.values), count + 1)
+        # Both inputs continue; navigation must stop on the fault diagnostic.
+        self.node.imu(self.message(0.51))
+        self.assertEqual(len(self.node.imu_pub.values), 1)
+        for i in range(20):
+            t = 0.55 + i * 0.034
+            self.node.last_gyro_stamp, self.node.last_gyro = t, 0.0
+            m = Odometry()
+            m.header.stamp.sec = int(t)
+            m.header.stamp.nanosec = round((t - int(t)) * 1e9)
+            self.node.wheel(m)
+        self.assertFalse(self.node.slip.slipping)
+        self.assertGreater(len(self.node.wheel_pub.values), count)
 
     def test_unavailable_and_wrong_frame(self):
         self.node.imu(self.message(0))

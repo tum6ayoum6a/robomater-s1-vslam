@@ -13,6 +13,7 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import Imu
 from std_msgs.msg import String
+from wheel_slip import WheelSlipMonitor
 
 
 class Inputs(Node):
@@ -25,6 +26,15 @@ class Inputs(Node):
         self.accel_variance = self.declare_parameter("acceleration_variance", 0.04).value
         if not math.isfinite(self.accel_variance) or self.accel_variance <= 0:
             raise ValueError("Positive acceleration variance required")
+        self.slip_enabled = bool(self.declare_parameter("wheel_slip_enabled", True).value)
+        self.slip = WheelSlipMonitor(
+            threshold=float(self.declare_parameter("wheel_slip_yaw_threshold", 0.08).value),
+            confirmation=float(self.declare_parameter("wheel_slip_confirmation_s", 0.15).value),
+            release=float(self.declare_parameter("wheel_slip_release_s", 0.5).value),
+        )
+        self.last_gyro_stamp, self.last_gyro = -math.inf, 0.0
+        self.last_wheel_status = -math.inf
+        self.wheel_status_pub = self.create_publisher(String, "/localization/wheel_status", 10)
         self.inertial = Inertial()
         self.wheel_stationary = False
         self.wheel_stamp = -math.inf
@@ -36,13 +46,53 @@ class Inputs(Node):
         self.create_subscription(Imu, "/imu/data", self.imu, qos_profile_sensor_data)
 
     def wheel(self, msg):
-        if not all(math.isfinite(v) for v in (msg.twist.twist.linear.x, msg.twist.twist.linear.y)):
+        if not all(
+            math.isfinite(v)
+            for v in (msg.twist.twist.linear.x, msg.twist.twist.linear.y, msg.twist.twist.angular.z)
+        ):
             return
         self.wheel_stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
         self.wheel_stationary = (
             math.hypot(msg.twist.twist.linear.x, msg.twist.twist.linear.y) < 0.01
             and abs(msg.twist.twist.angular.z) < 0.015
         )
+        slipping = (
+            self.slip.update(
+                self.wheel_stamp,
+                msg.twist.twist.linear.x,
+                msg.twist.twist.linear.y,
+                msg.twist.twist.angular.z,
+                self.last_gyro_stamp,
+                self.last_gyro,
+            )
+            if self.slip_enabled
+            else False
+        )
+        if (
+            self.wheel_stamp - self.last_wheel_status >= 0.1
+            or self.wheel_stamp < self.last_wheel_status
+        ):
+            self.last_wheel_status = self.wheel_stamp
+            self.wheel_status_pub.publish(
+                String(
+                    data=json.dumps(
+                        dict(
+                            stamp_ros_s=self.wheel_stamp,
+                            slipping=slipping,
+                            wheel_fused=True,
+                            wheel_reliable=not slipping,
+                            events=self.slip.events,
+                            yaw_rate_discrepancy_rad_s=self.slip.discrepancy,
+                            reason="wheel/gyro inconsistency; stop to release"
+                            if slipping
+                            else "no angular slip detected",
+                        )
+                    )
+                )
+            )
+        # Keep the bounded wheel/IMU estimator running. Blind IMU integration after
+        # dropping wheel observations was worse during the sustained-contact test.
+        # The navigation guard stops on the diagnostic instead.
         out = copy.deepcopy(msg)
         out.child_frame_id = "base_link"
         out.twist.covariance = [0.0] * 36
@@ -74,6 +124,8 @@ class Inputs(Node):
         out.angular_velocity.x, out.angular_velocity.y, out.angular_velocity.z = map(
             float, corrected
         )
+        self.last_gyro_stamp = t
+        self.last_gyro = float(corrected[2])
         accepted = False
         if result is not None:
             linear, corrected = result

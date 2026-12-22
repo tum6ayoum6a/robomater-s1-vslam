@@ -24,6 +24,9 @@ class TestGuard(unittest.TestCase):
         guard.command.linear.x = 0.1
         guard.command_wall = guard.status_wall = guard.tof_wall = guard.map_wall = time.monotonic()
         guard.usable = True
+        guard.wheel_slipping = False
+        guard.wheel_stop_latched = False
+        guard.wheel_wall = time.monotonic()
         guard.distance = 1.0
         guard.grid = OccupancyGrid()
         guard.grid.info.width = guard.grid.info.height = 100
@@ -36,6 +39,33 @@ class TestGuard(unittest.TestCase):
             lookup_transform=lambda *args: NS(transform=transform, header=NS(stamp=TimeMessage()))
         )
         return guard
+
+    def test_wheel_slip_and_stale_diagnostics_stop_navigation(self):
+        guard = self.make_guard()
+        guard.wheel_slipping = True
+        self.assertIn("wheel localization", guard.reason())
+        guard.wheel_slipping = False
+        guard.wheel_wall = 0.0
+        self.assertIn("wheel localization", guard.reason())
+
+    def test_slip_stop_needs_zero_command_before_resuming(self):
+        from std_msgs.msg import String
+
+        guard = self.make_guard()
+        guard.wheel_status(String(data='{"slipping": true}'))
+        guard.wheel_status(String(data='{"slipping": false}'))
+        self.assertIn("wheel localization", guard.reason())
+        guard.receive(Twist())
+        self.assertFalse(guard.wheel_stop_latched)
+        self.assertEqual(guard.reason(), "allowed")
+
+    def test_invalid_wheel_diagnostic_cannot_release_stop(self):
+        from std_msgs.msg import String
+
+        guard = self.make_guard()
+        for payload in ("invalid json", "{}", "[]"):
+            guard.wheel_status(String(data=payload))
+            self.assertIn("wheel localization", guard.reason())
 
     def test_known_corridor_passes(self):
         self.assertEqual(self.make_guard().reason(), "allowed")

@@ -25,6 +25,9 @@ class Guard(Node):
         self.command = Twist()
         self.command_wall = self.tof_wall = self.status_wall = self.map_wall = 0.0
         self.usable = False
+        self.wheel_wall = 0.0
+        self.wheel_slipping = True
+        self.wheel_stop_latched = False
         self.distance = 0.0
         self.grid = None
         self.tf = Buffer()
@@ -34,6 +37,7 @@ class Guard(Node):
         self.diagnostic = self.create_publisher(String, "/navigation/guard_status", qos)
         self.create_subscription(Twist, "/navigation/cmd_vel", self.receive, 10)
         self.create_subscription(String, "/localization/status", self.status, qos)
+        self.create_subscription(String, "/localization/wheel_status", self.wheel_status, 10)
         self.create_subscription(Range, "/tof/range", self.range, qos_profile_sensor_data)
         self.create_subscription(OccupancyGrid, "/obstacles/map", self.map, qos)
         self.create_timer(0.05, self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
@@ -41,10 +45,24 @@ class Guard(Node):
 
     def receive(self, msg):
         self.command, self.command_wall = msg, time.monotonic()
+        if not self.wheel_slipping and all(
+            value == 0.0 for value in (msg.linear.x, msg.linear.y, msg.angular.z)
+        ):
+            self.wheel_stop_latched = False
 
     def status(self, msg):
         self.usable = json.loads(msg.data).get("usable", False)
         self.status_wall = time.monotonic()
+
+    def wheel_status(self, msg):
+        try:
+            report = json.loads(msg.data)
+            self.wheel_slipping = report.get("slipping") is not False
+        except (ValueError, TypeError, AttributeError):
+            self.wheel_slipping = True
+        if self.wheel_slipping:
+            self.wheel_stop_latched = True
+        self.wheel_wall = time.monotonic()
 
     def range(self, msg):
         # +Inf means no return, not a guarantee of free space. NaN/invalid stops.
@@ -61,6 +79,8 @@ class Guard(Node):
         now = time.monotonic()
         if now - self.command_wall > 0.3:
             return "command timeout"
+        if self.wheel_slipping or self.wheel_stop_latched or now - self.wheel_wall > 1.0:
+            return "wheel localization degraded or stale; stop and inspect"
         if not self.usable or now - self.status_wall > 2.0:
             return "visual localization unavailable"
         if now - self.tof_wall > 0.5:
