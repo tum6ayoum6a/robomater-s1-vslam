@@ -23,12 +23,14 @@ def generate_launch_description():
             DeclareLaunchArgument("bootstrap", default_value="false"),
             DeclareLaunchArgument("vocab", default_value=""),
             DeclareLaunchArgument("gui", default_value="false"),
+            DeclareLaunchArgument("world", default_value=sim + "/worlds/room.sdf"),
             DeclareLaunchArgument("rviz", default_value="true"),
             DeclareLaunchArgument("software_rendering", default_value="false"),
             IncludeLaunchDescription(
                 PythonLaunchDescriptionSource(sim + "/launch/sim.launch.py"),
                 launch_arguments={
                     "gui": LaunchConfiguration("gui"),
+                    "world": LaunchConfiguration("world"),
                     "metric": LaunchConfiguration("metric"),
                     "software_rendering": LaunchConfiguration("software_rendering"),
                 }.items(),
