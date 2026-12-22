@@ -234,6 +234,60 @@ def build(path):
                 rot=(math.pi / 2, 0, 0),
                 cylinder=True,
             )
+
+    def wall_art(name, x, y, yaw, style):
+        panel = model(name, x, y, yaw=yaw)
+        shape(panel, (0, 0, 1.65), (0.55, 0.006, 0.68), (0.9, 0.89, 0.84), False)
+        shape(panel, (0, -0.005, 1.92), (0.43, 0.003, 0.035), (0.1, 0.26, 0.35), False)
+        if style % 2 == 0:
+            # Printed robot-arm schematic with joints and connecting strokes.
+            for xx, zz, angle in [(-0.12, 1.46, -0.8), (-0.02, 1.62, 0.4), (0.12, 1.69, -0.25)]:
+                shape(
+                    panel,
+                    (xx, -0.006, zz),
+                    (0.21, 0.003, 0.014),
+                    (0.14, 0.19, 0.23),
+                    False,
+                    rot=(0, angle, 0),
+                )
+            for xx, zz in [(-0.18, 1.39), (-0.07, 1.56), (0.08, 1.67), (0.2, 1.72)]:
+                shape(panel, (xx, -0.009, zz), (0.032, 0.003, 0.032), (0.7, 0.27, 0.08), False)
+        else:
+            for xx, zz in [(-0.13, 1.5), (0.13, 1.5), (-0.13, 1.72), (0.13, 1.72)]:
+                shape(panel, (xx, -0.006, zz), (0.09, 0.003, 0.065), (0.12, 0.25, 0.31), False)
+            shape(panel, (0, -0.006, 1.61), (0.3, 0.003, 0.014), (0.16, 0.18, 0.19), False)
+            shape(panel, (0, -0.006, 1.61), (0.014, 0.003, 0.26), (0.16, 0.18, 0.19), False)
+        for i in range(4):
+            shape(
+                panel,
+                (-0.025, -0.007, 1.38 + i * 0.025),
+                (0.38 - i * 0.025, 0.003, 0.006),
+                (0.28, 0.3, 0.3),
+                False,
+            )
+
+    for i, x in enumerate([-1.75, 0.35, 2.65]):
+        wall_art("north_robotics_poster_" + str(i), x, 1.982, 0, i)
+    for i, x in enumerate([-0.35, 1.05]):
+        wall_art("south_robotics_poster_" + str(i), x, -1.982, math.pi, i + 1)
+    wall_art("east_robotics_poster", 3.982, 0.15, -math.pi / 2, 0)
+    wall_art("west_robotics_poster", -3.982, 0.1, math.pi / 2, 1)
+
+    def outlet(name, x, y, yaw):
+        panel = model(name, x, y, yaw=yaw)
+        shape(panel, (0, 0, 0.48), (0.14, 0.012, 0.08), "white", False)
+        for xx in [-0.035, 0.035]:
+            shape(panel, (xx, -0.008, 0.48), (0.052, 0.003, 0.052), (0.73, 0.74, 0.72), False)
+            for dx in [-0.009, 0.009]:
+                shape(panel, (xx + dx, -0.011, 0.48), (0.006, 0.002, 0.009), "black", False)
+
+    for i, x in enumerate([-1.8, -0.6, 0.6, 1.8, 2.9]):
+        outlet("north_outlet_" + str(i), x, 1.979, 0)
+    for i, x in enumerate([-0.1, 1.1]):
+        outlet("south_outlet_" + str(i), x, -1.979, math.pi)
+    for i, y in enumerate([1.1, -0.1, -1.3]):
+        outlet("east_outlet_" + str(i), 3.979, y, -math.pi / 2)
+
     robot = E.SubElement(world, "include")
     E.SubElement(robot, "uri").text = "model://robomaster"
     E.SubElement(robot, "pose").text = "-2.4 -1.1 .115 0 0 0"

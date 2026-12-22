@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture three fixed Gazebo cameras without starting SLAM or moving the robot."""
+"""Capture fixed Gazebo cameras without starting SLAM or moving the robot."""
 
 import os
 import signal
@@ -51,6 +51,8 @@ def main():
         overhead="0 0 8 0 1.57079632679 1.57079632679",
         entrance="-3.75 -1.7 2.5 0 .40 .33",
         opposite="3.7 1.65 2.5 0 .43 -2.82",
+        wall_details="-1.75 .65 1.45 0 0 1.57079632679",
+        outlet_detail="-1.8 1.84 .48 0 0 1.57079632679",
     )
     for name, pose in views.items():
         model = E.SubElement(world, "model", name="preview_" + name)
