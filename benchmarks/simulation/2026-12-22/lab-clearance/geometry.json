@@ -1,0 +1,20 @@
+{
+  "dimensions": {
+    "min_xyz": [
+      -0.19,
+      -0.21000000200961721,
+      -0.11000000200961721
+    ],
+    "max_xyz": [
+      0.20500000045551323,
+      0.21000000200961721,
+      0.22250000000000003
+    ],
+    "width_m": 0.42000000401923443,
+    "length_m": 0.3950000004555132,
+    "height_above_floor_m": 0.3375,
+    "barrel_collision_present": false
+  },
+  "straight_aisle_min_clearance_m": 0.11249999799038278,
+  "turn_min_clearance_m": 0.03251081100165495
+}

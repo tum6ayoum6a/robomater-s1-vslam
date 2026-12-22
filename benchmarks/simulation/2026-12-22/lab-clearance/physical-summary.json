@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "waypoints_reached": 8,
+  "wall_s": 202.31012328299948,
+  "floor_contacts": 379183,
+  "furniture_contacts": 0,
+  "min_measured_envelope_clearance_m": 0.031363571533106205,
+  "envelope_intersections": 0,
+  "last_pose": [
+    -2.3997421799243015,
+    -1.0757994664610342,
+    5.741279685111363e-10
+  ]
+}
