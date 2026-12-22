@@ -23,9 +23,14 @@ class TestGuard(unittest.TestCase):
         guard.command = Twist()
         guard.command.linear.x = 0.1
         guard.command_wall = guard.status_wall = guard.tof_wall = guard.map_wall = time.monotonic()
+        guard.map_source = {"map_ready": True, "map_revision": 1, "map_session": "test"}
+        guard.map_source_wall = time.monotonic()
+        guard.localization_map_revision = 1
+        guard.localization_map_session = "test"
         guard.usable = True
         guard.wheel_slipping = False
         guard.wheel_stop_latched = False
+        guard.recovery_generation = guard.wheel_stop_generation = 0
         guard.wheel_wall = time.monotonic()
         guard.distance = 1.0
         guard.grid = OccupancyGrid()
@@ -66,6 +71,33 @@ class TestGuard(unittest.TestCase):
         for payload in ("invalid json", "{}", "[]"):
             guard.wheel_status(String(data=payload))
             self.assertIn("wheel localization", guard.reason())
+
+    def test_old_display_grid_cannot_drive_during_replay_or_after_revision(self):
+        for update in ({"map_ready": False}, {"map_revision": 2}, {"map_session": "other"}):
+            guard = self.make_guard()
+            guard.map_source.update(update)
+            self.assertIn("replay pending", guard.reason())
+        guard = self.make_guard()
+        guard.map_source_wall = 0
+        self.assertIn("replay pending", guard.reason())
+
+    def test_verified_relocalization_releases_gate_for_a_new_goal(self):
+        from std_msgs.msg import String
+
+        guard = self.make_guard()
+        guard.wheel_stop_latched = True
+        guard.status(
+            String(
+                data='{"usable":true,"map_revision":1,"map_session":"test","recovery_generation":0}'
+            )
+        )
+        self.assertTrue(guard.wheel_stop_latched)
+        guard.status(
+            String(
+                data='{"usable":true,"map_revision":1,"map_session":"test","recovery_generation":1}'
+            )
+        )
+        self.assertFalse(guard.wheel_stop_latched)
 
     def test_known_corridor_passes(self):
         self.assertEqual(self.make_guard().reason(), "allowed")

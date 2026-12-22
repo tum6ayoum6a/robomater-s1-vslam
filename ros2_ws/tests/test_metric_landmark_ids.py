@@ -31,6 +31,7 @@ class TestMetricLandmarks(unittest.TestCase):
         )
         state = NS(
             map_stability=MapStability(),
+            publish_optimized_trajectory=Mock(),
             map_epoch=0,
             solution=(2.0, np.eye(3), np.array([1.0, 0.0, -1.0]), 0.0, 20),
             reason="Aligned;",

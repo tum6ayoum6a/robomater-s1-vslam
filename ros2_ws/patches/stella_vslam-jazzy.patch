@@ -12,7 +12,7 @@ index a10562a..36a1ed2 100644
               core imgcodecs videoio features2d calib3d highgui)
  if(NOT OpenCV_FOUND)
 diff --git a/src/stella_vslam/publish/map_publisher.cc b/src/stella_vslam/publish/map_publisher.cc
-index 7683814..ae7c9a3 100644
+index 7683814..70e020d 100644
 --- a/src/stella_vslam/publish/map_publisher.cc
 +++ b/src/stella_vslam/publish/map_publisher.cc
 @@ -28,6 +28,30 @@ Mat44_t map_publisher::get_current_cam_pose() {
@@ -29,7 +29,7 @@ index 7683814..ae7c9a3 100644
 +    const auto lost = stats.get_lost_frames();
 +    timestamps.clear(); poses_wc.clear();
 +    auto it = references.begin();
-+    if (references.size() > limit) std::advance(it, references.size() - limit);
++    if (limit && references.size() > limit) std::advance(it, references.size() - limit);
 +    for (; it != references.end(); ++it) {
 +        const auto id = it->first;
 +        if (lost.at(id) || !it->second) continue;

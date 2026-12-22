@@ -3,8 +3,8 @@ metric_alignment:
     use_sim_time: true
     heading_fusion_enabled: true
     # Gyro/EKF supplies fast heading changes; vision supplies slow drift correction.
-    heading_time_constant: 30.0
-    heading_max_rate_deg_s: 0.2
+    heading_time_constant: 60.0
+    heading_max_rate_deg_s: 0.05
     heading_max_innovation_deg: 8.0
     # Hold the accepted map/odom correction across short scheduling gaps.
     # This never extends the 0.5 s accepted-visual freshness requirement.
@@ -13,3 +13,8 @@ metric_alignment:
     metric_min_observations: 3
     metric_radius_m: 0.15
     metric_min_neighbors: 3
+    visual_min_reprojection_inliers: 30
+    visual_min_grid_cells: 4
+    visual_max_median_reprojection_px: 2.0
+    visual_max_correction_m: 0.25
+    visual_max_correction_deg: 3.0

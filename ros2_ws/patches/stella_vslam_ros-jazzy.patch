@@ -51,10 +51,10 @@ index 2da33ad..8b75d7f 100644
      <depend>yaml-cpp</depend>
      <depend>tf2</depend>
 diff --git a/src/stella_vslam_ros.cc b/src/stella_vslam_ros.cc
-index b0eaafb..7539ff5 100644
+index b0eaafb..169e758 100644
 --- a/src/stella_vslam_ros.cc
 +++ b/src/stella_vslam_ros.cc
-@@ -1,8 +1,13 @@
+@@ -1,8 +1,16 @@
  #include <stella_vslam_ros.h>
  #include <stella_vslam/publish/map_publisher.h>
 +#include <stella_vslam/publish/frame_publisher.h>
@@ -63,12 +63,15 @@ index b0eaafb..7539ff5 100644
 +#include <stella_vslam/data/landmark.h>
 +#include <sensor_msgs/point_cloud2_iterator.hpp>
 
++#include <stella_vslam/camera/base.h>
++#include <algorithm>
++#include <array>
  #include <chrono>
 +#include <cmath>
 
  #include <tf2_eigen/tf2_eigen.hpp>
  #include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
-@@ -30,12 +35,24 @@ system::system(const std::shared_ptr<stella_vslam::system>& slam,
+@@ -30,12 +38,24 @@ system::system(const std::shared_ptr<stella_vslam::system>& slam,
      : slam_(slam), node_(node), custom_qos_(rmw_qos_profile_sensor_data),
        mask_(mask_img_path.empty() ? cv::Mat{} : cv::imread(mask_img_path, cv::IMREAD_GRAYSCALE)),
        pose_pub_(node_->create_publisher<nav_msgs::msg::Odometry>("~/camera_pose", 1)),
@@ -93,7 +96,7 @@ index b0eaafb..7539ff5 100644
      init_pose_sub_ = node_->create_subscription<geometry_msgs::msg::PoseWithCovarianceStamped>(
          "/initialpose", 1,
          std::bind(&system::init_pose_callback,
-@@ -47,6 +64,22 @@ system::system(const std::shared_ptr<stella_vslam::system>& slam,
+@@ -47,6 +67,22 @@ system::system(const std::shared_ptr<stella_vslam::system>& slam,
                                     .finished();
  }
 
@@ -116,7 +119,7 @@ index b0eaafb..7539ff5 100644
  void system::publish_pose(const Eigen::Matrix4d& cam_pose_wc, const rclcpp::Time& stamp) {
      // Extract rotation matrix and translation vector from
      Eigen::Matrix3d rot(cam_pose_wc.block<3, 3>(0, 0));
-@@ -116,6 +149,90 @@ void system::publish_keyframes(const rclcpp::Time& stamp) {
+@@ -116,6 +152,139 @@ void system::publish_keyframes(const rclcpp::Time& stamp) {
      }
      keyframes_pub_->publish(keyframes_msg);
      keyframes_2d_pub_->publish(keyframes_2d_msg);
@@ -124,13 +127,18 @@ index b0eaafb..7539ff5 100644
 +    const double seconds = stamp.seconds();
 +    if (seconds >= last_landmark_stamp_ && seconds - last_landmark_stamp_ < 0.5) return;
 +    last_landmark_stamp_ = seconds;
-+    if (trajectory_pub_->get_subscription_count() > 0) {
++    if (trajectory_pub_->get_subscription_count() > 0 && (seconds < last_trajectory_stamp_ || seconds - last_trajectory_stamp_ >= 0.5)) {
++        last_trajectory_stamp_ = seconds;
 +        std::vector<double> times;
 +        stella_vslam::eigen_alloc_vector<stella_vslam::Mat44_t> poses;
-+        slam_->get_map_publisher()->get_frame_trajectory(times, poses);
++        slam_->get_map_publisher()->get_frame_trajectory(times, poses, 0);
 +        nav_msgs::msg::Path path;
 +        path.header = keyframes_msg.header;
++        int64_t last_bucket = -1;
 +        for (size_t i = 0; i < poses.size(); ++i) {
++            const int64_t bucket = static_cast<int64_t>(std::floor(times[i] * 5.0));
++            if (bucket == last_bucket) continue;
++            last_bucket = bucket;
 +            Eigen::Affine3d pose(poses[i]);
 +            Eigen::Affine3d converted = rot_ros_to_cv_map_frame_ * pose * rot_ros_to_cv_map_frame_.inverse();
 +            geometry_msgs::msg::PoseStamped stamped;
@@ -180,15 +188,59 @@ index b0eaafb..7539ff5 100644
 +
 +}
 +
-+void system::publish_diagnostics(const sensor_msgs::msg::Image::ConstSharedPtr& msg, bool pose_valid) {
++void system::publish_diagnostics(const sensor_msgs::msg::Image::ConstSharedPtr& msg,
++                                 const std::shared_ptr<stella_vslam::Mat44_t>& pose) {
 +    const auto frame = slam_->get_frame_publisher();
-+    const auto keypoints = frame->get_keypoints();
++    const auto features = frame->get_keypoints_and_landmarks();
++    const auto& keypoints = features.first;
++    const auto& landmarks = features.second;
 +    const auto state = frame->get_tracking_state();
++    unsigned int matched = 0, inliers = 0;
++    std::array<bool, 12> cells{};
++    std::vector<double> residuals;
++    std::string ids;
++    if (pose) {
++        const Eigen::Matrix3d rcw = pose->block<3, 3>(0, 0).transpose();
++        const Eigen::Vector3d tcw = -rcw * pose->block<3, 1>(0, 3);
++        for (size_t i = 0; i < std::min(keypoints.size(), landmarks.size()); ++i) {
++            const auto& lm = landmarks[i];
++            if (!lm || lm->will_be_erased() || lm->num_observations() < 3) continue;
++            ++matched;
++            stella_vslam::Vec2_t reprojection;
++            float right = 0.0f;
++            if (!slam_->get_camera()->reproject_to_image(rcw, tcw, lm->get_pos_in_world(), reprojection, right)) continue;
++            const double error = std::hypot(reprojection.x() - keypoints[i].pt.x,
++                                            reprojection.y() - keypoints[i].pt.y);
++            if (!std::isfinite(error)) continue;
++            residuals.push_back(error);
++            if (error > 3.0) continue;
++            ++inliers;
++            const int x = std::clamp(static_cast<int>(4 * keypoints[i].pt.x / msg->width), 0, 3);
++            const int y = std::clamp(static_cast<int>(3 * keypoints[i].pt.y / msg->height), 0, 2);
++            cells[y * 4 + x] = true;
++            if (inliers <= 512) {
++                if (!ids.empty()) ids += ",";
++                ids += std::to_string(lm->id_);
++            }
++        }
++    }
++    std::string median = "null";
++    if (!residuals.empty()) {
++        const auto mid = residuals.begin() + residuals.size() / 2;
++        std::nth_element(residuals.begin(), mid, residuals.end());
++        median = std::to_string(*mid);
++    }
 +    std_msgs::msg::String status;
 +    status.data = "{\"state\":\"" + state + "\",\"keypoints\":" + std::to_string(keypoints.size())
 +        + ",\"processed_frames\":" + std::to_string(++processed_frames_)
-+        + ",\"pose_valid\":" + (pose_valid ? "true" : "false")
-+        + ",\"input_age_ros_s\":" + std::to_string((node_->now() - rclcpp::Time(msg->header.stamp)).seconds()) + "}";
++        + ",\"pose_valid\":" + (pose ? "true" : "false")
++        + ",\"input_age_ros_s\":" + std::to_string((node_->now() - rclcpp::Time(msg->header.stamp)).seconds())
++        + ",\"stamp_ros_s\":" + std::to_string(rclcpp::Time(msg->header.stamp).seconds())
++        + ",\"matched_landmarks\":" + std::to_string(matched)
++        + ",\"reprojection_inliers\":" + std::to_string(inliers)
++        + ",\"reprojection_median_px\":" + median
++        + ",\"tracked_grid_cells\":" + std::to_string(std::count(cells.begin(), cells.end(), true))
++        + ",\"tracked_landmark_ids\":[" + ids + "]}";
 +    tracking_status_pub_->publish(status);
 +    const double seconds = rclcpp::Time(msg->header.stamp).seconds();
 +    if (debug_image_pub_->get_subscription_count() == 0 ||
@@ -207,24 +259,24 @@ index b0eaafb..7539ff5 100644
  }
 
  void system::setParams() {
-@@ -231,6 +348,7 @@ void mono::callback(sensor_msgs::msg::Image::UniquePtr msg_unique_ptr) {
+@@ -231,6 +400,7 @@ void mono::callback(sensor_msgs::msg::Image::UniquePtr msg_unique_ptr) {
 
      // input the current frame and estimate the camera pose
      auto cam_pose_wc = slam_->feed_monocular_frame(cv_bridge::toCvShare(msg, encoding_)->image, timestamp, mask_);
-+    publish_diagnostics(msg, static_cast<bool>(cam_pose_wc));
++    publish_diagnostics(msg, cam_pose_wc);
 
      const rclcpp::Time tp_2 = node_->now();
      const double track_time = (tp_2 - tp_1).seconds();
-@@ -255,6 +373,7 @@ void mono::callback(const sensor_msgs::msg::Image::ConstSharedPtr& msg) {
+@@ -255,6 +425,7 @@ void mono::callback(const sensor_msgs::msg::Image::ConstSharedPtr& msg) {
 
      // input the current frame and estimate the camera pose
      auto cam_pose_wc = slam_->feed_monocular_frame(cv_bridge::toCvShare(msg, encoding_)->image, timestamp, mask_);
-+    publish_diagnostics(msg, static_cast<bool>(cam_pose_wc));
++    publish_diagnostics(msg, cam_pose_wc);
 
      const rclcpp::Time tp_2 = node_->now();
      const double track_time = (tp_2 - tp_1).seconds();
 diff --git a/src/stella_vslam_ros.h b/src/stella_vslam_ros.h
-index 35b7c16..167517c 100644
+index 35b7c16..c411c65 100644
 --- a/src/stella_vslam_ros.h
 +++ b/src/stella_vslam_ros.h
 @@ -12,8 +12,9 @@
@@ -252,17 +304,18 @@ index 35b7c16..167517c 100644
      void publish_keyframes(const rclcpp::Time& stamp);
      void setParams();
 +    void camera_prior_callback(const geometry_msgs::msg::PoseStamped::SharedPtr msg);
-+    void publish_diagnostics(const sensor_msgs::msg::Image::ConstSharedPtr& msg, bool pose_valid);
++    void publish_diagnostics(const sensor_msgs::msg::Image::ConstSharedPtr& msg, const std::shared_ptr<stella_vslam::Mat44_t>& pose);
      std::shared_ptr<stella_vslam::system> slam_;
      std::shared_ptr<stella_vslam::config> cfg_;
      rclcpp::Node* node_;
-@@ -40,7 +45,16 @@ public:
+@@ -40,7 +45,17 @@ public:
      cv::Mat mask_;
      std::vector<double> track_times_;
      std::shared_ptr<rclcpp::Publisher<nav_msgs::msg::Odometry>> pose_pub_;
 +    rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr landmarks_pub_;
 +    double last_landmark_stamp_ = -1.0;
 +    double last_debug_stamp_ = -1.0;
++    double last_trajectory_stamp_ = -1.0;
 +    uint64_t processed_frames_ = 0;
 +    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr tracking_status_pub_;
 +    rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr debug_image_pub_;

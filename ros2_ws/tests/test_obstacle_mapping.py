@@ -50,6 +50,14 @@ class TestPendingTransforms(unittest.TestCase):
             source_status=Mock(),
             tof_mapping_enabled=True,
             map_revision=0,
+            map_session="test",
+            built_revision=0,
+            ready=lambda: True,
+            map_ready=lambda: True,
+            history=NS(count=1, bytes=1, full=False, path="test"),
+            rebuild_pending=False,
+            rebuild_reason="ready",
+            rebuild_job=None,
         )
         Mapping.publish(state)
         self.assertIn(-1, raw)
@@ -63,6 +71,7 @@ class TestPendingTransforms(unittest.TestCase):
         received = []
         state = NS(
             ready=lambda: True,
+            rebuild_step=lambda: None,
             pending_odom=deque([(time.monotonic(), message)]),
             pending_range=deque([(time.monotonic(), message)]),
             odometry=lambda msg: received.append(("odom", msg)),
@@ -83,27 +92,35 @@ class TestPendingTransforms(unittest.TestCase):
         self.assertFalse(state.pending_odom)
         self.assertFalse(state.pending_range)
 
-    def test_visual_map_revision_invalidates_accumulated_obstacles(self):
+    def test_visual_map_revision_retains_grid_until_reprojection(self):
         grid = ObstacleGrid()
         grid.footprint(0.0, 0.0, 0.0)
         state = NS(
             map_revision=1,
+            map_session="test",
+            history=NS(count=1),
             grid=grid,
             floor_z=-0.115,
             pending_odom=deque([1]),
             pending_range=deque([1]),
+            camera_enabled=False,
             get_logger=lambda: Mock(),
         )
-        Mapping.status(state, String(data=json.dumps({"map_revision": 2, "usable": False})))
-        self.assertFalse(state.grid.free.any())
-        self.assertIsNone(state.floor_z)
+        Mapping.status(
+            state,
+            String(data=json.dumps({"map_revision": 2, "map_session": "test", "usable": False})),
+        )
+        self.assertIs(state.grid, grid)
+        self.assertTrue(state.grid.free.any())
+        self.assertEqual(state.floor_z, -0.115)
+        self.assertTrue(state.rebuild_pending)
         self.assertFalse(state.pending_odom)
         self.assertFalse(state.pending_range)
-        self.assertEqual(state.map_revision, 2)
 
     def test_expired_measurements_are_dropped(self):
         state = NS(
             ready=lambda: True,
+            rebuild_step=lambda: None,
             pending_odom=deque([(time.monotonic() - 3.0, None)]),
             pending_range=deque(),
             odometry=lambda msg: self.fail("expired"),
@@ -119,7 +136,12 @@ class TestToFMappingSwitch(unittest.TestCase):
         grid.tof[1, 1] = True
         grid.visual[2, 2] = True
         grid.camera_votes[3, 3] = 2
-        state = NS(grid=grid, tof_mapping_enabled=True, pending_range=deque([object()]))
+        state = NS(
+            grid=grid,
+            tof_mapping_enabled=True,
+            pending_range=deque([object()]),
+            rebuild_pending=False,
+        )
         result = Mapping.configure_tof_mapping(state, [NS(name="tof_mapping_enabled", value=False)])
         self.assertTrue(result.successful)
         self.assertFalse(grid.tof.any())

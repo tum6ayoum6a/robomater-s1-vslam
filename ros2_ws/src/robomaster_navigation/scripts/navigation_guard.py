@@ -28,8 +28,13 @@ class Guard(Node):
         self.wheel_wall = 0.0
         self.wheel_slipping = True
         self.wheel_stop_latched = False
+        self.recovery_generation = self.wheel_stop_generation = 0
         self.distance = 0.0
         self.grid = None
+        self.map_source = {}
+        self.map_source_wall = 0.0
+        self.localization_map_revision = None
+        self.localization_map_session = None
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
         self.pub = self.create_publisher(Twist, "/cmd_vel", 10)
@@ -40,6 +45,7 @@ class Guard(Node):
         self.create_subscription(String, "/localization/wheel_status", self.wheel_status, 10)
         self.create_subscription(Range, "/tof/range", self.range, qos_profile_sensor_data)
         self.create_subscription(OccupancyGrid, "/obstacles/map", self.map, qos)
+        self.create_subscription(String, "/obstacles/source_status", self.source_status, qos)
         self.create_timer(0.05, self.tick, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.last_reason = None
 
@@ -51,7 +57,17 @@ class Guard(Node):
             self.wheel_stop_latched = False
 
     def status(self, msg):
-        self.usable = json.loads(msg.data).get("usable", False)
+        data = json.loads(msg.data)
+        self.usable = data.get("usable", False)
+        self.localization_map_revision = data.get("map_revision")
+        self.localization_map_session = data.get("map_session")
+        self.recovery_generation = int(data.get("recovery_generation", 0))
+        if (
+            self.usable
+            and not self.wheel_slipping
+            and self.recovery_generation > self.wheel_stop_generation
+        ):
+            self.wheel_stop_latched = False
         self.status_wall = time.monotonic()
 
     def wheel_status(self, msg):
@@ -62,6 +78,7 @@ class Guard(Node):
             self.wheel_slipping = True
         if self.wheel_slipping:
             self.wheel_stop_latched = True
+            self.wheel_stop_generation = self.recovery_generation
         self.wheel_wall = time.monotonic()
 
     def range(self, msg):
@@ -71,6 +88,15 @@ class Guard(Node):
         )
         self.distance = msg.range if valid else 0.0
         self.tof_wall = time.monotonic() if valid else 0.0
+
+    def source_status(self, msg):
+        try:
+            self.map_source = json.loads(msg.data)
+            if not isinstance(self.map_source, dict):
+                self.map_source = {}
+        except (ValueError, TypeError):
+            self.map_source = {}
+        self.map_source_wall = time.monotonic()
 
     def map(self, msg):
         self.grid, self.map_wall = msg, time.monotonic()
@@ -83,6 +109,13 @@ class Guard(Node):
             return "wheel localization degraded or stale; stop and inspect"
         if not self.usable or now - self.status_wall > 2.0:
             return "visual localization unavailable"
+        if (
+            now - self.map_source_wall > 3.0
+            or not self.map_source.get("map_ready", False)
+            or self.map_source.get("map_revision") != self.localization_map_revision
+            or self.map_source.get("map_session") != self.localization_map_session
+        ):
+            return "obstacle map replay pending, mismatched or stale"
         if now - self.tof_wall > 0.5:
             return "ToF stale or invalid"
         if self.distance < 0.45:

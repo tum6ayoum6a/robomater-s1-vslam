@@ -4,6 +4,7 @@
 import json
 import math
 import time
+import uuid
 from collections import deque
 from pathlib import Path
 
@@ -20,6 +21,8 @@ from floor_geometry import (
 )
 from geometry_msgs.msg import PoseWithCovarianceStamped
 from nav_msgs.msg import OccupancyGrid, Odometry
+from nav_msgs.msg import Path as TrajectoryPath
+from observation_history import ObservationHistory, planar, se2
 from obstacle_grid import ObstacleGrid
 from rcl_interfaces.msg import SetParametersResult
 from rclpy.clock import Clock, ClockType
@@ -51,11 +54,26 @@ class Mapping(Node):
         self.last_floor_reason = None
         self.floor_geometry = {}
         self.grid = ObstacleGrid()
+        self.history_limit = int(self.declare_parameter("history_max_bytes", 256 * 1024**2).value)
+        self.history_directory = Path(
+            str(self.declare_parameter("history_directory", "artifacts/maps/sessions").value)
+        ).resolve()
+        self.history = self.new_history()
+        self.map_session = None
+        self.trajectory = {}
+        self.trajectory_stamp = None
+        self.expected_trajectory_stamp = None
+        self.rebuild_pending = False
+        self.rebuild_job = None
+        self.rebuild_reason = "initial map"
+        self.last_visual_xyz = None
         self.tof_mapping_enabled = bool(self.declare_parameter("tof_mapping_enabled", False).value)
         self.add_on_set_parameters_callback(self.configure_tof_mapping)
         self.tf = Buffer()
         self.listener = TransformListener(self.tf, self)
         self.map_revision = None
+        self.built_revision = None
+        self.revision_stamp = None
         self.usable = False
         self.status_wall = 0.0
         self.odom = None
@@ -70,6 +88,12 @@ class Mapping(Node):
         self.visual_map = self.create_publisher(OccupancyGrid, "/obstacles/visual_map", qos)
         self.source_status = self.create_publisher(String, "/obstacles/source_status", qos)
         self.create_subscription(String, "/localization/status", self.status, qos)
+        self.create_subscription(
+            TrajectoryPath,
+            "/localization/optimized_camera_trajectory",
+            self.optimized_trajectory,
+            qos,
+        )
         self.create_subscription(
             Odometry, "/odom", lambda msg: self.pending_odom.append((time.monotonic(), msg)), 10
         )
@@ -97,7 +121,7 @@ class Mapping(Node):
             )
             self.create_subscription(
                 PoseWithCovarianceStamped,
-                "/localization/visual_pose_raw_metric",
+                "/localization/visual_pose_validated_raw_metric",
                 lambda m: self.raw_poses.append(m),
                 20,
             )
@@ -115,7 +139,116 @@ class Mapping(Node):
         self.create_timer(1.0, self.publish, clock=Clock(clock_type=ClockType.STEADY_TIME))
         self.create_timer(0.05, self.drain, clock=Clock(clock_type=ClockType.STEADY_TIME))
 
+    def new_history(self):
+        return ObservationHistory(
+            self.history_directory / (uuid.uuid4().hex + ".sqlite3"), self.history_limit
+        )
+
+    def archive_history(self, reason, snapshot=None):
+        self.history.flush()
+        stamps = np.array(sorted(self.trajectory), dtype=float)
+        poses = np.array([self.trajectory[t] for t in stamps], dtype=float).reshape(-1, 3)
+        target = (
+            self.history.path.with_suffix(".snapshot.npz") if snapshot is None else Path(snapshot)
+        )
+        np.savez_compressed(
+            target,
+            stamps=stamps,
+            poses=poses,
+            grid=self.grid.data(),
+            resolution=self.grid.resolution,
+            origin=self.grid.origin,
+            floor_z=np.nan if self.floor_z is None else self.floor_z,
+        )
+        self.history.path.with_suffix(".json").write_text(
+            json.dumps(
+                dict(
+                    reason=reason,
+                    map_session=self.map_session,
+                    map_revision=self.map_revision,
+                    grid_revision=self.built_revision,
+                    rebuild_pending=self.rebuild_pending,
+                    trajectory_stamp_s=self.trajectory_stamp,
+                    observations=self.history.count,
+                    updated_unix_s=time.time(),
+                    snapshot=str(target),
+                    same_slam_session_required=True,
+                ),
+                indent=2,
+            )
+        )
+
+    def anchor_for(self, stamp):
+        if not self.trajectory:
+            return None
+        closest = min(self.trajectory, key=lambda t: abs(t - stamp))
+        if abs(closest - stamp) > 1.5:
+            return None
+        return closest, self.trajectory[closest]
+
+    def remember(self, kind, stamp, sensor_pose, payload):
+        anchor = self.anchor_for(stamp)
+        if anchor is None:
+            return False
+        return self.history.append(kind, stamp, *anchor, sensor_pose, payload)
+
+    def optimized_trajectory(self, msg):
+        if msg.header.frame_id != "map":
+            return
+        poses = {}
+        try:
+            for pose in msg.poses:
+                q, p = pose.pose.orientation, pose.pose.position
+                yaw = Rotation.from_quat([q.x, q.y, q.z, q.w]).as_euler("xyz")[2]
+                value = np.array([p.x, p.y, yaw])
+                if not np.isfinite(value).all():
+                    return
+                poses[round(self.seconds(pose.header.stamp), 6)] = value
+        except ValueError:
+            return
+        self.trajectory = poses
+        self.trajectory_stamp = self.seconds(msg.header.stamp)
+        if self.rebuild_pending and self.rebuild_job is not None and self.rebuild_job.missing:
+            self.rebuild_job = None  # Retry missing anchors; keep active snapshots immutable.
+
+    def rebuild_step(self):
+        if not self.rebuild_pending or not self.localization_ready():
+            return
+        if (
+            self.expected_trajectory_stamp is None
+            or self.trajectory_stamp != self.expected_trajectory_stamp
+        ):
+            self.rebuild_reason = "waiting for optimized trajectory of current revision"
+            return
+        if self.rebuild_job is None:
+            self.rebuild_job = self.history.rebuild(
+                self.trajectory,
+                resolution=self.grid.resolution,
+                size=self.grid.n * self.grid.resolution,
+                tof_enabled=self.tof_mapping_enabled,
+            )
+        if self.rebuild_job.missing:
+            self.rebuild_reason = "waiting for historical frame anchors"
+            return
+        if self.rebuild_job.done or self.rebuild_job.step():
+            if self.last_visual_xyz is None:
+                self.rebuild_reason = "waiting for refined landmark snapshot"
+                return
+            grid = self.rebuild_job.grid
+            if self.last_visual_xyz is not None and self.floor_z is not None:
+                grid.landmarks(self.last_visual_xyz, self.floor_z)
+            self.grid = grid  # Atomic swap: never publish a partially rebuilt map.
+            self.built_revision = self.map_revision
+            self.history.last_body = None
+            self.rebuild_job = None
+            self.rebuild_pending = False
+            self.rebuild_reason = "ready"
+            self.get_logger().info("Obstacle grid rebuilt from retained observations")
+        else:
+            self.rebuild_reason = "reprojecting retained observations"
+
     def drain(self):
+        self.rebuild_step()
         if not self.ready():
             return
         for queue, frame, handler in (
@@ -294,6 +427,24 @@ class Mapping(Node):
             visibility_mask=self.barrel_mask,
             obstruction=obstruction,
         )
+        used = free | blocked
+        if not used.any():
+            raise ValueError("no projectable floor or obstruction patches")
+        world_xy = np.column_stack(
+            [self.grid.x[yy[used], xx[used]], self.grid.y[yy[used], xx[used]]]
+        )
+        sensor = planar(fused_opt)
+        local_xy = (world_xy - sensor[:2]) @ se2(sensor)[:2, :2]
+        payload = np.column_stack(
+            [
+                local_xy,
+                np.where(blocked[used], -1, 1),
+                np.full(len(local_xy), -sensor[2]),
+                np.full(len(local_xy), self.grid.resolution),
+            ]
+        )
+        if not self.remember("camera", t, sensor, payload):
+            raise ValueError("waiting for camera history anchor or history storage limit reached")
         self.grid.camera_observation(yy, xx, free, fused_opt[:2, 3], blocked=blocked)
         debug = Image()
         debug.header = msg.header
@@ -316,20 +467,54 @@ class Mapping(Node):
     def status(self, msg):
         data = json.loads(msg.data)
         revision = data.get("map_revision")
-        if revision is not None and self.map_revision is not None and revision != self.map_revision:
+        session = data.get("map_session")
+        if self.map_session is not None and session != self.map_session:
+            # A true SLAM/clock reset has no proven transform to the old map.
+            # Archive the old journal; never merge unrelated coordinate systems.
+            self.archive_history("new SLAM session")
+            self.history.close()
+            self.history = self.new_history()
             self.grid = ObstacleGrid()
             self.floor_z = None
+            self.built_revision = None
+            self.rebuild_job = None
+            self.rebuild_pending = False
             self.pending_odom.clear()
             self.pending_range.clear()
-            if getattr(self, "camera_enabled", False):
+            self.last_visual_xyz = None
+            self.clear_camera_state()
+            self.trajectory = {}
+            self.trajectory_stamp = None
+            self.get_logger().warning("New SLAM session; previous observations archived")
+        if revision is not None and self.map_revision is not None and revision != self.map_revision:
+            self.rebuild_pending = self.history.count > 0
+            self.rebuild_job = None
+            self.pending_odom.clear()
+            self.pending_range.clear()
+            if self.camera_enabled:
                 self.clear_camera_state()
-            self.get_logger().warning("Cleared obstacle grid after visual map revision")
+            self.last_visual_xyz = None
+            self.rebuild_reason = "waiting for refined geometry"
+            self.get_logger().info(
+                "Visual map revised; retaining grid until observation replay completes"
+            )
+        self.map_session = session
         self.map_revision = revision
+        self.revision_stamp = data.get("map_revision_stamp_s")
+        self.expected_trajectory_stamp = data.get("map_trajectory_stamp_s")
         self.usable = data.get("usable", False)
         self.status_wall = time.monotonic()
 
-    def ready(self):
+    def localization_ready(self):
         return self.usable and time.monotonic() - self.status_wall < 2.0
+
+    def ready(self):
+        return self.localization_ready() and not self.rebuild_pending and not self.history.full
+
+    def map_ready(self):
+        return (
+            self.ready() and self.built_revision == self.map_revision and self.floor_z is not None
+        )
 
     def pose(self, frame, stamp):
         return self.tf.lookup_transform("map", frame, Time.from_msg(stamp)).transform
@@ -346,7 +531,18 @@ class Mapping(Node):
         yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
         # base_link lies above the floor; measured robot geometry, not world ground truth.
         self.floor_z = t.translation.z - 0.115
-        self.grid.footprint(t.translation.x, t.translation.y, yaw)
+        sensor = np.array([t.translation.x, t.translation.y, yaw])
+        last = self.history.last_body
+        if (
+            last is not None
+            and np.linalg.norm(sensor[:2] - last[:2]) < 0.025
+            and abs(math.atan2(math.sin(yaw - last[2]), math.cos(yaw - last[2]))) < math.radians(3)
+        ):
+            return
+        if self.remember("body", self.seconds(msg.header.stamp), sensor, np.empty((0,))):
+            self.grid.footprint(*sensor)
+            self.history.last_body = sensor
+            self.built_revision = self.map_revision
 
     def configure_tof_mapping(self, parameters):
         values = [p.value for p in parameters if p.name == "tof_mapping_enabled"]
@@ -357,6 +553,8 @@ class Mapping(Node):
             if not self.tof_mapping_enabled:
                 self.grid.tof[:] = False
                 self.pending_range.clear()
+            if self.rebuild_pending:
+                self.rebuild_job = None
         return SetParametersResult(successful=True)
 
     def range(self, msg):
@@ -381,7 +579,11 @@ class Mapping(Node):
         if abs(pitch) > 0.05:
             return
         yaw = math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
-        self.grid.range_arc(t.translation.x, t.translation.y, yaw, msg.range, msg.field_of_view)
+        sensor = np.array([t.translation.x, t.translation.y, yaw])
+        if self.remember(
+            "tof", self.seconds(msg.header.stamp), sensor, [msg.range, msg.field_of_view]
+        ):
+            self.grid.range_arc(*sensor, msg.range, msg.field_of_view)
 
     def raw_metric_cloud(self, msg):
         if self.ready() and msg.header.frame_id == "map":
@@ -389,9 +591,16 @@ class Mapping(Node):
             self.metric_stamp = self.seconds(msg.header.stamp)
 
     def cloud(self, msg):
-        if self.ready() and self.floor_z is not None and msg.header.frame_id == "map":
+        if self.localization_ready() and self.floor_z is not None and msg.header.frame_id == "map":
+            if (
+                self.revision_stamp is not None
+                and self.seconds(msg.header.stamp) < self.revision_stamp - 1e-6
+            ):
+                return
             xyz = read_points_numpy(msg, field_names=("x", "y", "z"))
-            self.grid.landmarks(xyz, self.floor_z)
+            self.last_visual_xyz = xyz.copy()
+            if not self.rebuild_pending:
+                self.grid.landmarks(xyz, self.floor_z)
 
     def publish(self):
         if self.floor_z is None:
@@ -409,7 +618,12 @@ class Mapping(Node):
         # Nav2 MPPI may treat NO_INFORMATION as traversable when tracking unknown.
         # Preserve the true tri-state map for RViz/export, but forbid unknown in
         # both navigation costmaps instead of relying solely on the command gate.
-        msg.data = np.where(grid < 0, 100, grid).astype(np.int8).ravel().tolist()
+        msg.data = (
+            (np.where(grid < 0, 100, grid) if self.map_ready() else np.full_like(grid, 100))
+            .astype(np.int8)
+            .ravel()
+            .tolist()
+        )
         self.navigation_map.publish(msg)
         for publisher, source in (
             (self.tof_map, self.grid.tof),
@@ -421,13 +635,33 @@ class Mapping(Node):
         counts.update(
             tof_mapping_enabled=self.tof_mapping_enabled,
             map_revision=self.map_revision,
+            map_session=self.map_session,
+            map_ready=self.map_ready(),
+            grid_revision=self.built_revision,
+            history_observations=self.history.count,
+            history_bytes=self.history.bytes,
+            history_full=self.history.full,
+            history_path=str(self.history.path),
+            rebuild_pending=self.rebuild_pending,
+            rebuild_reason=self.rebuild_reason,
+            rebuild_processed=0 if self.rebuild_job is None else self.rebuild_job.processed,
+            rebuild_missing_anchors=0
+            if self.rebuild_job is None
+            else len(self.rebuild_job.missing),
             updated_unix_s=time.time(),
         )
         self.source_status.publish(String(data=json.dumps(counts)))
 
     def reset(self, request, response):
+        self.archive_history("manual map reset")
+        self.history.close()
+        self.history = self.new_history()
+        self.rebuild_job = None
+        self.rebuild_pending = False
+        self.last_visual_xyz = None
         self.grid = ObstacleGrid()
         self.floor_z = None
+        self.built_revision = None
         if self.camera_enabled:
             self.clear_camera_state()
         response.success, response.message = (
@@ -440,6 +674,10 @@ class Mapping(Node):
         path = Path("artifacts/maps/obstacles").resolve()
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
+            if self.rebuild_pending:
+                raise OSError("Map refinement pending; old display retained, export paused")
+            self.archive_history("map saved", path.with_suffix(".observations.npz"))
+            self.history.backup(str(path.with_suffix(".observations.sqlite3")))
             grid = self.grid.data()
             image = np.where(grid < 0, 205, np.where(grid == 0, 254, 0)).astype("uint8")
             path.with_suffix(".pgm").write_bytes(
@@ -462,6 +700,8 @@ def main():
     except (KeyboardInterrupt, ExternalShutdownException):
         pass
     finally:
+        node.archive_history("mapper shutdown")
+        node.history.close()
         node.destroy_node()
         if rclpy.ok():
             rclpy.shutdown()

@@ -8,6 +8,7 @@ import json
 import math
 import textwrap
 import time
+import uuid
 from collections import deque
 from pathlib import Path
 
@@ -32,6 +33,7 @@ from similarity import fit_similarity
 from std_msgs.msg import Header, String
 from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformBroadcaster, TransformException, TransformListener
+from visual_quality import RecoveryConsensus, VisualQuality, angle, yaw
 from visualization_msgs.msg import Marker
 
 
@@ -66,9 +68,9 @@ class Alignment(Node):
         self.max_fit_rmse = float(self.declare_parameter("max_fit_rmse", 0.04).value)
         self.heading_enabled = bool(self.declare_parameter("heading_fusion_enabled", True).value)
         self.heading_parameters = dict(
-            time_constant=float(self.declare_parameter("heading_time_constant", 30.0).value),
+            time_constant=float(self.declare_parameter("heading_time_constant", 60.0).value),
             max_correction_rate=math.radians(
-                float(self.declare_parameter("heading_max_rate_deg_s", 0.2).value)
+                float(self.declare_parameter("heading_max_rate_deg_s", 0.05).value)
             ),
             max_innovation=math.radians(
                 float(self.declare_parameter("heading_max_innovation_deg", 8.0).value)
@@ -78,6 +80,36 @@ class Alignment(Node):
         self.heading_diagnostics = {}
         self.map_stability = MapStability()
         self.map_epoch = 0
+        self.map_session = uuid.uuid4().hex
+        self.map_epoch_stamp = 0.0
+        self.map_trajectory_stamp = None
+        self.optimized_trajectory = None
+        self.quality = VisualQuality(
+            int(self.declare_parameter("visual_min_reprojection_inliers", 30).value),
+            int(self.declare_parameter("visual_min_grid_cells", 4).value),
+            float(self.declare_parameter("visual_max_median_reprojection_px", 2.0).value),
+        )
+        self.normal_translation_limit = float(
+            self.declare_parameter("visual_max_correction_m", 0.25).value
+        )
+        self.normal_yaw_limit = math.radians(
+            float(self.declare_parameter("visual_max_correction_deg", 3.0).value)
+        )
+        self.recovery_consensus = RecoveryConsensus()
+        self.tracking_frames = deque(maxlen=50)
+        self.pending_visual = None
+        self.native_recovered_stamp = None
+        self.recovery_generation = 0
+        self.accepted_landmark_ids = set()
+        self.accepted_pose_times = set()
+        self.history_reference_poses = {}
+        self.trajectory_cache = {}
+        self.last_trajectory_attempt = None
+        self.historical_path_safe = True
+        self.path_diagnostics = {"reason": "waiting for accepted historical poses"}
+        self.wheel_slip_events = self.accepted_wheel_slip_events = 0
+        self.wheel_slipping = False
+        self.last_accepted_raw = None
         self.imu = deque(maxlen=2000)
         self.metric_minimum = int(self.declare_parameter("metric_min_observations", 3).value)
         self.metric_radius = float(self.declare_parameter("metric_radius_m", 0.15).value)
@@ -122,6 +154,9 @@ class Alignment(Node):
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.status = self.create_publisher(String, "/localization/status", qos)
         self.marker = self.create_publisher(Marker, "/localization/status_marker", qos)
+        self.trajectory_pub = self.create_publisher(
+            TrajectoryPath, "/localization/optimized_camera_trajectory", qos
+        )
         self.pose_pub = self.create_publisher(
             PoseWithCovarianceStamped, "/localization/visual_pose_metric", 10
         )
@@ -136,6 +171,9 @@ class Alignment(Node):
             "/visual_slam/relocalization_status",
             lambda m: setattr(self, "relocalization_status", m.data),
             10,
+        )
+        self.validated_raw_pose_pub = self.create_publisher(
+            PoseWithCovarianceStamped, "/localization/visual_pose_validated_raw_metric", 10
         )
         self.raw_pose_pub = self.create_publisher(
             PoseWithCovarianceStamped, "/localization/visual_pose_raw_metric", 10
@@ -155,6 +193,7 @@ class Alignment(Node):
         )
         self.create_subscription(PointCloud2, "/visual_slam/landmarks", self.on_raw, qos)
         self.create_subscription(Odometry, "/odom", self.local, 50)
+        self.create_subscription(String, "/localization/wheel_status", self.on_wheels, 10)
         self.create_subscription(Imu, "/imu/data", self.on_imu, qos_profile_sensor_data)
         self.create_subscription(
             String,
@@ -177,14 +216,48 @@ class Alignment(Node):
         )
 
     def on_tracking(self, msg):
+        was_usable = self.navigation_usable()
         previous = self.tracking.get("state")
         self.tracking.update(json.loads(msg.data))
+        self.tracking_frames.append(self.tracking.copy())
+        if self.tracking.get("state") != "Tracking" or not self.tracking.get("pose_valid"):
+            self.quality.reset()
+            self.recovery_consensus.reset()
+        geometry_error = self.quality.geometry(self.tracking, self.tracking.get("stamp_ros_s", -1))
+        if geometry_error:
+            self.quality.ready = False
+            self.quality.diagnostics = {"reason": geometry_error}
+            self.reason = "Visual quality: " + geometry_error
+        if was_usable and not self.navigation_usable():
+            self.report()
+        if previous == "Lost" and self.tracking.get("state") == "Tracking":
+            self.native_recovered_stamp = self.tracking.get("stamp_ros_s")
         if (
-            previous == "Tracking"
+            previous in ("Tracking", "Lost")
             and self.tracking.get("state") == "Initializing"
             and self.solution is not None
         ):
             self.reset(None, Trigger.Response())
+        pending = self.pending_visual
+        if (
+            pending is not None
+            and abs(self.tracking.get("stamp_ros_s", -1) - stamp_seconds(pending.header.stamp))
+            < 0.002
+        ):
+            self.pending_visual = None
+            self.visual(pending)
+
+    def on_wheels(self, msg):
+        was_usable = self.navigation_usable()
+        data = json.loads(msg.data)
+        self.wheel_slip_events = int(data.get("events", 0))
+        self.wheel_slipping = bool(data.get("slipping", True))
+        if self.wheel_slipping:
+            self.quality.reset()
+            self.recovery_consensus.reset()
+            self.reason = "Wheel slip; waiting for stop and verified visual correction"
+            if was_usable:
+                self.report()
 
     def recover_lost(self):
         """Recovery must also run when stella produces no pose at all."""
@@ -278,7 +351,10 @@ class Alignment(Node):
             )
 
     def on_trajectory(self, msg):
+        self.optimized_trajectory = msg
+        self.optimized_trajectory_stamp = stamp_seconds(msg.header.stamp)
         if self.solution is not None:
+            self.publish_optimized_trajectory()
             return
         pairs = []
         last_target = None
@@ -294,10 +370,150 @@ class Alignment(Node):
                 continue
             pairs.append((source, target.copy()))
             last_target = target
-        # Replace stale frame poses with the entire latest optimized snapshot.
         self.pairs.clear()
         self.pairs.extend(pairs)
-        self.optimized_trajectory_stamp = stamp_seconds(msg.header.stamp)
+
+    def publish_optimized_trajectory(self):
+        msg = self.optimized_trajectory
+        if self.solution is None or msg is None or not self.map_stability.ready:
+            return
+        if stamp_seconds(msg.header.stamp) < self.map_epoch_stamp:
+            return
+        attempt = (self.map_epoch, stamp_seconds(msg.header.stamp))
+        if attempt == self.last_trajectory_attempt:
+            return
+        self.last_trajectory_attempt = attempt
+        scale, rotation, translation, _, _ = self.solution
+        output = TrajectoryPath()
+        output.header = Header(stamp=msg.header.stamp, frame_id="map")
+        for pose in msg.poses:
+            key = round(stamp_seconds(pose.header.stamp), 6)
+            if key not in self.accepted_pose_times:
+                continue
+            p, q = pose.pose.position, pose.pose.orientation
+            source = (p.x, p.y, p.z, q.x, q.y, q.z, q.w)
+            cached = self.trajectory_cache.get(key)
+            if cached is not None and cached[0] == self.map_epoch and cached[1] == source:
+                output.poses.append(cached[2])
+                continue
+            try:
+                value = matrix(pose.pose)
+            except ValueError:
+                self.historical_path_safe = False
+                self.map_trajectory_stamp = None
+                self.path_diagnostics = {"reason": "invalid optimized historical pose"}
+                self.report()
+                return
+            position = scale * rotation @ value[:3, 3] + translation
+            quaternion = Rotation.from_matrix(rotation @ value[:3, :3]).as_quat()
+            if not np.isfinite(np.r_[position, quaternion]).all():
+                self.historical_path_safe = False
+                self.map_trajectory_stamp = None
+                self.path_diagnostics = {"reason": "nonfinite optimized historical pose"}
+                self.report()
+                return
+            candidate = np.eye(4)
+            candidate[:3, :3] = Rotation.from_quat(quaternion).as_matrix()
+            candidate[:3, 3] = position
+            reference = self.history_reference_poses.get(key)
+            if reference is not None:
+                movement = float(np.linalg.norm(candidate[:3, 3] - reference[:3, 3]))
+                turn = abs(angle(yaw(candidate) - yaw(reference)))
+                if movement > 1.0 or turn > math.radians(10):
+                    self.historical_path_safe = False
+                    self.map_trajectory_stamp = None
+                    self.path_diagnostics = dict(
+                        reason="historical pose revision exceeds 1 m / 10 deg",
+                        stamp_ros_s=key,
+                        translation_m=movement,
+                        yaw_deg=math.degrees(turn),
+                    )
+                    self.report()
+                    return
+            stamped = PoseStamped()
+            stamped.header = Header(stamp=pose.header.stamp, frame_id="map")
+            stamped.pose.position.x, stamped.pose.position.y, stamped.pose.position.z = map(
+                float, position
+            )
+            (
+                stamped.pose.orientation.x,
+                stamped.pose.orientation.y,
+                stamped.pose.orientation.z,
+                stamped.pose.orientation.w,
+            ) = map(float, quaternion)
+            output.poses.append(stamped)
+            self.trajectory_cache[key] = (self.map_epoch, source, stamped)
+        if not output.poses:
+            return
+        for pose in output.poses:
+            key = round(stamp_seconds(pose.header.stamp), 6)
+            self.history_reference_poses.setdefault(key, matrix(pose.pose))
+        self.historical_path_safe = True
+        self.path_diagnostics = dict(
+            reason="accepted historical trajectory", frames=len(output.poses)
+        )
+        self.trajectory_pub.publish(output)
+        self.map_trajectory_stamp = stamp_seconds(msg.header.stamp)
+        self.report()
+
+    def optimized_agreement(self, t, metric_camera, local_camera, base_camera):
+        path = self.optimized_trajectory
+        if path is None or not path.poses or abs(stamp_seconds(path.header.stamp) - t) > 1.5:
+            return False
+        anchor = min(path.poses, key=lambda p: abs(stamp_seconds(p.header.stamp) - t))
+        ts = stamp_seconds(anchor.header.stamp)
+        if abs(ts - t) > 0.8:
+            return False
+        _, local = min(self.odom, key=lambda item: abs(item[0] - ts))
+        if abs(stamp_seconds(local.header.stamp) - ts) > 0.08:
+            return False
+        value = matrix(anchor.pose)
+        scale, rotation, translation, _, _ = self.solution
+        optimized = np.eye(4)
+        optimized[:3, :3] = rotation @ value[:3, :3]
+        optimized[:3, 3] = scale * rotation @ value[:3, 3] + translation
+        prediction = optimized @ np.linalg.inv(matrix(local.pose.pose) @ base_camera) @ local_camera
+        return np.linalg.norm(prediction[:3, 3] - metric_camera[:3, 3]) < 0.06 and abs(
+            angle(yaw(prediction) - yaw(metric_camera))
+        ) < math.radians(1.5)
+
+    def verified_recovery(
+        self,
+        t,
+        metric_base,
+        local_base,
+        metric_camera,
+        local_camera,
+        base_camera,
+        tracking,
+        jump,
+        yaw_jump,
+    ):
+        ids = set(tracking.get("tracked_landmark_ids", []))
+        old_matches = len(ids & self.accepted_landmark_ids)
+        native = self.native_recovered_stamp is not None and t >= self.native_recovered_stamp
+        wheel_fault = self.wheel_slip_events > self.accepted_wheel_slip_events
+        anchors = self.map_anchors.diagnostics
+        geometry_ok = (
+            self.map_stability.ready
+            and anchors.get("state") in ("anchors consistent", "anchored", "rebase accepted")
+            and anchors.get("common_ids", anchors.get("anchors", 0)) >= 50
+        )
+        elapsed = 0 if self.last_accepted_ros is None else max(0, t - self.last_accepted_ros)
+        # A large translation can follow wheel slip. A 90-degree heading flip is
+        # not plausible gyro drift; persistent visual smoothness cannot justify it.
+        plausible_yaw = yaw_jump <= math.radians(min(15, 3 + 0.02 * elapsed))
+        return self.recovery_consensus.consider(
+            t,
+            metric_base,
+            local_base,
+            eligible=(native or wheel_fault) and not self.wheel_slipping and plausible_yaw,
+            geometry_ok=geometry_ok,
+            old_matches=old_matches,
+            optimized_ok=self.optimized_agreement(t, metric_camera, local_camera, base_camera),
+            yaw_innovation=yaw_jump,
+            translation_innovation=jump,
+        )
 
     def on_imu(self, msg):
         if all(
@@ -318,6 +534,20 @@ class Alignment(Node):
         )
 
     def visual(self, msg):
+        t = stamp_seconds(msg.header.stamp)
+        tracking = next(
+            (
+                d
+                for d in reversed(self.tracking_frames)
+                if abs(d.get("stamp_ros_s", -1) - t) < 0.002
+            ),
+            None,
+        )
+        if self.solution is not None and tracking is None:
+            self.pending_visual = msg
+            self.reason = "Visual quality: waiting for stamped native geometry diagnostics; rebuild stella if absent"
+            return
+        tracking = tracking or self.tracking
         was_usable = self.navigation_usable()
         self.visual_count += 1
         self.last_received_visual_wall = time.monotonic()
@@ -367,9 +597,6 @@ class Alignment(Node):
                 if attitude_error > math.radians(3.0):
                     raise ValueError("Initial visual attitude differs from wheel/IMU by >3 deg")
                 self.solution = candidate
-                if self.trajectory_sub is not None:
-                    self.destroy_subscription(self.trajectory_sub)
-                    self.trajectory_sub = None
                 self.get_logger().info(
                     f"Metric calibration accepted: scale={self.solution[0]:.5f} "
                     f"RMSE={self.solution[3]:.4f} m inliers={self.solution[4]}"
@@ -403,20 +630,46 @@ class Alignment(Node):
         for index in (21, 28, 35):
             raw_pose.pose.covariance[index] = 0.03
         self.raw_pose_pub.publish(raw_pose)
+        if self.wheel_slipping:
+            self.reason = "Wheel slip; waiting for stop and verified visual correction"
+            return
+        if not self.quality.check(tracking, t, local_base, raw_metric_base):
+            self.reason = "Visual quality: " + self.quality.diagnostics["reason"]
+            if was_usable:
+                self.report()
+            return
         # Compare with the last accepted map/odom correction. Absolute disagreement
         # from wheel odometry can legitimately grow as SLAM corrects gradual drift.
         jump, yaw_jump = visual_innovation(metric_base, local_base, self.last_correction_matrix)
         self.pose_innovation = {"translation_m": jump, "yaw_deg": math.degrees(yaw_jump)}
-        if jump > 0.75:
-            self.reject_pose(
-                "Visual jump >0.75 m from last accepted correction; waiting for landmark consensus"
+        recovering = False
+        if jump > self.normal_translation_limit or yaw_jump > self.normal_yaw_limit:
+            recovering = self.verified_recovery(
+                t,
+                raw_metric_base,
+                local_base,
+                metric_camera,
+                local_camera,
+                base_camera,
+                tracking,
+                jump,
+                yaw_jump,
             )
-            self.maybe_relocalize(local_base, base_camera, msg.header.stamp)
-            return
-        if yaw_jump > 0.5:
-            self.reject_pose("Visual heading jump >0.5 rad; waiting for landmark consensus")
-            self.maybe_relocalize(local_base, base_camera, msg.header.stamp)
-            return
+            if not recovering:
+                self.reject_pose("Visual correction requires verified relocalization consensus")
+                self.maybe_relocalize(local_base, base_camera, msg.header.stamp)
+                return
+            self.heading_filter = HeadingFusion(**self.heading_parameters)
+            self.recovery_generation += 1
+            samples = [
+                (stamp, local.copy(), visual.copy())
+                for stamp, visual, local in self.recovery_consensus.candidates
+            ]
+            self.quality.reset()
+            self.quality.pending.extend(samples)
+            self.quality.last_stamp = t
+            self.quality.ready = True
+            self.quality.diagnostics = {"reason": "verified recovery"}
         visual_yaw = math.atan2(raw_metric_base[1, 0], raw_metric_base[0, 0])
         local_yaw = math.atan2(local_base[1, 0], local_base[0, 0])
         fused_yaw, yaw_accepted, yaw_error = visual_yaw, True, 0.0
@@ -481,11 +734,23 @@ class Alignment(Node):
         for index in (21, 28, 35):
             pose.pose.covariance[index] = 0.03
         self.pose_pub.publish(pose)
+        self.quality.commit(t, local_base, raw_metric_base)
+        self.accepted_pose_times.add(round(t, 6))
+        self.accepted_landmark_ids.update(tracking.get("tracked_landmark_ids", []))
+        if len(self.accepted_landmark_ids) > 50000:
+            self.accepted_landmark_ids = set(tracking.get("tracked_landmark_ids", [])) | set(
+                self.map_anchors.ids if self.map_anchors.ids is not None else []
+            )
+        self.native_recovered_stamp = None
+        self.accepted_wheel_slip_events = self.wheel_slip_events
+        self.recovery_consensus.reset()
+        self.last_accepted_raw = raw_metric_base.copy()
         self.first_fault = None
         self.rejected_poses = 0
         self.relocalization_requests = 0
         self.last_accepted_local = local_base.copy()
         self.reason = "Aligned; scale frozen except verified landmark gauge recovery"
+        self.validated_raw_pose_pub.publish(raw_pose)
         self.refresh_transform()
         if not was_usable and self.navigation_usable():
             self.report()
@@ -505,6 +770,8 @@ class Alignment(Node):
                 self.solution = candidate
                 self.anchor_rebases += 1
                 self.map_epoch += 1
+                self.map_epoch_stamp = stamp_seconds(msg.header.stamp)
+                self.map_trajectory_stamp = None
                 self.map_stability = MapStability()
                 self.get_logger().warning(
                     "Recovered visual map gauge from persistent landmark consensus"
@@ -523,6 +790,8 @@ class Alignment(Node):
                 points["landmark_id"], transformed, points["observations"]
             ):
                 self.map_epoch += 1
+                self.map_epoch_stamp = stamp_seconds(msg.header.stamp)
+                self.map_trajectory_stamp = None
                 self.get_logger().warning("Landmark geometry revised; invalidating obstacle map")
                 self.report()
             if (
@@ -549,6 +818,7 @@ class Alignment(Node):
             "min_neighbors": self.metric_neighbors,
         }
         self.cloud_pub.publish(create_cloud(header, msg.fields, raw[keep]))
+        self.publish_optimized_trajectory()
 
     def reset(self, _request, response):
         self.solution = None
@@ -561,6 +831,21 @@ class Alignment(Node):
         self.pairs.clear()
         self.calibration_targets.clear()
         self.optimized_trajectory_stamp = None
+        self.optimized_trajectory = None
+        self.map_trajectory_stamp = None
+        self.map_session = uuid.uuid4().hex
+        self.map_epoch_stamp = self.get_clock().now().nanoseconds * 1e-9
+        self.quality.reset()
+        self.recovery_consensus.reset()
+        self.tracking_frames.clear()
+        self.pending_visual = None
+        self.native_recovered_stamp = None
+        self.accepted_landmark_ids.clear()
+        self.accepted_pose_times.clear()
+        self.history_reference_poses.clear()
+        self.trajectory_cache.clear()
+        self.last_trajectory_attempt = None
+        self.historical_path_safe = True
         self.subscribe_trajectory()
         self.odom.clear()
         self.last_pair = None
@@ -617,6 +902,8 @@ class Alignment(Node):
         now_ros = self.get_clock().now().nanoseconds * 1e-9
         return (
             self.solution is not None
+            and self.quality.ready
+            and self.historical_path_safe
             and self.map_stability.ready
             and self.reason.startswith("Aligned;")
             and self.tracking.get("state") == "Tracking"
@@ -681,6 +968,15 @@ class Alignment(Node):
         report["stella"] = self.tracking.copy()
         report["camera_floor"] = self.camera_floor.copy()
         report["heading"] = self.heading_diagnostics.copy()
+        report["visual_quality"] = self.quality.diagnostics.copy()
+        report["recovery_consensus"] = self.recovery_consensus.diagnostics.copy()
+        report["recovery_generation"] = self.recovery_generation
+        report["map_session"] = self.map_session
+        report["map_revision_stamp_s"] = self.map_epoch_stamp
+        report["map_trajectory_stamp_s"] = self.map_trajectory_stamp
+        report["map_refinement"] = self.path_diagnostics.copy()
+        if not self.historical_path_safe:
+            report["reason"] = self.path_diagnostics["reason"]
         report["map_revision"] = self.map_epoch
         report["map_anchors"] = self.map_anchors.diagnostics.copy()
         report["map_rebases"] = self.anchor_rebases
