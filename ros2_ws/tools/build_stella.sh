@@ -11,4 +11,5 @@ for repository in stella_vslam stella_vslam_ros; do
     exit 1
   fi
 done
+export ROBOMASTER_RESOURCE_PROFILE=build
 exec tools/limited_run.sh bash tools/build_stella_inner.sh

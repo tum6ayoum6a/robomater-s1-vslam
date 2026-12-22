@@ -5,7 +5,7 @@ cmake -S src/external/stella_vslam/3rd/FBoW -B build/fbow_vendor \
   -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PWD/install/fbow_vendor" \
   -DOpenCV_DIR=/usr/lib/x86_64-linux-gnu/cmake/opencv4 \
   -DCMAKE_IGNORE_PREFIX_PATH=/usr/local -DBUILD_UTILS=OFF -DBUILD_TESTS=OFF
-cmake --build build/fbow_vendor --parallel 1
+cmake --build build/fbow_vendor --parallel "${CMAKE_BUILD_PARALLEL_LEVEL:-1}"
 cmake --install build/fbow_vendor
 exec colcon build --symlink-install --executor sequential --cmake-force-configure \
   --base-paths src/external/stella_vslam src/external/stella_vslam_ros \
