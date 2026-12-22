@@ -1,0 +1,10 @@
+{
+  "corner": false,
+  "reject_wheel_measurements": false,
+  "stop_on_slip": false,
+  "baseline_gyro_variance": 0.0004,
+  "candidate_gyro_variance": 0.0004,
+  "candidate_acceleration_fused": false,
+  "imu_noise_model": "none (production simulator model)",
+  "truth_used_for": "offline scoring and simulation phase timing only"
+}

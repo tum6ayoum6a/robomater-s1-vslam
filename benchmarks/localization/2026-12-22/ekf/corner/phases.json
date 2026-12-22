@@ -1,0 +1,112 @@
+[
+  {
+    "name": "stationary",
+    "start": 0.7140000000000001,
+    "end": 4.714,
+    "command": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "forward",
+    "start": 4.726,
+    "end": 9.725999999999999,
+    "command": [
+      0.06,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "back",
+    "start": 9.758,
+    "end": 14.758,
+    "command": [
+      -0.06,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "left",
+    "start": 14.79,
+    "end": 19.79,
+    "command": [
+      0,
+      0.06,
+      0
+    ]
+  },
+  {
+    "name": "right",
+    "start": 19.822,
+    "end": 24.822,
+    "command": [
+      0,
+      -0.06,
+      0
+    ]
+  },
+  {
+    "name": "turn_left",
+    "start": 24.854,
+    "end": 29.854,
+    "command": [
+      0,
+      0,
+      0.15
+    ]
+  },
+  {
+    "name": "turn_right",
+    "start": 29.886,
+    "end": 34.885999999999996,
+    "command": [
+      0,
+      0,
+      -0.15
+    ]
+  },
+  {
+    "name": "diagonal",
+    "start": 34.918,
+    "end": 38.918,
+    "command": [
+      0.04,
+      0.04,
+      0
+    ]
+  },
+  {
+    "name": "diagonal_back",
+    "start": 38.93,
+    "end": 42.93,
+    "command": [
+      -0.04,
+      -0.04,
+      0
+    ]
+  },
+  {
+    "name": "wall_push",
+    "start": 42.942,
+    "end": 58.942,
+    "command": [
+      0.08,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "stop",
+    "start": 58.956,
+    "end": 62.956,
+    "command": [
+      0,
+      0,
+      0
+    ]
+  }
+]
