@@ -1,0 +1,24 @@
+{
+  "stella_commit": "e445b5452535e781fdf6777ec33a06f5f8f5e416",
+  "orb3_commit": "4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4",
+  "pangolin_commit": "dd801d244db3a8e27b7fe8020cd751404aa818fd",
+  "thermal_types": {
+    "thermal_zone2": "SEN2",
+    "thermal_zone0": "acpitz",
+    "thermal_zone5": "iwlwifi_1",
+    "thermal_zone3": "TCPU",
+    "thermal_zone1": "INT3400 Thermal",
+    "thermal_zone6": "x86_pkg_temp",
+    "thermal_zone4": "TCPU_PCI"
+  },
+  "binaries": {
+    "artifacts/cpu-slam-benchmark/build/runner/bench_stella": "1b6bdbeb7a094f3a1a77178b77ce6f71277967eb808d72432dfcb74b4554317f",
+    "artifacts/cpu-slam-benchmark/build/runner/bench_orb3": "41dcd6f51e39247ad0987471c6f24c061bd9850e410d20f609532456d51d07a8",
+    "ros2_ws/install/stella_vslam/lib/libstella_vslam.so": "ef1e4f8b14a787b9c7a95f580d88a5bf6b5397b2c2397f1874d6fb89d99385bd",
+    "ros2_ws/install/fbow_vendor/lib/libfbow.so": "869ce6ff90b21085d28644f8f466d460ddbd9dd11715ebf7db0c1c2502b01768",
+    "artifacts/cpu-slam-benchmark/vendor/ORB_SLAM3/lib/libORB_SLAM3.so": "58fcb4bac559daf73d72deb1157ff42f118fc919733c696e874f0d22d4868de7",
+    "artifacts/cpu-slam-benchmark/vendor/ORB_SLAM3/Thirdparty/g2o/lib/libg2o.so": "119707f934d375312a1bb0e5c12c6cb1e79bea6f62ee1d4f41fef93ec4251563",
+    "ros2_ws/assets/orb_vocab.fbow": "310cdf3581b5dd5becfabd75823606e315b1f049f70e51fa23be05021dc4b107",
+    "artifacts/cpu-slam-benchmark/vendor/ORB_SLAM3/Vocabulary/ORBvoc.txt": "f8dd027f7a6cb88129821341194d7f2c75b77b3394257ddd0d2229863d1a3570"
+  }
+}

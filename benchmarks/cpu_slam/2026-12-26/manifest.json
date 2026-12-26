@@ -1,0 +1,15 @@
+{
+  "frames": 600,
+  "fps": 30,
+  "duration_s": 19.966666666666665,
+  "seed": 100,
+  "renderer": "numpy CPU ray-plane intersections + OpenCV remap",
+  "camera": "pinhole, hfov=90deg, cx=w/2, cy=h/2, fx=fy=w/2, D=0",
+  "scene": "8x4m textured room with 5 boxes, one closed elliptic lap",
+  "artificial_texture": true,
+  "imu": false,
+  "sha256": {
+    "640x360": "afec174cab0af216394cb7a82a6a57c11c88ff9ef894efe70a15a44588cfcfe3",
+    "1280x720": "9a651f4e5abd56271e05e808bc4550a63ed264de1079ccbbc8bf9cb63831d00a"
+  }
+}

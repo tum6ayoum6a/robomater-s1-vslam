@@ -1,0 +1,25 @@
+Camera:
+  name: CPU synthetic benchmark
+  setup: monocular
+  model: perspective
+  fx: 320.0
+  fy: 320.0
+  cx: 320.0
+  cy: 180.0
+  k1: 0.0
+  k2: 0.0
+  p1: 0.0
+  p2: 0.0
+  k3: 0.0
+  fps: 30.0
+  cols: 640
+  rows: 360
+  color_order: Gray
+Preprocessing:
+  min_size: 480
+Feature:
+  name: ORB benchmark
+  scale_factor: 1.2
+  num_levels: 8
+  ini_fast_threshold: 20
+  min_fast_threshold: 7
