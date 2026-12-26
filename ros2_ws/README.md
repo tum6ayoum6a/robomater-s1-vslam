@@ -199,3 +199,6 @@ smoke-test трекинга, не измерение точности или о�
 Карта свободного пола впереди робота по RGB/stella и относительной глубине, запуск RViz и Nav2: [CAMERA_MAPPING.md](CAMERA_MAPPING.md).
 
 Пересчёт карты и проверка релокализации: [MAP_REFINEMENT.md](MAP_REFINEMENT.md).
+
+Автономное сравнение stella_vslam и ORB-SLAM3 на CPU, без Gazebo и ROS:
+[методика и повторный запуск](tools/cpu_slam_benchmark/README.md).
